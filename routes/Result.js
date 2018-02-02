@@ -24,5 +24,4 @@ exports.getResult = function(req, res) {
 			res.status(400).json({message: "Error getting result: " + err});
 		})
 		.done();
-	});
 }
