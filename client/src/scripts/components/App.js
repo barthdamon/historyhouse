@@ -12,7 +12,7 @@ class App extends Component {
   render() {
     return (
       <div>
-        <p>This is A Boilerplate React and Redux App :)</p>
+        <h1>Refolded History</h1>
       </div>
     );
   }

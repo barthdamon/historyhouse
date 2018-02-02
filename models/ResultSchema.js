@@ -13,6 +13,7 @@ var db = require('./../config/db.js');
 
 var resultSchema = mongoose.Schema({
 	name: String,
+	experience: String,
 	events: [String]
 });
 
