@@ -1,7 +1,10 @@
 let actions = {
-	exampleAction: () => {
+	experienceSelected: (id, description, url) => {
 		return {
-			type: 'EXAMPLE_ACTION'
+			type: 'EXPERIENCE_SELECTED',
+			id: id,
+			description: description,
+			url: url
 		};
 	}
 };

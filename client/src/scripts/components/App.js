@@ -1,8 +1,15 @@
 import React, { Component } from 'react';
+import { Router, Route, IndexRoute, Link, hashHistory } from 'react-router-dom'
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import actions from '../redux/actions';
 import PropTypes from 'prop-types';
+
+import actions from '../redux/actions';
+
+import Home from './Home.js';
+import ExperienceView from './ExperienceView.js';
+import Timeline from './Timeline.js';
+
 
 class App extends Component {
   static propTypes = {
@@ -13,6 +20,9 @@ class App extends Component {
     return (
       <div>
         <h1>Refolded History</h1>
+        <Route exact path="/" component={Home}/>
+        <Route path="/view" component={ExperienceView}/>
+        <Route path="/timeline" component={Timeline}/>
       </div>
     );
   }
