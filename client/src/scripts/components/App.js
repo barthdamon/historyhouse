@@ -20,6 +20,23 @@ class App extends Component {
     return (
       <div>
         <h1>Refolded History</h1>
+        <ul>
+          <li>
+            <Link to={`/view`}>
+            View
+            </Link>
+          </li>
+          <li>
+            <Link to={`/timeline`}>
+            Timeline
+            </Link>
+          </li>
+          <li>
+            <Link to={`/`}>
+            Home
+            </Link>
+          </li>
+        </ul>
         <Route exact path="/" component={Home}/>
         <Route path="/view" component={ExperienceView}/>
         <Route path="/timeline" component={Timeline}/>
