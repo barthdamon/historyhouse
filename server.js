@@ -13,23 +13,10 @@ app.set('port', (process.env.PORT || 3001));
 
 //MARK: MIDDLEWARE
 var bodyParser = require('body-parser');
+var cors = require('./middleware/cors.js');
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
-// app.use(standardLogs);
-// app.use(standardSecurity);
-
-// app.get(/^socket.io.js$/, function(req, res) {
-// 	res.setHeader('Access-Control-Allow-Origin', 'TRUE');
-// 	// Request headers you wish to allow
-// 	res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
-// 	res.sendfile('socket.io.js');
-// });
-
-// app.all('/', function(req, res, next) {
-// 	res.header("Access-Control-Allow-Origin", "*");
-// 	res.header("Access-Control-Allow-Headers", "X-Requested-With");
-// 	next();
-// });
+app.use(cors);
 
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static('client/build'));
@@ -48,7 +35,6 @@ io.on('connection', (client) => {
 });
 
 //Mark: Route Vars
-var Result = require('./routes/Result.js');
 var Experience = require('./routes/Experience.js');
 
 //MARK: ROUTES
@@ -57,21 +43,8 @@ publicRouter.get('/', function(req, res) {
 	res.status(200).json({"message":"Server Online"});
 });
 
-publicRouter.get('/results/:resultkey', Result.getResultRoute);
-publicRouter.get('/experiences/', Experience.getExperiences);
-
-publicRouter.post('/experience_finished', function(req, res) {
-	Experience.experienceFinished(req)
-	.then((resultData) => {
-		// broadcast the socket with result data
-		io.local.emit('result_recorded', resultData);
-		res.status(200, {"message": "Result recorded"});
-	})
-	.catch((err) => {
-		res.status(401, {"message": "Result recording failed"});
-	})
-	.done();
-});
+publicRouter.get('/experiences', Experience.getExperiences);
+publicRouter.post('/experience_finished', Experience.experienceFinished);
 
 app.use('/', publicRouter);
 

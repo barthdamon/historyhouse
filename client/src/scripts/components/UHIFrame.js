@@ -15,13 +15,17 @@ class UHIFrame extends Component {
 
   listenForFrameLoad()
   {
-    this.videoembed.addEventListener('load', this.onIFrameLoad);
+    if (this.videoembed)
+    {
+      this.videoembed.addEventListener('load', this.onIFrameLoad);
+    }
+
     window.addEventListener('message', this.handleFrameTasks.bind(this))
   }
 
   handleFrameTasks(event)
   {
-    if (event.data.result)
+    if (event.data.decisionHistory)
     {
       console.log(event.origin);
       if (event.origin == "http://0.0.0.0:8000")

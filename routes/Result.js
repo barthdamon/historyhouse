@@ -21,22 +21,28 @@ exports.getResultRoute = function(req, res) {
 		.done();
 }
 
-exports.getResult = function(resultKey) {
-
+exports.getResult = function(decisionHistory) {
 	return new Promise(function(resolve, reject) {
-		var resultData;
+		//var resultData = {};
 
-		Result.find({ _id: resultKey}).exec()
+		Result.find({ decisionHistory: decisionHistory}).exec()
 			.then((result) => {
+				if (result == null)
+				{
+					console.log("No result found, throwing error");
+					reject(new Error("No result found for decision history"));
+				}
 				resultData.result = result;
+				console.log("searching events" + result);
 				return Event.find({_id: {$in:result.events}}).exec()
 			})
 			.then((events) => {
+				console.log("Events found" + events);
 				resultData.events = events;
-				resolve(resultData)
+				resolve(events);
 			})
 			.catch((err) => {
-				reject();
+				reject(err);
 			})
 		.done();
 	});
