@@ -1,7 +1,8 @@
 'use strict';
 
 /*
-Description: Results are a compilation of events that are displayed on the timeline
+Description: Results are queried by the viewer's decision history.
+They are a compilation of events that are displayed on the timeline.
 */
 
 let express = require('express');
@@ -13,8 +14,10 @@ var db = require('./../config/db.js');
 
 var resultSchema = mongoose.Schema({
 	name: String,
-	experience: String,
-	events: [String]
+	title: String,
+	experienceName: String,
+	decisionHistory: [String],
+	eventNames: [String]
 });
 
 mongoose.model('Result', resultSchema);

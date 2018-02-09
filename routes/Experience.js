@@ -6,9 +6,8 @@ var Promise = require('bluebird');
 
 var Experience = require('../models/ExperienceSchema.js');
 var Record = require('../models/RecordSchema.js');
-
-var ResultSchema = require('../models/EventSchema.js');
-var EventSchema = require('../models/EventSchema.js');
+var Result = require('../models/ResultSchema.js');
+var Event = require('../models/EventSchema.js');
 
 exports.getExperiences = function(req, res) {
 	Experience.find({}).exec()
@@ -29,14 +28,14 @@ exports.experienceFinished = function(req, res) {
 
  	var experienceResult;
 
-	ResultSchema.find({ decisionHistory: decisionHistory}).exec()
+	Result.find({ decisionHistory: decisionHistory, experienceName: experience }).exec()
 		.then((result) => {
 			if (!result.events)
 			{
 				throw new Error('No result found');
 			}
 			experienceResult.result = result;
-			EventSchema.find({_id: {$in:result.events}}).exec()
+			Event.find({name: {$in:result.eventNames}}).exec()
 		})
 		.then((events) => {
 			experienceResult.events = events;

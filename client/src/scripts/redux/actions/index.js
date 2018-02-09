@@ -1,4 +1,80 @@
+import fetch from 'cross-fetch'
+
+function displayExperiences(experiences)
+{
+	return 
+	{
+		type: 'DISPLAY_EXPERIENCES',
+		experiences
+	}
+}
+
+function displayDecisionTimeline(resultData)
+{
+	return 
+	{
+		type: 'DISPLAY_DECISION_TIMELINE',
+		resultData
+	}
+}
+
+function setLoadingTimelineState()
+{
+	return 
+	{
+		type: 'LOADING_TIMELINE'
+	}
+}
+
+function setDoneLoadingTimelineState()
+{
+	return 
+	{
+		type: 'DONE_LOADING_TIMELINE'
+	}
+}
+
+//ERRORS
+function setErrorLoadingTimelineState(error)
+{
+	return 
+	{
+		type: 'ERROR_LOADING_TIMELINE',
+		error
+	}
+}
+
+// function setErrorLoadingExperiences(error)
+// {
+// 	return 
+// 	{
+// 		type: 'ERROR_LOADING_EXPERIENCES',
+// 		error
+// 	}
+// }
+
 let actions = {
+	// getExperiences: () => {
+	// 	return dispatch => {
+	// 		//dispatch(setLoadingTimelineState()); // Show a loading spinner
+	// 		return fetch('/experiences', {
+	// 			method: 'GET',
+	// 			headers: new Headers({'Content-Type': 'application/json'})
+	// 		})
+	// 		.then((response) => {
+	// 			//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
+	// 			if(response.status == 200)
+	// 			{
+	// 				dispatch(displayExperiences(response.json));
+	// 			}
+	// 			else
+	// 			{ 
+	// 				dispatch(setErrorLoadingExperiences(response.json));
+	// 			}
+	// 		})
+	// 	}
+	// },
+
 	experienceSelected: (id, description, url) => {
 		return {
 			type: 'EXPERIENCE_SELECTED',
@@ -6,6 +82,30 @@ let actions = {
 			description: description,
 			url: url
 		};
+	},
+
+	decisionHistoryAcquired: (decisionHistory) => {
+		return dispatch => {
+			//dispatch(setLoadingTimelineState()); // Show a loading spinner
+			return fetch('http://localhost:3001/experience_finished', {
+				method: 'POST',
+				body: JSON.stringify(decisionHistory), 
+				headers: new Headers({'Content-Type': 'application/json'})
+			})
+			.then((response) => {
+				//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
+				if(response.status == 200)
+				{
+					console.log("HTTPREQUEST SUCCESS");
+					dispatch(displayDecisionTimeline(response.json));
+				}
+				else
+				{
+					console.log("HTTPREQUEST FAIL");
+					//dispatch(setErrorLoadingTimelineState(response.json));
+				}
+			})
+		}
 	}
 };
 

@@ -7,6 +7,7 @@ import configureStore from './scripts/redux/store';
 
 let initialState = {};
 const store = configureStore(initialState)
+//store.dispatch(getExperiences());
 
 render(
 	<Provider store={store}>
