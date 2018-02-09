@@ -12,9 +12,9 @@ var Result = require('../models/ResultSchema.js');
 var Event = require('../models/EventSchema.js');
 
 //Preset Data
-var ExperienceData = require('./ExperienceData.js');
-var ResultData = require('./ResultData.js');
-var EventData = require('./EventData.js');
+var ExperienceData = require('./data/ExperienceData.js');
+var ResultData = require('./data/ResultData.js');
+var EventData = require('./data/EventData.js');
 
 console.log(chalk.magenta('...Running seed database process...'));
 console.log();
