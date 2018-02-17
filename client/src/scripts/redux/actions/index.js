@@ -1,48 +1,7 @@
-import fetch from 'cross-fetch'
+import fetch from 'cross-fetch';
+import dispatches from './dispatches';
 
-function displayExperiences(experiences)
-{
-	return 
-	{
-		type: 'DISPLAY_EXPERIENCES',
-		experiences
-	}
-}
 
-function displayDecisionTimeline(resultData)
-{
-	return 
-	{
-		type: 'DISPLAY_DECISION_TIMELINE',
-		resultData
-	}
-}
-
-function setLoadingTimelineState()
-{
-	return 
-	{
-		type: 'LOADING_TIMELINE'
-	}
-}
-
-function setDoneLoadingTimelineState()
-{
-	return 
-	{
-		type: 'DONE_LOADING_TIMELINE'
-	}
-}
-
-//ERRORS
-function setErrorLoadingTimelineState(error)
-{
-	return 
-	{
-		type: 'ERROR_LOADING_TIMELINE',
-		error
-	}
-}
 
 // function setErrorLoadingExperiences(error)
 // {
@@ -87,7 +46,6 @@ let actions = {
 	decisionHistoryAcquired: (decisionHistory) => {
 		return dispatch => {
 			var params = { decisionHistory: decisionHistory, experience: "cuban_missile_crises" };
-			//console.log(JSON.stringify(params));
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
 			return fetch('/experiencefinished', {
 				method: 'POST',
@@ -98,8 +56,19 @@ let actions = {
 				//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
 				if(response.status == 200)
 				{
-					console.log("HTTPREQUEST SUCCESS");
-					dispatch(displayDecisionTimeline(response.json));
+					const json = JSON.parse(response._bodyInit);
+					console.log("NON_JSONBODY: " + JSON.stringify(json));
+					const jsonResult= json.result;
+					console.log(jsonResult);
+					console.log("NON_JSONRESULT: " + JSON.stringify(jsonResult.events));
+					console.log(dispatches.displayDecisionTimeline(jsonResult));
+					console.log(dispatch);
+					dispatch({
+						type: 'DISPLAY_DECISION_TIMELINE',
+						result: jsonResult.result,
+						events: jsonResult.events
+					});
+					//dispatch(dispatches.displayDecisionTimeline(jsonResult));
 				}
 				else
 				{
