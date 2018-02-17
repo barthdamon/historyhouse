@@ -25,33 +25,41 @@ exports.experienceFinished = function(req, res) {
 	let currentTime = Date.now();
 	let experience = req.body.experience;
 	let decisionHistory = req.body.decisionHistory;
+	console.log(JSON.stringify(req.body));
 
- 	var experienceResult;
+	console.log("Experience: " + experience);
+	console.log("DecisionHistory: " + decisionHistory);
 
-	Result.find({ decisionHistory: decisionHistory, experienceName: experience }).exec()
+ 	var experienceResult = {};
+
+	Result.findOne({ decisionHistory: { $all: decisionHistory }, experienceName: experience }).exec()
 		.then((result) => {
-			if (!result.events)
+//			console.log("RESULT: " + result);
+			if (!result)
 			{
 				throw new Error('No result found');
 			}
 			experienceResult.result = result;
-			Event.find({name: {$in:result.eventNames}}).exec()
+			return Event.find({ name: { $in: result.eventNames } }).exec()
 		})
 		.then((events) => {
+//			console.log("EVENTS: " + events);
 			experienceResult.events = events;
 
 			var newRecord = new Record({
 				experience: experience,
-				result: result._id,
+				result: experienceResult.result.name,
 				timestamp: currentTime
 			});
 
-			return newRecord.save().exec()
+			return newRecord.save()
 		})
 		.then((record) => {
+//			console.log("CREATED RECORD: " + record);
 			res.status(200).json({result: experienceResult});
 		})
 		.catch((err) => {
+			console.log("ERROR" + err);
 			res.status(400).json({message: "Error getting experience: " + err});
 		})
 	.done();

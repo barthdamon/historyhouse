@@ -14,7 +14,7 @@ app.set('port', (process.env.PORT || 3001));
 //MARK: MIDDLEWARE
 var bodyParser = require('body-parser');
 var cors = require('./middleware/cors.js');
-app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(cors);
 
@@ -44,7 +44,7 @@ publicRouter.get('/', function(req, res) {
 });
 
 publicRouter.get('/experiences', Experience.getExperiences);
-publicRouter.post('/experience_finished', Experience.experienceFinished);
+publicRouter.post('/experiencefinished', Experience.experienceFinished);
 
 app.use('/', publicRouter);
 

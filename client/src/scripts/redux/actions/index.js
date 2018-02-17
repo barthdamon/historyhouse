@@ -86,11 +86,13 @@ let actions = {
 
 	decisionHistoryAcquired: (decisionHistory) => {
 		return dispatch => {
+			var params = { decisionHistory: decisionHistory, experience: "cuban_missile_crises" };
+			//console.log(JSON.stringify(params));
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
-			return fetch('http://localhost:3001/experience_finished', {
+			return fetch('/experiencefinished', {
 				method: 'POST',
-				body: JSON.stringify(decisionHistory), 
-				headers: new Headers({'Content-Type': 'application/json'})
+				body: JSON.stringify(params), 
+				headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
 			})
 			.then((response) => {
 				//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
