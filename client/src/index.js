@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Route } from 'react-router-dom'
 import App from './scripts/components/App'
 import configureStore from './scripts/redux/store';
 
+
 let initialState = {};
 const store = configureStore(initialState)
 //store.dispatch(getExperiences());

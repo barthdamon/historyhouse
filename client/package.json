@@ -8,6 +8,8 @@
     "prop-types": "^15.6.0",
     "react": "^16.2.0",
     "react-dom": "^16.2.0",
+    "react-horizontal-timeline": "^1.4.0",
+    "react-load-script": "0.0.6",
     "react-redux": "^5.0.6",
     "react-router-dom": "^4.2.2",
     "react-scripts": "1.1.0",
@@ -15,7 +17,7 @@
     "redux-logger": "^3.0.6",
     "redux-thunk": "^2.2.0",
     "socket.io-client": "^2.0.4",
-    "timelinejs": "^2.35.6"
+    "timelinejs3": "^3.4.0"
   },
   "scripts": {
     "start": "react-scripts start",
