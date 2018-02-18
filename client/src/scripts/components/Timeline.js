@@ -35,13 +35,12 @@ class Timeline extends Component {
 
 		console.log("EVENTS: " + JSON.stringify(this.props.events));
 		console.log("RESULT: " + JSON.stringify(this.props.result));
-   	this.getDatesFromEvents();
 	}
 
 	componentDidMount() {
 		console.log("EVENTS: " + JSON.stringify(this.props.events));
 		console.log("RESULT: " + JSON.stringify(this.props.result));
-   	// this.formatTimeline();
+  		this.getDatesFromEvents();
   	}
 
   	getDatesFromEvents()
@@ -50,6 +49,7 @@ class Timeline extends Component {
 		var resultEvents = this.props.events;
 		for (var i = 0; i < resultEvents.length; i++) {
 			timelineDates.push(resultEvents[i].year);
+			console.log("Date added: " + resultEvents[i].year);
 		}
 
 		this.setState({
