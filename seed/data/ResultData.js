@@ -12,7 +12,8 @@ let results = [
 	   },
 		experienceName: "cuban_missile_crises",
 		decisionHistory: ["node_beginning_4d49b0", "node_to_be_d491e7"],
-		eventNames: ["first_event", "second_event"]
+		eventNames: ["first_event", "second_event"],
+		eraNames: ["first_era", "second_era"]
 	},
 	{
 		name: "not_to_be",
@@ -22,7 +23,8 @@ let results = [
 	   },
 		experienceName: "cuban_missile_crises",
 		decisionHistory: ["node_beginning_4d49b0", "node_not_to_be_c05d32"],
-		eventNames: ["first_event", "second_event"]
+		eventNames: ["first_event", "second_event"],
+		eraNames: ["first_era", "second_era"]
 	}
 ];
 

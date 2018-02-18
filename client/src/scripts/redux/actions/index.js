@@ -1,5 +1,4 @@
 import fetch from 'cross-fetch';
-import dispatches from './dispatches';
 
 
 
@@ -57,16 +56,11 @@ let actions = {
 				if(response.status == 200)
 				{
 					const json = JSON.parse(response._bodyInit);
-					console.log("NON_JSONBODY: " + JSON.stringify(json));
-					const jsonResult= json.result;
-					console.log(jsonResult);
-					console.log("NON_JSONRESULT: " + JSON.stringify(jsonResult.events));
-					console.log(dispatches.displayDecisionTimeline(jsonResult));
-					console.log(dispatch);
+					// console.log("NON_JSONBODY: " + JSON.stringify(json));
+					const result = json.result;
 					dispatch({
 						type: 'DISPLAY_DECISION_TIMELINE',
-						result: jsonResult.result,
-						events: jsonResult.events
+						result: result
 					});
 					//dispatch(dispatches.displayDecisionTimeline(jsonResult));
 				}

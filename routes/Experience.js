@@ -8,6 +8,7 @@ var Experience = require('../models/ExperienceSchema.js');
 var Record = require('../models/RecordSchema.js');
 var Result = require('../models/ResultSchema.js');
 var Event = require('../models/EventSchema.js');
+var Era = require('../models/EraSchema.js');
 
 exports.getExperiences = function(req, res) {
 	Experience.find({}).exec()
@@ -39,16 +40,21 @@ exports.experienceFinished = function(req, res) {
 			{
 				throw new Error('No result found');
 			}
-			experienceResult.result = result;
+			experienceResult.title = result;
 			return Event.find({ name: { $in: result.eventNames } }).exec()
 		})
 		.then((events) => {
-//			console.log("EVENTS: " + events);
+			console.log("EVENTS: " + events);
 			experienceResult.events = events;
-
+			return Era.find({name: {$in: experienceResult.title.eraNames } }).exec()
+		})
+		.then((eras) => {
+			console.log("ERAS: " + eras);
+			experienceResult.eras = eras;
+			
 			var newRecord = new Record({
 				experience: experience,
-				result: experienceResult.result.name,
+				result: experienceResult.title.name,
 				timestamp: currentTime
 			});
 

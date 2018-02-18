@@ -17,7 +17,8 @@ var resultSchema = mongoose.Schema({
 	text: Object,
 	experienceName: String,
 	decisionHistory: [String],
-	eventNames: [String]
+	eventNames: [String],
+	eraNames: [String]
 });
 
 mongoose.model('Result', resultSchema);

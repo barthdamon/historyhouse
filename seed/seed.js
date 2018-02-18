@@ -10,11 +10,13 @@ var chalk = require('chalk');
 var Experience = require('../models/ExperienceSchema.js');
 var Result = require('../models/ResultSchema.js');
 var Event = require('../models/EventSchema.js');
+var Era = require('../models/EraSchema.js');
 
 //Preset Data
 var ExperienceData = require('./data/ExperienceData.js');
 var ResultData = require('./data/ResultData.js');
 var EventData = require('./data/EventData.js');
+var EraData = require('./data/EraData.js');
 
 console.log(chalk.magenta('...Running seed database process...'));
 console.log();
@@ -35,6 +37,9 @@ Experience.remove().exec()
 		return Event.remove().exec()
 	})
 	.then(result => {
+		return Era.remove().exec()
+	})
+	.then(result => {
 		// Now add back new collections
 		return Experience.collection.insert(ExperienceData.presetData)
 	})
@@ -48,6 +53,10 @@ Experience.remove().exec()
 	})
 	.then(result => {
 		RelayPresetDataComplete(EventData.presetData, "Events", result);
+		return Era.collection.insert(EraData.presetData)
+	})
+	.then(result => {
+		RelayPresetDataComplete(EraData.presetData, "Eras", result);
 		console.log(chalk.green("SEED SUCCESS: Database Seed Successful!"));
 		console.log();
 		process.exit();

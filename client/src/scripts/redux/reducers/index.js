@@ -20,9 +20,8 @@ let reducer = (state = {}, action) => {
 		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
 	      return Object.assign({}, state, {
-		      	result: action.result,
-		      	events: action.events,
-		      	bHasResultData: true
+	      		bHasResultData: true,
+		      	result: action.result
       	})
 	    	// return 
 		    //   ...state,

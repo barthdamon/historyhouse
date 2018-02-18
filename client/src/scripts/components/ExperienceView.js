@@ -21,7 +21,7 @@ class ExperienceView extends Component {
     		return (
     			<div>
     				<h1>TIMELINE:</h1>
-    				<Timeline result={this.props.result} events={this.props.events}></Timeline>
+    				<Timeline result={this.props.result}></Timeline>
     			</div>
     		);
   		}
@@ -46,8 +46,7 @@ class ExperienceView extends Component {
 function mapStateToProps(state) {
    return { 
    	bHasResultData: state.reducer.bHasResultData,
-   	result: state.reducer.result,
-   	events: state.reducer.events
+   	result: state.reducer.result
    };
 }
 
