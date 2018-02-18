@@ -40,8 +40,13 @@ class Timeline extends Component {
 	}
 
 	componentDidMount() {
+		var resultJson = {};
+		resultJson.title = this.props.result;
+		resultJson.events = this.props.events;
+		//var formattedJSON = JSON.stringify(resultJson);
+		console.log(resultJson);
 		//createStoryJS(this.props);
-		window.loadTimeline("Hey There!");
+		window.loadTimeline(resultJson);
 		//window.test();
 		// var timeline = new window.TL.Timeline('timeline-embed',
   //     'https://docs.google.com/spreadsheets/d/1cWqQBZCkX9GpzFtxCWHoqFXCHg-ylTVUWlnrdYMzKUI/pubhtml');
@@ -65,7 +70,7 @@ class Timeline extends Component {
 
 	render() {
 		return (
-			<div id='timeline-embed' styles={{width: "100px", height: "600px"}}>
+			<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
 			</div>
 		);
 	}

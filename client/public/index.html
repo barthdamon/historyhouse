@@ -24,10 +24,9 @@
   </head>
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
   <script type="text/javascript">
-    function loadTimeline(options){
-      console.log(options);
-      var timeline = new TL.Timeline('timeline-embed',
-      'https://docs.google.com/spreadsheets/d/1cWqQBZCkX9GpzFtxCWHoqFXCHg-ylTVUWlnrdYMzKUI/pubhtml');
+    function loadTimeline(json){
+      console.log(json);
+      var timeline = new TL.Timeline('timeline-embed', json);
     }
   </script>
   <body>

@@ -14,11 +14,9 @@ var db = require('./../config/db.js');
 
 var eventSchema = mongoose.Schema({
 	name: String,
-	title: String,
-	textContent: String,
-	year: String,
-	type: String,
-	url: String
+	media: Object,
+	start_date: Object,
+	text: Object
 });
 
 mongoose.model('Event', eventSchema);
