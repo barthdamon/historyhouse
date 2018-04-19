@@ -18,7 +18,7 @@ var mediaOptionSchema = mongoose.Schema({
 	preview_image_url: String,
 	// Right now can only really concieve of photos? Or will there be videos/audio files?
 	media_url: String,
-	media_type: String // potential types: ["pdf","audio","video"]
+	media_type: String, // potential types: ["pdf","audio","video"]
 	// the amount of time from the end of branch until the media option appears
 	time_to_present: Number,
 	// time the option stays available after being presented
