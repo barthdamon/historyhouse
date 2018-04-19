@@ -16,8 +16,9 @@ exports.getBranchesForExperience = function(req, res) {
 	var responseData = {};
 	var choiceIdentifiers = [];
 	var mediaOptionIdentifiers = [];
+
 	Branch.find({ experience_identifier: experienceIdentifier }).exec()
-		.then(branches) => {
+		.then(branches => {
 			responseData.branches = {};
 			branches.forEach(branch => {
 				choiceIdentifers.push.apply(branch.choice_identifiers);
@@ -26,21 +27,21 @@ exports.getBranchesForExperience = function(req, res) {
 			});
 			return Choice.find({choice_identifier : { $in: choiceIdentifiers } }).exec()
 		})
-		.then(choices) => {
+		.then(choices => {
 			responseData.choices = {};
 			choices.forEach(choice => {
 				responseData.choices[choice.choice_identifier] = choice;
 			});
 			return MediaOption.find({media_option_identifier: { $in: mediaOptionIdentifiers }}).exec()
 		})
-		.then(mediaOptions) => {
+		.then(mediaOptions => {
 			responseData.mediaOptions = {};
-			mediaOptions.forEach(option) => {
+			mediaOptions.forEach(option => {
 				responseData.mediaOptions[option.media_option_identifier] = option;
 			});
 			res.status(200).json({experienceBranchData: responseData});
 		})
-		.catch((err) => {
+		.catch(err => {
 			console.log("ERROR" + err);
 			res.status(400).json({message: "Error getting experience branch data: " + err});
 		})
