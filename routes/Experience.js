@@ -12,10 +12,10 @@ var Era = require('../models/EraSchema.js');
 
 exports.getExperiences = function(req, res) {
 	Experience.find({}).exec()
-		.then((experiences) => {
+		.then(experiences => {
 			res.status(200).json({experiences: experiences});
 		})
-		.catch((err) => {
+		.catch(err => {
 			res.status(400).json({message: "Error getting experience: " + err});
 		})
 		.done();
@@ -35,7 +35,7 @@ exports.experienceFinished = function(req, res) {
  	var experienceResult = {};
 
 	Result.findOne({ result_identifier: branchResultIdentifier}).exec()
-		.then((result) => {
+		.then(result => {
 //			console.log("RESULT: " + result);
 			if (!result)
 			{
@@ -44,12 +44,12 @@ exports.experienceFinished = function(req, res) {
 			experienceResult.title = result;
 			return Event.find({ event_identifier: { $in: result.event_identifiers } }).exec()
 		})
-		.then((events) => {
+		.then(events => {
 			console.log("EVENTS: " + events);
 			experienceResult.events = events;
 			return Era.find({ era_identifier: {$in: experienceResult.title.era_identifiers } }).exec()
 		})
-		.then((eras) => {
+		.then(eras => {
 			console.log("ERAS: " + eras);
 			experienceResult.eras = eras;
 			
@@ -62,11 +62,11 @@ exports.experienceFinished = function(req, res) {
 
 			return newRecord.save()
 		})
-		.then((record) => {
+		.then(record => {
 //			console.log("CREATED RECORD: " + record);
 			res.status(200).json({result: experienceResult});
 		})
-		.catch((err) => {
+		.catch(err => {
 			console.log("ERROR" + err);
 			res.status(400).json({message: "Error getting experience: " + err});
 		})
