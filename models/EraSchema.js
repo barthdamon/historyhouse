@@ -12,7 +12,8 @@ mongoose.Promise = require('bluebird');
 var db = require('./../config/db.js');
 
 var eraSchema = mongoose.Schema({
-	name: String,
+	era_identifier: String,
+	title: String,
 	start_date: Object,
 	end_date: Object,
 	text: Object

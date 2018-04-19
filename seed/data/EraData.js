@@ -5,7 +5,8 @@ let app = express();
 
 let eras = [
 	{
-		name: "first_era",
+		era_identifier: "first_era",
+		title: "First Era",
 	   start_date: {
 	      year:         "1970"
 	   },
@@ -17,7 +18,8 @@ let eras = [
 	   }
 	},
 	{
-		name: "second_era",
+		era_identifier: "second_era",
+		title: "Second Era",
 	   start_date: {
 	      year:         "1990"
 	   },

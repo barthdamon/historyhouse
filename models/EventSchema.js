@@ -13,7 +13,8 @@ mongoose.Promise = require('bluebird');
 var db = require('./../config/db.js');
 
 var eventSchema = mongoose.Schema({
-	name: String,
+	event_identifier: String,
+	title: String,
 	media: Object,
 	start_date: Object,
 	text: Object

@@ -24,16 +24,17 @@ exports.getExperiences = function(req, res) {
 exports.experienceFinished = function(req, res) {
 
 	let currentTime = Date.now();
-	let experience = req.body.experience;
-	let decisionHistory = req.body.decisionHistory;
+	let experienceIdentifier = req.body.experience.experience_identifier;
+	let branchResultIdentifier = req.body.branch.branch_result_identifier
+	let branchIdentifier = req.body.branch.branch_identifier;
+
 	console.log(JSON.stringify(req.body));
 
-	console.log("Experience: " + experience);
-	console.log("DecisionHistory: " + decisionHistory);
+	console.log("Last Branch: " + lastBranch);
 
  	var experienceResult = {};
 
-	Result.findOne({ decisionHistory: { $all: decisionHistory }, experienceName: experience }).exec()
+	Result.findOne({ result_identifier: branchResultIdentifier}).exec()
 		.then((result) => {
 //			console.log("RESULT: " + result);
 			if (!result)
@@ -41,20 +42,21 @@ exports.experienceFinished = function(req, res) {
 				throw new Error('No result found');
 			}
 			experienceResult.title = result;
-			return Event.find({ name: { $in: result.eventNames } }).exec()
+			return Event.find({ event_identifier: { $in: result.event_identifiers } }).exec()
 		})
 		.then((events) => {
 			console.log("EVENTS: " + events);
 			experienceResult.events = events;
-			return Era.find({name: {$in: experienceResult.title.eraNames } }).exec()
+			return Era.find({ era_identifier: {$in: experienceResult.title.era_identifiers } }).exec()
 		})
 		.then((eras) => {
 			console.log("ERAS: " + eras);
 			experienceResult.eras = eras;
 			
 			var newRecord = new Record({
-				experience: experience,
-				result: experienceResult.title.name,
+				experience_identifier: experienceIdentifier,
+				last_branch_identifier: branchIdentifier,
+				result_identifier: branchResultIdentifier,
 				timestamp: currentTime
 			});
 

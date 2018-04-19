@@ -13,12 +13,12 @@ mongoose.Promise = require('bluebird');
 var db = require('./../config/db.js');
 
 var resultSchema = mongoose.Schema({
-	name: String,
+	result_identifier: String,
+	title: String,
 	text: Object,
-	experienceName: String,
-	decisionHistory: [String],
-	eventNames: [String],
-	eraNames: [String]
+	experience_identifier: String,
+	event_identifiers: [String],
+	era_identifiers: [String]
 });
 
 mongoose.model('Result', resultSchema);

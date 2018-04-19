@@ -12,11 +12,11 @@ mongoose.Promise = require('bluebird');
 var db = require('./../config/db.js');
 
 var experienceSchema = mongoose.Schema({
-	name: String,
+	experience_identifier: String,
 	title: String,
 	description: String,
-	previewImage: String,
-	videoSrc: String
+	preview_image: String,
+	starting_branch_identifier: String
 });
 
 mongoose.model('Experience', experienceSchema);

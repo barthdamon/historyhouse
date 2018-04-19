@@ -12,8 +12,9 @@ mongoose.Promise = require('bluebird');
 var db = require('./../config/db.js');
 
 var recordSchema = mongoose.Schema({
-	experience: String,
-	result: String,
+	experience_identifier: String,
+	last_branch_identifier: String,
+	result_identifier: String,
 	timestamp: Number
 });
 
