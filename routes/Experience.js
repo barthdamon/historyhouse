@@ -24,9 +24,9 @@ exports.getExperiences = function(req, res) {
 exports.experienceFinished = function(req, res) {
 
 	let currentTime = Date.now();
-	let experienceIdentifier = req.body.experience.experience_identifier;
-	let branchResultIdentifier = req.body.branch.branch_result_identifier
-	let branchIdentifier = req.body.branch.branch_identifier;
+	let experienceIdentifier = req.body.experience_identifier;
+	let branchResultIdentifier = req.body.branch_result_identifier
+	let branchIdentifier = req.body.branch_identifier;
 
 	console.log(JSON.stringify(req.body));
 

@@ -6,9 +6,9 @@ import PropTypes from 'prop-types';
 
 import actions from '../redux/actions';
 
-import Home from './Home.js';
-import ExperienceView from './ExperienceView.js';
-import Timeline from './Timeline.js';
+import Home from './views/Home.js';
+import ExperienceView from './views/ExperienceView.js';
+import Timeline from './result/Timeline.js';
 
 
 class App extends Component {

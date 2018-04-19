@@ -1,52 +1,72 @@
 import fetch from 'cross-fetch';
 
 
-
-// function setErrorLoadingExperiences(error)
-// {
-// 	return 
-// 	{
-// 		type: 'ERROR_LOADING_EXPERIENCES',
-// 		error
-// 	}
-// }
-
 let actions = {
-	// getExperiences: () => {
-	// 	return dispatch => {
-	// 		//dispatch(setLoadingTimelineState()); // Show a loading spinner
-	// 		return fetch('/experiences', {
-	// 			method: 'GET',
-	// 			headers: new Headers({'Content-Type': 'application/json'})
-	// 		})
-	// 		.then((response) => {
-	// 			//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
-	// 			if(response.status == 200)
-	// 			{
-	// 				dispatch(displayExperiences(response.json));
-	// 			}
-	// 			else
-	// 			{ 
-	// 				dispatch(setErrorLoadingExperiences(response.json));
-	// 			}
-	// 		})
-	// 	}
-	// },
 
-	experienceSelected: (id, description, url) => {
-		return {
-			type: 'EXPERIENCE_SELECTED',
-			id: id,
-			description: description,
-			url: url
-		};
+// DISPLAYING EXPERIENCES
+	getExperiences: () => {
+		return dispatch => {
+			//dispatch(setLoadingTimelineState()); // Show a loading spinner
+			return fetch('/experiences', {
+				method: 'GET',
+				headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
+			})
+			.then((response) => {
+				if(response.status == 200)
+				{
+					dispatch({
+						type: 'DISPLAY_EXPERIENCES',
+						experiences: response.json.experiences
+					});
+				}
+				else
+				{ 
+					//dispatch(setErrorLoadingExperiences(response.json));
+				}
+			})
+		}
 	},
 
-	decisionHistoryAcquired: (decisionHistory) => {
+// LOADING EXPERIENCES
+	loadExperience: (inExperienceSelected) => {
 		return dispatch => {
-			var params = { decisionHistory: decisionHistory, experience: "cuban_missile_crises" };
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
-			return fetch('/experiencefinished', {
+			var url = '/branches/' + inExperienceSelected.experience_identifier;
+			return fetch(url, {
+				method: 'GET',
+				headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
+			})
+			.then((response) => {
+				//dispatch(setDoneLoadingTimelineState()); // Hide loading spinner
+				if(response.status == 200)
+				{
+					const json = JSON.parse(response._bodyInit);
+					// console.log("NON_JSONBODY: " + JSON.stringify(json));
+					const result = json.result;
+					dispatch({
+						type: 'DISPLAY_EXPERIENCE',
+						selectedExperience: inExperienceSelected,
+						selectedExperienceData: result
+					});
+					//dispatch(dispatches.displayDecisionTimeline(jsonResult));
+				}
+				else
+				{
+					console.log("HTTPREQUEST FAIL");
+					//dispatch(setErrorLoadingTimelineState(response.json));
+				}
+			})
+		}
+	},
+
+
+
+// EXPERIENCE RESULTS
+	experienceResultAcquired: (experienceIdntifier, branchIdentifier, branchResultIdentifier) => {
+		return dispatch => {
+			var params = { experience_identifier: experienceIdntifier, branch_identifier: branchIdentifier, branch_result_identifier: branchResultIdentifier };
+			//dispatch(setLoadingTimelineState()); // Show a loading spinner
+			return fetch('/experienceFinished', {
 				method: 'POST',
 				body: JSON.stringify(params), 
 				headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
@@ -72,6 +92,7 @@ let actions = {
 			})
 		}
 	}
+
 };
 
 export default actions;

@@ -36,6 +36,7 @@ io.on('connection', (client) => {
 
 //Mark: Route Vars
 var Experience = require('./routes/Experience.js');
+var Branch = require('./routes/Branch.js');
 
 //MARK: ROUTES
 var publicRouter = express.Router();
@@ -44,7 +45,9 @@ publicRouter.get('/', function(req, res) {
 });
 
 publicRouter.get('/experiences', Experience.getExperiences);
-publicRouter.post('/experiencefinished', Experience.experienceFinished);
+publicRouter.post('/experienceFinished', Experience.experienceFinished);
+
+publicRouter.get('/branches/:experienceId', Branch.getBranchesForExperience);
 
 app.use('/', publicRouter);
 

@@ -13,23 +13,15 @@ let reducer = (state = {}, action) => {
 		   break;
 	   case 'DISPLAY_EXPERIENCES':
 	      return state
-		      // ...state,
-		      // {
-		      // 	experiences: action.experiences
-		      // }
+		      return Object.assign({}, state, {
+			      availableExperiences: action.experiences
+	      	})
 		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
 	      return Object.assign({}, state, {
-	      		bHasResultData: true,
-		      	result: action.result
+	      	bHasResultData: true,
+		      result: action.result
       	})
-	    	// return 
-		    //   ...state,
-		    //   {
-		    //   	result: action.result,
-		    //   	events: action.events,
-		    //   	bHasResultData: true
-		    //   }
 		   break;
 		default:
 			return state;

@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
-import Timeline from './Timeline';
-import UHIFrame from './UHIFrame';
-
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import actions from '../redux/actions';
+import actions from '../../redux/actions';
+
+import Timeline from '../result/Timeline';
+import ExperienceManager from '../experience/ExperienceManager';
 
 class ExperienceView extends Component {
 
@@ -28,8 +28,7 @@ class ExperienceView extends Component {
 
   		return (
   			<div>
-  				<h1>VIDEO:</h1>
-  				<UHIFrame src="http://dev.eko.studio/?devhost=0.0.0.0%3A8000"></UHIFrame>
+  				<ExperienceManager src="http://dev.eko.studio/?devhost=0.0.0.0%3A8000"></ExperienceManager>
   			</div>
   		);
 	}
@@ -46,7 +45,8 @@ class ExperienceView extends Component {
 function mapStateToProps(state) {
    return { 
    	bHasResultData: state.reducer.bHasResultData,
-   	result: state.reducer.result
+   	result: state.reducer.result,
+    experience: state.reducer.experience
    };
 }
 

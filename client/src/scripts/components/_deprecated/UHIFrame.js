@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import actions from '../redux/actions';
+import actions from '../../redux/actions';
 
 let createHandlers = function(dispatch) {
   let onDecisionHistory = function(decisionHistory) {

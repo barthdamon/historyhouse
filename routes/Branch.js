@@ -10,13 +10,12 @@ var Choice = require('../models/ChoiceSchema.js');
 var MediaOption = require('../models/MediaOptionSchema.js');
 
 exports.getBranchesForExperience = function(req, res) {
-	let experienceIdentifier = req.experience.experience_identifier;
-	// Just query redux for branches/choices with given identifiers. 
-	// Probably want to index them by key when sending them down here so we don't need to loop through...
+	let experienceIdentifier = req.params.experienceId;
+	// // Just query redux for branches/choices with given identifiers. 
+	// // Probably want to index them by key when sending them down here so we don't need to loop through...
 	var responseData = {};
 	var choiceIdentifiers = [];
 	var mediaOptionIdentifiers = [];
-	
 	Branch.find({ experience_identifier: experienceIdentifier }).exec()
 		.then(branches) => {
 			responseData.branches = {};
