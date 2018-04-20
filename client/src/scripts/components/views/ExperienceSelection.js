@@ -15,8 +15,9 @@ class ExperienceSelection extends Component {
 	}
 
 	render() {
+		console.log("Experience selection made");
 		return (<div onClick={this.onClick}>
-			Your header
+			{this.props.experience.title}
 		</div>);
 	}
 

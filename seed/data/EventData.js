@@ -5,7 +5,7 @@ let app = express();
 
 let events = [
    {
-    event_identifier: "first_event",
+    event_identifier: "first-event",
     title: "First Event",
      	media: {
       	url: "{{ static_url }}/img/examples/houston/family.jpg",
@@ -23,7 +23,7 @@ let events = [
      }
    },
    {
-    event_identifier: "second_event",
+    event_identifier: "second-event",
     title: "Second Event",
      	media: {
       	url: "{{ static_url }}/img/examples/houston/family.jpg",

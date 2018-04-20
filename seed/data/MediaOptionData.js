@@ -5,7 +5,7 @@ let app = express();
 
 let mediaOptions = [
 	{
-		media_option_identifier: "test_media_option_1",
+		media_option_identifier: "test-media-option-1",
 		title: "Test Media One",
 		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
 		media_url: "http://www.orimi.com/pdf-test.pdf",
@@ -15,7 +15,7 @@ let mediaOptions = [
 		lingers: false
 	},
 	{
-		media_option_identifier: "test_media_option_2",
+		media_option_identifier: "test-media-option-2",
 		title: "Test Media Two",
 		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
 		media_url: "http://www.orimi.com/pdf-test.pdf",

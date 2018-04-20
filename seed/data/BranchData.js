@@ -5,36 +5,36 @@ let app = express();
 
 let branches = [
 	{
-		branch_identifier: "branch_one",
+		branch_identifier: "branch-one",
 		title: "Branch One",
-		experience_identifier: "cuban_missile_crises",
+		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
 		video_url: "url",
-		media_option_identifiers: ["test_media_option_1"],
-		choice_identifiers: ["choice_one", "choice_two", "choice_three"],
-		default_choice_identifier: "choice_two",
+		media_option_identifiers: ["test-media-option_1"],
+		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
+		default_choice_identifier: "choice-two",
 		lingering_video_loop_url: "url",
 		default_choice_timeout: 20
 	},
 	{
-		branch_identifier: "branch_two",
+		branch_identifier: "branch-two",
 		title: "Branch Two",
-		experience_identifier: "cuban_missile_crises",
+		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
 		video_url: "url",
-		media_option_identifiers: ["test_media_option_2"],
+		media_option_identifiers: ["test-media-option-2"],
 		choice_identifiers: [],
-		branch_result_identifier: "to_be"
+		branch_result_identifier: "to-be"
 	},
 	{
-		branch_identifier: "branch_three",
+		branch_identifier: "branch-three",
 		title: "Branch Three",
-		experience_identifier: "cuban_missile_crises",
+		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
 		video_url: "url",
 		media_option_identifiers: [],
 		choice_identifiers: [],
-		branch_result_identifier: "not_to_be"
+		branch_result_identifier: "not-to-be"
 	},
 ];
 

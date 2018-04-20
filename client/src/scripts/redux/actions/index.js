@@ -6,6 +6,7 @@ let actions = {
 // DISPLAYING EXPERIENCES
 	getExperiences: () => {
 		return dispatch => {
+			console.log("GETTING EXPERIENCES!");
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
 			return fetch('/experiences', {
 				method: 'GET',
@@ -14,9 +15,11 @@ let actions = {
 			.then((response) => {
 				if(response.status == 200)
 				{
+					const json = JSON.parse(response._bodyInit);
+					console.log("EXPERIENCES RETURNED!");
 					dispatch({
 						type: 'DISPLAY_EXPERIENCES',
-						experiences: response.json.experiences
+						experiences: json.experiences
 					});
 				}
 				else
@@ -44,7 +47,7 @@ let actions = {
 					// console.log("NON_JSONBODY: " + JSON.stringify(json));
 					const result = json.result;
 					dispatch({
-						type: 'DISPLAY_EXPERIENCE',
+						type: 'EXPERIENCE_SELECTED',
 						selectedExperience: inExperienceSelected,
 						selectedExperienceData: result
 					});

@@ -21,7 +21,7 @@ exports.getBranchesForExperience = function(req, res) {
 		.then(branches => {
 			responseData.branches = {};
 			branches.forEach(branch => {
-				choiceIdentifers.push.apply(branch.choice_identifiers);
+				choiceIdentifiers.push.apply(branch.choice_identifiers);
 				mediaOptionIdentifiers.push.apply(branch.media_option_identifiers);
 				responseData.branches[branch.branch_identifier] = branch;
 			});

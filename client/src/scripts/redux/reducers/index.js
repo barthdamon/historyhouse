@@ -4,18 +4,15 @@ let reducer = (state = {}, action) => {
 	switch (action.type) {
 		case 'EXPERIENCE_SELECTED':
 	      return state
-		      // ...state,
-		      // {
-		      //    id: action.id,
-		      //    description: action.description,
-		      //    url: action.url
-		      // }
+	      	return Object.assign({}, state, {
+		      	selectedExperience: action.selectedExperience,
+		      	selectedExperienceData: action.selectedExperienceData
+      		})
 		   break;
 	   case 'DISPLAY_EXPERIENCES':
-	      return state
-		      return Object.assign({}, state, {
-			      availableExperiences: action.experiences
-	      	})
+	      return Object.assign({}, state, {
+		      availableExperiences: action.experiences
+      	})
 		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
 	      return Object.assign({}, state, {

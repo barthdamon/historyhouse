@@ -28,13 +28,15 @@ class Home extends Component {
   }
 
 	render() {
-    if (this.props.experienceSelections)
+    console.log("rendering with experiences");
+    if (this.props.availableExperiences)
     {
-      var experienceSelections = this.props.experienceSelections.map((selection) => {
-        return <li><ExperienceSelection experience={selection}></ExperienceSelection></li>;
+      var availableExperiences = this.props.availableExperiences.map((selection) => {
+        let selectionKey = selection.experience_identifier;
+        return <li key={selectionKey}><ExperienceSelection experience={selection}></ExperienceSelection></li>;
       });
 
-      return <div><ul>{experienceSelections}</ul></div>;
+      return <div><ul>{availableExperiences}</ul></div>;
     }
     else
     {
