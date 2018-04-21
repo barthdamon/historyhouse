@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import actions from '../../redux/actions';
 
-import ReactPlayer from 'react-player'
+import ReactPlayer from 'react-player';
+import PlayerWindow from './PlayerWindow';
 
 /*
   NOTES:
@@ -25,23 +26,47 @@ class RMHPlayer extends Component {
 
   constructor(props) {
     super(props);
-    //this.handlers = createHandlers(this.props.dispatch);
+    this.handleNewPlayer = this.handleNewPlayer.bind(this);
+  }
+
+  handleNewPlayer(inPlayer)
+  {
+    if (inPlayer)
+    {
+      inPlayer.playing = true;  
+    }
   }
 
   render() {
     console.log("Rendering: " + this.props.currentBranch.branch_identifier);
     return (
-      <div className='player-wrapper'>
-        <ReactPlayer
-          className='react-player'
-          url={this.props.currentBranch.video_url}
-          width='100%'
-          height='100%'
-        />
+      <div>
+        <PlayerWindow src={this.props.currentBranch.video_url} loop={false} playerDelegate={this}/>
       </div>
+      // return <iframe ref={(videoembed) => { 
+      //   this.videoembed = videoembed;
+      //   this.listenForFrameLoad();
+      // }} title="History Experience" width="420" height="315" src={this.props.src}/>;
     )
   }
 
 }
+
+        // <ReactPlayer 
+        //   ref = {player => {
+        //     if (player)
+        //     {
+        //       console.log("New ref for player: " + player);
+        //       this.primaryPlayer = player;
+        //       player.playing = true;
+        //       this.handleNewPlayer(player);
+        //     }
+        //   }}
+        //   className='react-player'
+        //   url={this.props.currentBranch.video_url}
+        //   width='100%'
+        //   height='100%'
+        //   playing=true
+        // />
 
 export default connect()(RMHPlayer)
