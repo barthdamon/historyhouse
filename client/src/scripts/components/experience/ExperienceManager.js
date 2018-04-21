@@ -5,7 +5,7 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 
 // import MediaOption from './MediaOption';
-// import Choice from './Choice';
+import Choice from './Choice';
 import RMHPlayer from './RMHPlayer';
 // import DecisionTree from './DecisionTree';
 
@@ -25,27 +25,36 @@ class ExperienceManager extends Component {
 
 	constructor(props) {
 		super(props);
-		this.updateCurrentBranchData = this.updateCurrentBranchData.bind(this);
+		this.choiceSelected = this.choiceSelected.bind(this);
 	}
 
-	updateCurrentBranchData()
+	choiceSelected(inChoice)
 	{
 		// do this when a new choice is selected and call the action on the store...
+		console.log("CHOICE SELECTED!" + inChoice.choice_identifier);
 	}
 
 	componentDidMount()
 	{
-		this.updateCurrentBranchData();
+		//this.updateCurrentBranchData();
 	}
 
 	// Need a choice handler and a media option handler....
-
 	render() {
+		var choices = this.props.currentChoices.map(choice => {
+	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected}></Choice></li>;
+	   });
+
 		return (
-			<div width="420" height="315">
-				<RMHPlayer currentBranch={this.props.currentBranch} nextPotentialBranches={this.props.nextPotentialBranches}></RMHPlayer>
-			</div>
-		);
+			<div>
+				<div width="100%" height="50%">
+					<RMHPlayer currentBranch={this.props.currentBranch} nextPotentialBranches={this.props.nextPotentialBranches}></RMHPlayer>
+				</div>
+		      <div>
+		      	<ul>{choices}</ul>
+		      </div>;
+		   </div>
+	   );
 	}
 }
 
