@@ -27,41 +27,53 @@ class RMHPlayer extends Component {
   constructor(props) {
     super(props);
     this.handleNewPlayer = this.handleNewPlayer.bind(this);
+    this.playerReferences = [];
   }
 
-  handleNewPlayer(inPlayer)
+  handleNewPlayer(inPlayer, inBranch)
   {
     if (inPlayer)
     {
-      inPlayer.playing = true;  
+      let newReference = {
+        player: inPlayer,
+        branch: inBranch
+      };
+
+      this.playerReferences.push(newReference);
+      if (inBranch.branch_identifier != this.props.currentBranch.branch_identifier)
+      {
+        inPlayer.setInBackground();
+      }
     }
   }
 
   render() {
     console.log("Rendering: " + this.props.currentBranch.branch_identifier);
+    // If we already have the player ref's then just reuse them and change the props, 
+    // otherwise create all new ones.
     return (
       <div>
-        <PlayerWindow src={this.props.currentBranch.video_url} loop={false} playerDelegate={this}/>
+        <PlayerWindow
+          ref = {player => {
+            if (player)
+            {
+              console.log("New ref for player: " + player);
+              this.primaryPlayer = player;
+              player.playing = true;
+              this.handleNewPlayer(player);
+            }
+          }}
+         src={this.props.currentBranch.video_url} 
+         loop={false} 
+         playerDelegate={this}/>
       </div>
-      // return <iframe ref={(videoembed) => { 
-      //   this.videoembed = videoembed;
-      //   this.listenForFrameLoad();
-      // }} title="History Experience" width="420" height="315" src={this.props.src}/>;
     )
   }
 
 }
 
         // <ReactPlayer 
-        //   ref = {player => {
-        //     if (player)
-        //     {
-        //       console.log("New ref for player: " + player);
-        //       this.primaryPlayer = player;
-        //       player.playing = true;
-        //       this.handleNewPlayer(player);
-        //     }
-        //   }}
+
         //   className='react-player'
         //   url={this.props.currentBranch.video_url}
         //   width='100%'

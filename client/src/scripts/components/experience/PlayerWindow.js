@@ -15,6 +15,14 @@ class PlayerWindow extends Component {
 
   constructor(props) {
     super(props);
+    this.setInBackground = this.setInBackground.bind(this);
+  }
+
+  setInBackground()
+  {
+    this.playing = false;
+    this.muted = true;
+    //TODO: Seek to the beginning...
   }
 
   render() {
