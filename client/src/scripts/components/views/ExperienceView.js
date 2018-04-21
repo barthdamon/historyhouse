@@ -2,35 +2,59 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
+import PropTypes from 'prop-types';
 
 import Timeline from '../result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
 
 class ExperienceView extends Component {
 
+  static propTypes = {
+    selectedExperienceIdentifier: PropTypes.string,
+    selectedExperience: PropTypes.object,
+    experienceData: PropTypes.object,
+    result: PropTypes.object
+  };
+
 	constructor(props) {
 		super(props);
-
 		this.RenderForStage = this.RenderForStage.bind(this);
 	}
 
-	RenderForStage() {
-  		const bhasResultData = this.props.bHasResultData;
-  		// TODO: render loading for when video is finished...
-  		if (bhasResultData) {
-    		return (
-    			<div>
-    				<h1>TIMELINE:</h1>
-    				<Timeline result={this.props.result}></Timeline>
-    			</div>
-    		);
-  		}
+  componentDidMount() {
+    const identifier = this.props.selectedExperienceIdentifier;
+    if (identifier)
+    {
+      this.props.experienceSelected(identifier);
+    }
+  }
 
-  		return (
-  			<div>
-  				<ExperienceManager src="http://dev.eko.studio/?devhost=0.0.0.0%3A8000"></ExperienceManager>
-  			</div>
-  		);
+	RenderForStage() {
+    if (this.props.result)
+    {
+      //TODO: might want this to be it's own route to switch around with...
+      return (
+        <div>
+          <h1>TIMELINE:</h1>
+          <Timeline result={this.props.result}></Timeline>
+        </div>
+      );
+    }
+		else if (this.props.experienceData) {
+      return (
+        <div>
+          <ExperienceManager></ExperienceManager>
+        </div>
+      );
+		}
+    else
+    {
+      return (
+        <div>
+          Loading Experience...
+        </div>
+      );
+    }
 	}
 
 	render() {
@@ -42,17 +66,28 @@ class ExperienceView extends Component {
 	}
 }
 
+let createHandlers = function(dispatch) {
+  let experienceSelected = function(identifier) {
+    
+  };
+
+  return {
+    experienceSelected
+  };
+}
+
 function mapStateToProps(state) {
    return { 
-   	bHasResultData: state.reducer.bHasResultData,
-   	result: state.reducer.result,
-    experience: state.reducer.experience
+    selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
+    selectedExperience: state.reducer.selectedExperience,
+    experienceData: state.reducer.selectedExperienceData,
+    result: state.reducer.result
    };
 }
 
 function mapDispatchToProps(dispatch) {
   return {
-    actions: bindActionCreators(actions, dispatch)
+    experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))}
   };
 }
 

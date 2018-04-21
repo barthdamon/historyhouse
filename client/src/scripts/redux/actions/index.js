@@ -31,10 +31,15 @@ let actions = {
 	},
 
 // LOADING EXPERIENCES
-	loadExperience: (inExperienceSelected) => {
+	loadExperience: (inSelectedExperienceIdentifier) => {
 		return dispatch => {
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
-			var url = '/branches/' + inExperienceSelected.experience_identifier;
+			dispatch({
+				type: 'EXPERIENCE_SELECTED',
+				selectedExperienceIdentifier: inSelectedExperienceIdentifier,
+			});
+
+			var url = '/branches/' + inSelectedExperienceIdentifier;
 			return fetch(url, {
 				method: 'GET',
 				headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
@@ -45,11 +50,12 @@ let actions = {
 				{
 					const json = JSON.parse(response._bodyInit);
 					// console.log("NON_JSONBODY: " + JSON.stringify(json));
-					const result = json.result;
+					const experienceData = json.experienceData;
+					const experience = json.experience;
 					dispatch({
-						type: 'EXPERIENCE_SELECTED',
-						selectedExperience: inExperienceSelected,
-						selectedExperienceData: result
+						type: 'EXPERIENCE_LOADED',
+						selectedExperience: experience,
+						selectedExperienceData: experienceData
 					});
 					//dispatch(dispatches.displayDecisionTimeline(jsonResult));
 				}

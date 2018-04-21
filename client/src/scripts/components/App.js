@@ -19,7 +19,7 @@ class App extends Component {
   render() {
     return (
       <div>
-        <h1>Refolded History</h1>
+        <h1>Remake History</h1>
         <ul>
           <li>
             <Link to={`/view`}>
