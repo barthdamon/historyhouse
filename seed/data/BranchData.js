@@ -9,7 +9,7 @@ let branches = [
 		title: "Branch One",
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
-		video_url: "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+		video_url: "https://s3.amazonaws.com/void-projects/MCThorDemo.mp4",
 		media_option_identifiers: ["test-media-option_1"],
 		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
 		default_choice_identifier: "choice-two",
@@ -21,7 +21,7 @@ let branches = [
 		title: "Branch Two",
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
-		video_url: "https://www.youtube.com/watch?v=rcfkSKBPMSc",
+		video_url: "https://s3.amazonaws.com/void-projects/Swiperight.mp4",
 		media_option_identifiers: ["test-media-option-2"],
 		choice_identifiers: [],
 		branch_result_identifier: "to-be"

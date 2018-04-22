@@ -42,12 +42,14 @@ class PlayerWindow extends Component {
           <ReactPlayer
           ref={this.ref}
           className='react-player'
+          controls={true}
           width='100%'
           height='100%'
           url={this.props.src}
           playing={true}
           loop={this.props.loop}
           playbackRate={1}
+          playsinline={true}
           volume={1}
           muted={!this.props.bIsPrimaryPlayer}
           onReady={() => console.log('onReady')}
