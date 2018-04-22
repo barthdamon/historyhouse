@@ -32,6 +32,7 @@ class ExperienceManager extends Component {
 	{
 		// do this when a new choice is selected and call the action on the store...
 		console.log("CHOICE SELECTED!" + inChoice.choice_identifier);
+		//this.primaryPlayer.
 	}
 
 	componentDidMount()
@@ -48,7 +49,14 @@ class ExperienceManager extends Component {
 		return (
 			<div>
 				<div width="100%" height="50%">
-					<RMHPlayer currentBranch={this.props.currentBranch} nextPotentialBranches={this.props.nextPotentialBranches} playerReferences={[]}></RMHPlayer>
+					<RMHPlayer          
+					ref = {player => {
+		         if (player)
+		         {
+		            this.primaryPlayer = player;
+		         }}}
+		         currentBranch={this.props.currentBranch}
+		         nextPotentialBranches={this.props.nextPotentialBranches}></RMHPlayer>
 				</div>
 		      <div>
 		      	<ul>{choices}</ul>

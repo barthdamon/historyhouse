@@ -8,20 +8,30 @@ import ReactPlayer from 'react-player';
 class PlayerWindow extends Component {
 
   static propTypes = {
+    branchIdentifier: PropTypes.string.isRequired,
     src: PropTypes.string.isRequired,
     loop: PropTypes.bool.isRequired,
-    playerDelegate: PropTypes.object.isRequired
+    playerDelegate: PropTypes.object.isRequired,
+    bIsPrimaryPlayer: PropTypes.bool.isRequired
   };
 
   constructor(props) {
     super(props);
     this.setInBackground = this.setInBackground.bind(this);
+    this.setInForeground = this.setInForeground.bind(this);
   }
 
   setInBackground()
   {
     this.playing = false;
     this.muted = true;
+    //TODO: Seek to the beginning...
+  }
+
+  setInForeground()
+  {
+    this.playing = true;
+    this.muted = false;
     //TODO: Seek to the beginning...
   }
 
@@ -39,7 +49,7 @@ class PlayerWindow extends Component {
           loop={this.props.loop}
           playbackRate={1}
           volume={1}
-          muted={false}
+          muted={this.props.bIsPrimaryPlayer}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}
@@ -64,6 +74,8 @@ class PlayerWindow extends Component {
         </table>
       </div>
     );
+
+    //TODO: pause immediately if not the primary player...
   }
 
 }
