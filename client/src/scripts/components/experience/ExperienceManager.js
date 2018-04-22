@@ -20,12 +20,12 @@ class ExperienceManager extends Component {
    	experienceData: PropTypes.object,
    	currentBranch: PropTypes.object,
    	currentChoices: PropTypes.array,
-   	nextPotentialBranches: PropTypes.array
+   	nextPotentialBranches: PropTypes.array,
+   	choiceSelected: PropTypes.func
   	};
 
 	constructor(props) {
 		super(props);
-		this.choiceSelected = this.choiceSelected.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -33,6 +33,7 @@ class ExperienceManager extends Component {
 		// do this when a new choice is selected and call the action on the store...
 		console.log("CHOICE SELECTED!" + inChoice.choice_identifier);
 		//this.primaryPlayer.
+		this.props.choiceSelected(inChoice);
 	}
 
 	componentDidMount()
@@ -43,7 +44,7 @@ class ExperienceManager extends Component {
 	// Need a choice handler and a media option handler....
 	render() {
 		var choices = this.props.currentChoices.map(choice => {
-	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected}></Choice></li>;
+	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}></Choice></li>;
 	   });
 
 		return (
@@ -77,9 +78,9 @@ function mapStateToProps(state) {
 }
 
 function mapDispatchToProps(dispatch) {
-  return {
-    actions: bindActionCreators(actions, dispatch)
-  };
+	return {
+		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))}
+	};
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(ExperienceManager);

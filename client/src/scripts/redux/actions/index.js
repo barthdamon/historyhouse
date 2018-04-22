@@ -100,7 +100,16 @@ let actions = {
 				}
 			})
 		}
-	}
+	},
+
+	choiceSelected: (inChoice) => {
+		return dispatch => {
+			dispatch({
+				type: 'EXPERIENCE_CHOICE_SELECTED',
+				selectedChoice: inChoice
+			});
+		}
+	},
 
 };
 

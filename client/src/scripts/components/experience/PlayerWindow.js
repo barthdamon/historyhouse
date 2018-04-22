@@ -49,7 +49,7 @@ class PlayerWindow extends Component {
           loop={this.props.loop}
           playbackRate={1}
           volume={1}
-          muted={this.props.bIsPrimaryPlayer}
+          muted={!this.props.bIsPrimaryPlayer}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}

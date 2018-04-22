@@ -27,7 +27,6 @@ class RMHPlayer extends Component {
   constructor(props) {
     super(props);
     this.handleNewPlayer = this.handleNewPlayer.bind(this);
-    this.getPlayerWindows = this.getPlayerWindows.bind(this);
     this.getBranchesForEachWindow = this.getBranchesForEachWindow.bind(this);
   }
 
@@ -138,48 +137,6 @@ class RMHPlayer extends Component {
     });
 
     return windowBranches;
-  }
-
-
-  getPlayerWindows()
-  {
-    var branches = this.props.nextPotentialBranchs ? this.props.nextPotentialBranches : [];
-    branches.push(this.props.currentBranch);
-    if (this.props.playerReferences.length == 0)
-    {
-      var playerWindows = branches.map((branch) => {
-        let branchUrl = branch.video_url;
-        return (
-          <PlayerWindow
-          ref = {player => {
-            if (player)
-            {
-              console.log("New ref for player: " + player);
-              this.handleNewPlayer(player, branch);
-            }
-          }}
-          branchIdentifier={branch.branch_identifier}
-          src={branchUrl} 
-          loop={false} 
-          playerDelegate={this}/>
-        )
-      });
-      return playerWindows;
-    }
-    else
-    {
-      var nextBranchesToSeed = this.props.nextPotentialBranches;
-      var playerReferenceHTML = this.playerReferences.map(player => {
-        if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
-        {
-          player.setInForeground();
-        }
-        return (
-          player
-        );
-      });
-      return playerReferenceHTML;
-    }
   }
 
 }

@@ -66,15 +66,6 @@ class ExperienceView extends Component {
 	}
 }
 
-let createHandlers = function(dispatch) {
-  let experienceSelected = function(identifier) {
-    
-  };
-
-  return {
-    experienceSelected
-  };
-}
 
 function mapStateToProps(state) {
    return { 
