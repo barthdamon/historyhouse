@@ -48,7 +48,7 @@ class ExperienceManager extends Component {
 		return (
 			<div>
 				<div width="100%" height="50%">
-					<RMHPlayer currentBranch={this.props.currentBranch} nextPotentialBranches={this.props.nextPotentialBranches}></RMHPlayer>
+					<RMHPlayer currentBranch={this.props.currentBranch} nextPotentialBranches={this.props.nextPotentialBranches} playerReferences={[]}></RMHPlayer>
 				</div>
 		      <div>
 		      	<ul>{choices}</ul>

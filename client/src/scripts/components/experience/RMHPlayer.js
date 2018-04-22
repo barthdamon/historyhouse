@@ -21,25 +21,25 @@ class RMHPlayer extends Component {
 
   static propTypes = {
     currentBranch: PropTypes.object.isRequired,
-    nextPotentialBranches: PropTypes.array
+    nextPotentialBranches: PropTypes.array,
+    playerReferences: PropTypes.array
   };
 
   constructor(props) {
     super(props);
     this.handleNewPlayer = this.handleNewPlayer.bind(this);
-    this.playerReferences = [];
+    this.getPlayerWindows = this.getPlayerWindows.bind(this);
   }
 
   handleNewPlayer(inPlayer, inBranch)
   {
     if (inPlayer)
     {
-      let newReference = {
-        player: inPlayer,
-        branch: inBranch
-      };
-
-      this.playerReferences.push(newReference);
+      // let newReference = {
+      //   player: inPlayer,
+      //   branch: inBranch
+      // };
+      this.props.playerReferences.push(inPlayer);
       if (inBranch.branch_identifier != this.props.currentBranch.branch_identifier)
       {
         inPlayer.setInBackground();
@@ -47,38 +47,58 @@ class RMHPlayer extends Component {
     }
   }
 
+  getPlayerWindows()
+  {
+    var branches = this.props.nextPotentialBranchs ? this.props.nextPotentialBranches : [];
+    branches.push(this.props.currentBranch);
+    if (this.props.playerReferences.length == 0)
+    {
+      var playerWindows = branches.map((branch) => {
+        let branchUrl = branch.video_url;
+        return (
+          <PlayerWindow
+          ref = {player => {
+          if (player)
+          {
+            console.log("New ref for player: " + player);
+            this.primaryPlayer = player;
+            player.playing = true;
+            this.handleNewPlayer(player, branch);
+          }
+          }}
+          src={branchUrl} 
+          loop={false} 
+          playerDelegate={this}/>
+        )
+      });
+      return playerWindows;
+    }
+    else
+    {
+      var playerReferenceHTML = this.playerReferences.map(player => {
+        return (
+          player
+        );
+      });
+      return playerReferenceHTML;
+    }
+  }
+
   render() {
     console.log("Rendering: " + this.props.currentBranch.branch_identifier);
     // If we already have the player ref's then just reuse them and change the props, 
     // otherwise create all new ones.
+
+
+    var playerWindows = this.getPlayerWindows();
+
     return (
       <div>
-        <PlayerWindow
-          ref = {player => {
-            if (player)
-            {
-              console.log("New ref for player: " + player);
-              this.primaryPlayer = player;
-              player.playing = true;
-              this.handleNewPlayer(player);
-            }
-          }}
-         src={this.props.currentBranch.video_url} 
-         loop={false} 
-         playerDelegate={this}/>
+        {playerWindows}
       </div>
     )
   }
 
 }
-
-        // <ReactPlayer 
-
-        //   className='react-player'
-        //   url={this.props.currentBranch.video_url}
-        //   width='100%'
-        //   height='100%'
-        //   playing=true
-        // />
 
 export default connect()(RMHPlayer)
