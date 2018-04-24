@@ -35,12 +35,31 @@ class PlayerWindow extends Component {
     //TODO: Seek to the beginning...
   }
 
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+    if (this.props.bIsPrimaryPlayer)
+    {
+      this.player.getInternalPlayer().setCurrentTime(0);
+    }
+  }
+
+  ref = player => {
+    this.player = player
+  }
+
   render() {
     return (
       <div>
         <div className='player-wrapper'>
           <ReactPlayer
           ref={this.ref}
+          config={{
+            vimeo: {
+              playerVars: { 
+                showinfo: 1 
+              }
+            }
+          }}
           className='react-player'
           controls={true}
           width='100%'
@@ -49,7 +68,8 @@ class PlayerWindow extends Component {
           playing={true}
           loop={this.props.loop}
           playbackRate={1}
-          playsinline={true}
+          //plays inline = false means it will try to go fullscreen...
+          playsinline={!this.props.bIsPrimaryPlayer}
           volume={1}
           muted={!this.props.bIsPrimaryPlayer}
           onReady={() => console.log('onReady')}
