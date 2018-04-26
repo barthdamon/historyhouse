@@ -54,8 +54,12 @@ class RMHPlayer extends Component {
     // Window Three
 
     var windowBranches = this.getBranchesForEachWindow();
+    var containerStyle = {
+      position: 'relative'
+    }
+
     return (
-      <div>
+      <div id="container" style={containerStyle}>
 
         <PlayerWindow
         ref = {player => {
@@ -125,7 +129,11 @@ class RMHPlayer extends Component {
     }
 
     var playerReferences = [this.playerOne, this.playerTwo, this.playerThree];
-    var windowBranches = [{},{},{}];
+    let defaultBranchData = {
+      "branch_identifier" : "placeholder_branch",
+      "video_url" : "https://vimeo.com/87110435"
+    };
+    var windowBranches = [defaultBranchData,defaultBranchData,defaultBranchData];
     for (const [index, player] of playerReferences.entries()) {
       if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
       {

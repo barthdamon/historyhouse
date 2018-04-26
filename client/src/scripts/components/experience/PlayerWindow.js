@@ -65,12 +65,21 @@ class PlayerWindow extends Component {
     this.player = player
   }
 
-
-
   render() {
+
+    var visibility = this.props.bIsPrimaryPlayer ? 'visible' : 'hidden';
+    var playerStyle = {
+      position: 'absolute',
+      // color: 'white',
+      // backgroundImage: 'url(' + imgUrl + ')',
+      // WebkitTransition: 'all', // note the capital 'W' here
+      // msTransition: 'all' // 'ms' is the only lowercase vendor prefix
+      visibility: visibility
+    };
+
     return (
       <div>
-        <div className='player-wrapper'>
+        <div className='player-wrapper' style={playerStyle}>
           <ReactPlayer
           ref={this.ref}
           config={{
@@ -91,8 +100,8 @@ class PlayerWindow extends Component {
           //plays inline = false means it will try to go fullscreen...
           playsinline={!this.props.bIsPrimaryPlayer}
           volume={1}
-//          muted={!this.props.bIsPrimaryPlayer}
-          muted={true}
+          muted={!this.props.bIsPrimaryPlayer}
+//          muted={true}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}
