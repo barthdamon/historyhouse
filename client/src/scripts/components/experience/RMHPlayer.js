@@ -111,6 +111,7 @@ class RMHPlayer extends Component {
         onPrimaryProgress={this.props.onUpdate.bind(this)}
         onPrimaryDuration={this.props.onDuration.bind(this)}
         bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}/>
+        
       </div>
 
       //TODO: have a player that is designated to looping while the choices linger...

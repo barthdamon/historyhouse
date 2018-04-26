@@ -114,16 +114,6 @@ class PlayerWindow extends Component {
           onDuration={this.onDuration.bind(this)}
           />
         </div>
-
-        <table>
-          <tbody>
-            <tr>
-              <th>Controls</th>
-              <td>
-              </td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     );
 

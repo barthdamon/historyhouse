@@ -66,9 +66,18 @@ class ExperienceManager extends Component {
 		//    });
 		// }
 
+		var choiceDivStyle = {
+			'position': 'absolute',
+			'zIndex': '300000'
+		}
+
+		var playerDivStyle = {
+			'zIndex': '1'
+		}
+
 		return (
 			<div>
-				<div width="100%" height="50%">
+				<div width="100%" height="50%" style={playerDivStyle}>
 					<RMHPlayer          
 						ref = {player => {
 			         if (player)
@@ -81,9 +90,9 @@ class ExperienceManager extends Component {
 			         onDuration={this.onDurationAcquired}
 			      />
 				</div>
-		      <div>
+		      <div style={choiceDivStyle}>
 		      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
-		      </div>;
+		      </div>
 		   </div>
 	   );
 	}
