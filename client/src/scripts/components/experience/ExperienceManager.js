@@ -67,8 +67,10 @@ class ExperienceManager extends Component {
 		// }
 
 		var choiceDivStyle = {
-			'position': 'absolute',
-			'zIndex': '300000'
+			position: 'absolute',
+			zIndex: '300000',
+			height: '300px',
+			width: '500px'
 		}
 
 		var playerDivStyle = {

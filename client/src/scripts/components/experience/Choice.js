@@ -23,10 +23,19 @@ class Choice extends Component {
   }
 
   render() {
+    var choiceStyle = {
+      backgroundColor: 'rgba(192, 192, 192, 0.5)',
+      cursor: 'pointer'
+    }
+
     console.log("Rendering: " + this.props.choice.choice_identifier);
     return (
-      <div onClick={this.onChoiceClicked}>
-        <h1>{this.props.choice.title}</h1>
+      <div>
+        <a>
+          <div style={choiceStyle}onClick={this.onChoiceClicked}>
+            <h1>{this.props.choice.title}</h1>
+          </div>
+        </a>
       </div>
     )
   }

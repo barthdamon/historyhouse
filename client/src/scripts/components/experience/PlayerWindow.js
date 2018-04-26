@@ -90,9 +90,9 @@ class PlayerWindow extends Component {
             }
           }}
           className='react-player'
-          controls={true}
-          width='100%'
-          height='100%'
+          controls={false}
+          width='500px'
+          height='300px'
           url={this.props.src}
           playing={true}
           loop={this.props.loop}
@@ -121,6 +121,19 @@ class PlayerWindow extends Component {
   }
 
 }
+
+      /*  <div className='player-wrapper' style={playerStyle}>
+          <iframe 
+            ref={this.ref}
+            src={this.props.src}
+            width="500" 
+            height="281" 
+            frameborder="0" 
+            webkitallowfullscreen={true} 
+            mozallowfullscreen={true} 
+            allowfullscreen={true}
+          />
+        </div> */
 
 
 
