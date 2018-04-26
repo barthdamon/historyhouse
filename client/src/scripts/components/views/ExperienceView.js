@@ -23,10 +23,10 @@ class ExperienceView extends Component {
 
   componentDidMount() {
     const identifier = this.props.selectedExperienceIdentifier;
-    if (identifier)
-    {
-      this.props.experienceSelected(identifier);
-    }
+    // if (identifier)
+    // {
+    //   this.props.experienceSelected(identifier);
+    // }
   }
 
 	RenderForStage() {

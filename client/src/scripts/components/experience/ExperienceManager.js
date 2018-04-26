@@ -20,14 +20,15 @@ class ExperienceManager extends Component {
    	experience: PropTypes.object,
    	experienceData: PropTypes.object,
    	currentBranch: PropTypes.object,
-   	currentChoices: PropTypes.array,
-   	currentMediaOptions: PropTypes.array,
+   	currentAvailableChoices: PropTypes.array,
    	nextPotentialBranches: PropTypes.array,
    	choiceSelected: PropTypes.func
   	};
 
 	constructor(props) {
 		super(props);
+		this.onUpdate = this.props.onUpdate.bind(this);
+		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -36,6 +37,7 @@ class ExperienceManager extends Component {
 		console.log("CHOICE SELECTED!" + inChoice.choice_identifier);
 		//this.primaryPlayer.
 		this.props.choiceSelected(inChoice);
+		this.getAvailableChoices.bind(this);
 	}
 
 	componentDidMount()
@@ -43,11 +45,26 @@ class ExperienceManager extends Component {
 		//this.updateCurrentBranchData();
 	}
 
-	// Need a choice handler and a media option handler....
-	render() {
-		var choices = this.props.currentChoices.map(choice => {
+	getAvailableChoices(inAvailableChoices)
+	{
+		var choices = inAvailableChoices.map(choice => {
+			console.log("Mapping available choices");
 	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}></Choice></li>;
 	   });
+	   return choices;
+	}
+
+	// Need a choice handler and a media option handler....
+	render() {
+		console.log("RERENDERING EXPERIENCE MANAGER");
+		// var choices = <div></div>
+		// if (this.props.currentAvailableChoices)
+		// {
+		// 	choices = this.props.currentAvailableChoices.map(choice => {
+		// 		console.log("Mapping available choices");
+		//      	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}></Choice></li>;
+		//    });
+		// }
 
 		return (
 			<div>
@@ -60,11 +77,12 @@ class ExperienceManager extends Component {
 			         }}}
 			         currentBranch={this.props.currentBranch}
 			         nextPotentialBranches={this.props.nextPotentialBranches}
-			         onUpdate={this.props.onUpdate.bind(this)}
+			         onUpdate={this.onUpdate}
+			         onDuration={this.onDurationAcquired}
 			      />
 				</div>
 		      <div>
-		      	<ul>{choices}</ul>
+		      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
 		      </div>;
 		   </div>
 	   );
@@ -76,12 +94,10 @@ function mapStateToProps(state) {
      	experience: state.reducer.selectedExperience,
    	experienceData: state.reducer.selectedExperienceData,
    	currentBranch: state.reducer.currentBranch,
-   	currentChoices: state.reducer.currentChoices,
-   	currentMediaOptions: state.reducer.currentMediaOptions,
-   	nextPotentialBranches: state.reducer.nextPotentialBranches,
-
+   	currentAvailableChoices: state.reducer.currentAvailableChoices,
+   	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
+   	nextPotentialBranches: state.reducer.nextPotentialBranches
    	// Props that logic in reducer decides:
-
    };
 }
 

@@ -39,7 +39,7 @@ class PlayerWindow extends Component {
 
   componentDidUpdate(prevProps, prevState, snapshot)
   {
-    if (this.props.bIsPrimaryPlayer)
+    if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
       this.player.getInternalPlayer().setCurrentTime(0);
     }
@@ -91,7 +91,8 @@ class PlayerWindow extends Component {
           //plays inline = false means it will try to go fullscreen...
           playsinline={!this.props.bIsPrimaryPlayer}
           volume={1}
-          muted={!this.props.bIsPrimaryPlayer}
+//          muted={!this.props.bIsPrimaryPlayer}
+          muted={true}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}
@@ -100,8 +101,8 @@ class PlayerWindow extends Component {
           onSeek={e => console.log('onSeek', e)}
           onEnded={() => console.log('onEnd')}
           onError={e => console.log('onError', e)}
-          onProgress={this.props.onProgress.bind(this)}
-          onDuration={this.props.onDuration.bind(this)}
+          onProgress={this.onProgress.bind(this)}
+          onDuration={this.onDuration.bind(this)}
           />
         </div>
 

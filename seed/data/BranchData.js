@@ -31,7 +31,7 @@ let branches = [
 		title: "Branch Three",
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
-		video_url: "https://www.youtube.com/watch?v=QE3yMEfpk6E",
+		video_url: "https://vimeo.com/166240148",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "not-to-be"

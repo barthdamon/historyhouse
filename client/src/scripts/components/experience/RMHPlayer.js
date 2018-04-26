@@ -70,8 +70,8 @@ class RMHPlayer extends Component {
         src={windowBranches[0].video_url} 
         loop={false} 
         playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate}
-        onPrimaryDuration={this.props.onDuration}
+        onPrimaryProgress={this.props.onUpdate.bind(this)}
+        onPrimaryDuration={this.props.onDuration.bind(this)}
         bIsPrimaryPlayer={windowBranches[0].branch_identifier == this.props.currentBranch.branch_identifier}/>
         
         <PlayerWindow
@@ -87,8 +87,8 @@ class RMHPlayer extends Component {
         src={windowBranches[1].video_url} 
         loop={false} 
         playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate}
-        onPrimaryDuration={this.props.onDuration}
+        onPrimaryProgress={this.props.onUpdate.bind(this)}
+        onPrimaryDuration={this.props.onDuration.bind(this)}
         bIsPrimaryPlayer={windowBranches[1].branch_identifier == this.props.currentBranch.branch_identifier}/>
 
         <PlayerWindow
@@ -104,8 +104,8 @@ class RMHPlayer extends Component {
         src={windowBranches[2].video_url} 
         loop={false} 
         playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate}
-        onPrimaryDuration={this.props.onDuration}
+        onPrimaryProgress={this.props.onUpdate.bind(this)}
+        onPrimaryDuration={this.props.onDuration.bind(this)}
         bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}/>
       </div>
 

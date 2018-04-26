@@ -1,8 +1,20 @@
 import getNextDataForBranch from './branchData';
 
+let getAvailableChoices = (inCurrentChoices, inCurrentlyAvailableChoices, inTimeElapsed) => {
+	var availableChoices = inCurrentlyAvailableChoices != null ? inCurrentlyAvailableChoices : [];
+	inCurrentChoices.forEach(choice => {
+		let alreadyAvailable = inCurrentlyAvailableChoices.includes(choice);
+		if (choice.time_to_present <= inTimeElapsed && !alreadyAvailable)
+		{
+			availableChoices.push(choice);
+		}
+	});
+	return availableChoices;
+};
+
+
 let playerReducer = (state = {}, action) => {
 	switch (action.type) {
-
 		case 'PRIMARY_VIDEO_DURATION_ACQUIRED':
 			return Object.assign({}, state, {
 	      	primaryVideoDuration: action.primaryVideoDuration,
@@ -12,16 +24,22 @@ let playerReducer = (state = {}, action) => {
 			// Most important function in the reducer.
 			// On update looks for next available choices, ect
 			// should also probably deal with looping, choice expiration, ect...
-			var availableChoices = state.currentAvailableChoices;
-			availableChoices.push(action.newAvailableChoice);
+			//let timeRemaining = state.primaryVideoDuration - action.primaryVideoElapsed;
+			let elapsed = action.primaryVideoElapsed;
+			console.log("Video elapsed: " + elapsed);
+			console.log("current choices: " + state.currentChoices);
+			let availableChoices = getAvailableChoices(state.currentChoices, state.currentAvailableChoices, elapsed);
 
-			var availableMediaOptions = state.currentAvailableMediaOptions;
-			availableMediaOptions.push(action.newAvailableMediaOption);
+			// availableChoices.f
+			// availableChoices.push(action.newAvailableChoice);
+
+			// var availableMediaOptions = state.currentAvailableMediaOptions;
+			// availableMediaOptions.push(action.newAvailableMediaOption);
 
 			return Object.assign({}, state, {
-	      	primaryVideoElapsed: action.primaryVideoElapsed,
+	      	primaryVideoElapsed: elapsed,
 	      	currentAvailableChoices: availableChoices,
-	      	currentAvailableMediaOptions: availableMediaOptions,
+	      	// currentAvailableMediaOptions: availableMediaOptions,
       	})
 			break;
 		case 'CHOICE_SELECTED':
