@@ -4,9 +4,10 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 
-// import MediaOption from './MediaOption';
-import Choice from './Choice';
 import RMHPlayer from './RMHPlayer';
+import Choice from './Choice';
+import MediaOption from './MediaOption';
+import MediaDisplay from './MediaDisplay';
 // import DecisionTree from './DecisionTree';
 
 /* This contains the player, 
@@ -20,6 +21,7 @@ class ExperienceManager extends Component {
    	experienceData: PropTypes.object,
    	currentBranch: PropTypes.object,
    	currentChoices: PropTypes.array,
+   	currentMediaOptions: PropTypes.array,
    	nextPotentialBranches: PropTypes.array,
    	choiceSelected: PropTypes.func
   	};
@@ -51,13 +53,15 @@ class ExperienceManager extends Component {
 			<div>
 				<div width="100%" height="50%">
 					<RMHPlayer          
-					ref = {player => {
-		         if (player)
-		         {
-		            this.primaryPlayer = player;
-		         }}}
-		         currentBranch={this.props.currentBranch}
-		         nextPotentialBranches={this.props.nextPotentialBranches}></RMHPlayer>
+						ref = {player => {
+			         if (player)
+			         {
+			            this.primaryPlayer = player;
+			         }}}
+			         currentBranch={this.props.currentBranch}
+			         nextPotentialBranches={this.props.nextPotentialBranches}
+			         onUpdate={this.props.onUpdate.bind(this)}
+			      />
 				</div>
 		      <div>
 		      	<ul>{choices}</ul>
@@ -73,13 +77,20 @@ function mapStateToProps(state) {
    	experienceData: state.reducer.selectedExperienceData,
    	currentBranch: state.reducer.currentBranch,
    	currentChoices: state.reducer.currentChoices,
+   	currentMediaOptions: state.reducer.currentMediaOptions,
    	nextPotentialBranches: state.reducer.nextPotentialBranches,
+
+   	// Props that logic in reducer decides:
+
    };
 }
 
 function mapDispatchToProps(dispatch) {
 	return {
-		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))}
+		onUpdate: (elapsed) => {dispatch(actions.onPrimaryVideoUpdate(elapsed))},
+		onDurationAcquired: (duration) => {dispatch(actions.onPrimaryVideoDurationAcquired(duration))},
+		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
+		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 	};
 }
 

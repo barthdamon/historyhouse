@@ -12,7 +12,9 @@ class PlayerWindow extends Component {
     src: PropTypes.string.isRequired,
     loop: PropTypes.bool.isRequired,
     playerDelegate: PropTypes.object.isRequired,
-    bIsPrimaryPlayer: PropTypes.bool.isRequired
+    bIsPrimaryPlayer: PropTypes.bool.isRequired,
+    onPrimaryProgress: PropTypes.func.isRequired,
+    onPrimaryDuration: PropTypes.func.isRequired
   };
 
   constructor(props) {
@@ -43,9 +45,27 @@ class PlayerWindow extends Component {
     }
   }
 
+  onProgress(p)
+  {
+    if (this.props.bIsPrimaryPlayer)
+    {
+      this.props.onPrimaryProgress(p.playedSeconds);
+    }
+  }
+
+  onDuration(inDuration)
+  {
+    if (this.props.bIsPrimaryPlayer)
+    {
+      this.props.onPrimaryDuration(inDuration);
+    }
+  }
+
   ref = player => {
     this.player = player
   }
+
+
 
   render() {
     return (
@@ -80,8 +100,8 @@ class PlayerWindow extends Component {
           onSeek={e => console.log('onSeek', e)}
           onEnded={() => console.log('onEnd')}
           onError={e => console.log('onError', e)}
-          onProgress={(p) => console.log('onStart', p)}
-          onDuration={(d) => console.log('onStart', d)}
+          onProgress={this.props.onProgress.bind(this)}
+          onDuration={this.props.onDuration.bind(this)}
           />
         </div>
 

@@ -1,37 +1,8 @@
 import { combineReducers } from 'redux';
 
-let getNextDataForBranch = ((currentBranch, experienceData) => {
-	var currentChoices = [];
-	var nextPotentialBranches = [];
-	console.log("Current branch: " + currentBranch.branch_identifier);
-	currentBranch.choice_identifiers.forEach(choiceIdentifier => {
-		let choice = experienceData.choices[choiceIdentifier];
-		if (choice)
-		{
-			currentChoices.push(choice);
-			//console.log("PUSHING CHOICE");
-		}
-		else
-		{
-			console.log("CHOICE NOT FOUND: " + choiceIdentifier);
-		}
-	});
+import player from './player';
+import getNextDataForBranch from './branchData';
 
-	currentChoices.forEach(choice => {
-	let nextBranch = experienceData.branches[choice.selected_branch_identifier];
-		if (nextBranch)
-		{
-			nextPotentialBranches.push(nextBranch);
-			//console.log("PUSHING NEXT BRANCH");
-		}
-		else
-		{
-			console.log("NEXT BRANCH NOT FOUND: " + nextBranch.selected_branch_identifier);
-		}
-	});
-
-	return {currentChoices: currentChoices, nextPotentialBranches: nextPotentialBranches};
-})
 
 let reducer = (state = {}, action) => {
 	switch (action.type) {
@@ -67,16 +38,6 @@ let reducer = (state = {}, action) => {
 		      result: action.result
       	})
 		   break;
-		case 'EXPERIENCE_CHOICE_SELECTED':
-			let newBranch = state.selectedExperienceData.branches[action.selectedChoice.selected_branch_identifier];
-			let choiceNextBranchData = getNextDataForBranch(newBranch, state.selectedExperienceData);
-
-			return Object.assign({}, state, {
-	      	currentBranch: newBranch,
-	      	currentChoices: choiceNextBranchData.currentChoices,
-	      	nextPotentialBranches: choiceNextBranchData.nextPotentialBranches
-      	})
-			break;
 		default:
 			return state;
 			break;
@@ -84,7 +45,8 @@ let reducer = (state = {}, action) => {
 };
 
 const rootReducer = combineReducers({
-	reducer
+	reducer,
+	player
 });
 
 export default rootReducer;

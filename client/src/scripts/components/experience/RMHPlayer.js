@@ -21,7 +21,9 @@ class RMHPlayer extends Component {
 
   static propTypes = {
     currentBranch: PropTypes.object.isRequired,
-    nextPotentialBranches: PropTypes.array
+    nextPotentialBranches: PropTypes.array,
+    onUpdate: PropTypes.func.isRequired,
+    onDuration: PropTypes.func.isRequired
   };
 
   constructor(props) {
@@ -68,8 +70,10 @@ class RMHPlayer extends Component {
         src={windowBranches[0].video_url} 
         loop={false} 
         playerDelegate={this}
+        onPrimaryProgress={this.props.onUpdate}
+        onPrimaryDuration={this.props.onDuration}
         bIsPrimaryPlayer={windowBranches[0].branch_identifier == this.props.currentBranch.branch_identifier}/>
-
+        
         <PlayerWindow
         ref = {player => {
           if (player)
@@ -83,6 +87,8 @@ class RMHPlayer extends Component {
         src={windowBranches[1].video_url} 
         loop={false} 
         playerDelegate={this}
+        onPrimaryProgress={this.props.onUpdate}
+        onPrimaryDuration={this.props.onDuration}
         bIsPrimaryPlayer={windowBranches[1].branch_identifier == this.props.currentBranch.branch_identifier}/>
 
         <PlayerWindow
@@ -98,8 +104,12 @@ class RMHPlayer extends Component {
         src={windowBranches[2].video_url} 
         loop={false} 
         playerDelegate={this}
+        onPrimaryProgress={this.props.onUpdate}
+        onPrimaryDuration={this.props.onDuration}
         bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}/>
       </div>
+
+      //TODO: have a player that is designated to looping while the choices linger...
     )
   }
 

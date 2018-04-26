@@ -2,6 +2,43 @@ import fetch from 'cross-fetch';
 
 
 let actions = {
+// EXPERIENCE ACTIONS:
+	onPrimaryVideoDurationAcquired: (inDuration) => {
+		return dispatch => {
+			dispatch({
+				type: 'PRIMARY_VIDEO_DURATION_ACQUIRED',
+				primaryVideoDuration: inDuration
+			});
+		}
+	},
+
+	onPrimaryVideoUpdate: (inElapsed) => {
+		return dispatch => {
+			dispatch({
+				type: 'PRIMARY_VIDEO_UPDATE',
+				primaryVideoElapsed: inElapsed
+			});
+		}
+	},
+
+	choiceSelected: (inChoice) => {
+		return dispatch => {
+			dispatch({
+				type: 'CHOICE_SELECTED',
+				selectedChoice: inChoice
+			});
+		}
+	},
+
+	mediaOptionSelected: (inOption) => {
+		return dispatch => {
+			dispatch({
+				type: 'MEDIA_OPTION_SELECTED',
+				selectedMediaOption: inOption
+			});
+		}
+	},
+
 
 // DISPLAYING EXPERIENCES
 	getExperiences: () => {
@@ -99,15 +136,6 @@ let actions = {
 					//dispatch(setErrorLoadingTimelineState(response.json));
 				}
 			})
-		}
-	},
-
-	choiceSelected: (inChoice) => {
-		return dispatch => {
-			dispatch({
-				type: 'EXPERIENCE_CHOICE_SELECTED',
-				selectedChoice: inChoice
-			});
 		}
 	},
 
