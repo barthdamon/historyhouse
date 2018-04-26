@@ -100,8 +100,8 @@ class PlayerWindow extends Component {
           //plays inline = false means it will try to go fullscreen...
           playsinline={!this.props.bIsPrimaryPlayer}
           volume={1}
-          muted={!this.props.bIsPrimaryPlayer}
-//          muted={true}
+         // muted={!this.props.bIsPrimaryPlayer}
+          muted={true}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}

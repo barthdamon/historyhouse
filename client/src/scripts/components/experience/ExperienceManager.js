@@ -21,6 +21,7 @@ class ExperienceManager extends Component {
    	experienceData: PropTypes.object,
    	currentBranch: PropTypes.object,
    	currentAvailableChoices: PropTypes.array,
+   	currentAvailableMediaOptions: PropTypes.array,
    	nextPotentialBranches: PropTypes.array,
    	choiceSelected: PropTypes.func
   	};
@@ -29,6 +30,8 @@ class ExperienceManager extends Component {
 		super(props);
 		this.onUpdate = this.props.onUpdate.bind(this);
 		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
+		this.getAvailableChoices.bind(this);
+		this.getAvailableMediaOptions.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -37,7 +40,13 @@ class ExperienceManager extends Component {
 		console.log("CHOICE SELECTED!" + inChoice.choice_identifier);
 		//this.primaryPlayer.
 		this.props.choiceSelected(inChoice);
-		this.getAvailableChoices.bind(this);
+	}
+
+	mediaOptionSelected(inMediaOption)
+	{
+		// do this when a new choice is selected and call the action on the store...
+		console.log("MEDIA OPTION SELECTED!" + inMediaOption.media_option_identifier);
+		this.props.mediaOptionSelected(inMediaOption);
 	}
 
 	componentDidMount()
@@ -48,10 +57,19 @@ class ExperienceManager extends Component {
 	getAvailableChoices(inAvailableChoices)
 	{
 		var choices = inAvailableChoices.map(choice => {
-			console.log("Mapping available choices");
-	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}></Choice></li>;
+			// console.log("Mapping available choices");
+	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}/></li>;
 	   });
 	   return choices;
+	}
+
+	getAvailableMediaOptions(inAvailableMediaOptions)
+	{
+		var options = inAvailableMediaOptions.map(option => {
+			// console.log("Mapping available media options");
+	     	return <li key={option.media_option_identifier}><MediaOption mediaOption={option} mediaOptionSelected={this.mediaOptionSelected.bind(this)}/></li>;
+	   });
+	   return options;
 	}
 
 	// Need a choice handler and a media option handler....
@@ -66,9 +84,18 @@ class ExperienceManager extends Component {
 		//    });
 		// }
 
+		var mediaOptionDivStyle = {
+			position: 'absolute',
+			marginTop: '200px',
+			zIndex: '2147483647',
+			height: '100px',
+			width: '500px'
+		}
+
 		var choiceDivStyle = {
 			position: 'absolute',
-			zIndex: '300000',
+			// this z-index supposed to overlay on fullscreen videos?
+			zIndex: '2147483647',
 			height: '300px',
 			width: '500px'
 		}
@@ -92,13 +119,17 @@ class ExperienceManager extends Component {
 			         onDuration={this.onDurationAcquired}
 			      />
 				</div>
-		      <div style={choiceDivStyle}>
+				<div style={choiceDivStyle}>
 		      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+		      </div>
+		      <div style={mediaOptionDivStyle}>
+		      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
 		      </div>
 		   </div>
 	   );
 	}
 }
+
 
 function mapStateToProps(state) {
    return { 

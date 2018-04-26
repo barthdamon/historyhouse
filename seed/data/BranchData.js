@@ -10,7 +10,7 @@ let branches = [
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
 		video_url: "https://vimeo.com/90509568?background=1",
-		media_option_identifiers: ["test-media-option_1"],
+		media_option_identifiers: ["test-media-option-1","test-media-option-2"],
 		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
 		default_choice_identifier: "choice-two",
 		lingering_video_loop_url: "url",

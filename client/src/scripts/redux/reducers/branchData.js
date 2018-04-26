@@ -1,6 +1,23 @@
-let getNextDataForBranch = ((currentBranch, experienceData) => {
+let getNextDataForBranch = (currentBranch, experienceData) => {
+	var currentMediaOptions = [];
+
 	var currentChoices = [];
 	var nextPotentialBranches = [];
+
+	currentBranch.media_option_identifiers.forEach(mediaOptionIdentifier => {
+		let option = experienceData.mediaOptions[mediaOptionIdentifier];
+		if (option)
+		{
+			currentMediaOptions.push(option);
+			//console.log("PUSHING CHOICE");
+		}
+		else
+		{
+			console.log("MEDIA OPTION NOT FOUND: " + mediaOptionIdentifier);
+		}
+	});
+
+
 	console.log("Current branch: " + currentBranch.branch_identifier);
 	currentBranch.choice_identifiers.forEach(choiceIdentifier => {
 		let choice = experienceData.choices[choiceIdentifier];
@@ -28,7 +45,7 @@ let getNextDataForBranch = ((currentBranch, experienceData) => {
 		}
 	});
 
-	return {currentChoices: currentChoices, nextPotentialBranches: nextPotentialBranches};
-})
+	return {currentMediaOptions: currentMediaOptions, currentChoices: currentChoices, nextPotentialBranches: nextPotentialBranches};
+}
 
 export default getNextDataForBranch;

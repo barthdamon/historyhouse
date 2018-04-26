@@ -2,25 +2,7 @@ import { combineReducers } from 'redux';
 
 import player from './player';
 import getNextDataForBranch from './branchData';
-
-let getAvailableChoices = (inCurrentChoices, inCurrentlyAvailableChoices, inTimeElapsed) => {
-	var availableChoices = [];
-	if (inCurrentlyAvailableChoices)
-	{
-		Array.prototype.push.apply(availableChoices, inCurrentlyAvailableChoices);
-	}
-	inCurrentChoices.forEach(choice => {
-		let alreadyAvailable = inCurrentlyAvailableChoices.includes(choice);
-		console.log("Choice already included" + alreadyAvailable);
-		if (choice.time_to_present <= inTimeElapsed && !alreadyAvailable)
-		{
-			availableChoices.push(choice);
-			console.log("Adding new available choice");
-		}
-	});
-	return availableChoices;
-};
-
+import getAvailableOptions from './getOptions';
 
 let reducer = (state = {}, action) => {
 	switch (action.type) {
@@ -41,6 +23,7 @@ let reducer = (state = {}, action) => {
 	      	selectedExperienceData: action.selectedExperienceData,
 	      	currentBranch: currentBranch,
 	      	currentChoices: nextDataForBranch.currentChoices,
+	      	currentMediaOptions: nextDataForBranch.currentMediaOptions,
 	      	nextPotentialBranches: nextDataForBranch.nextPotentialBranches
    		})
 		   break;
@@ -63,32 +46,18 @@ let reducer = (state = {}, action) => {
 
 
 
-
-		// case 'PRIMARY_VIDEO_DURATION_ACQUIRED':
-		// 	return Object.assign({}, state, {
-	 //      	primaryVideoDuration: action.primaryVideoDuration,
-  //     	})
-		// 	break;
+		 // PLAYER
 		case 'PRIMARY_VIDEO_UPDATE':
 			// Most important function in the reducer.
-			// On update looks for next available choices, ect
-			// should also probably deal with looping, choice expiration, ect...
-			//let timeRemaining = state.primaryVideoDuration - action.primaryVideoElapsed;
 			let elapsed = action.primaryVideoElapsed;
-			// console.log("Video elapsed: " + elapsed);
-			// console.log("current branch: " + state.currentBranch);
-			// console.log("current choices: " + state.currentChoices);
-			let availableChoices = getAvailableChoices(state.currentChoices, state.currentAvailableChoices, elapsed);
-			console.log("availableChoices: " + availableChoices);
-			// availableChoices.f
-			// availableChoices.push(action.newAvailableChoice);
+			let availableChoices = getAvailableOptions(state.currentChoices, elapsed);
+			let availableMediaOptions = getAvailableOptions(state.currentMediaOptions, elapsed);
 
-			// var availableMediaOptions = state.currentAvailableMediaOptions;
-			// availableMediaOptions.push(action.newAvailableMediaOption);
-
+			console.log("available media options: " + availableMediaOptions);
 			return Object.assign({}, state, {
 	      	primaryVideoElapsed: elapsed,
-	      	currentAvailableChoices: availableChoices
+	      	currentAvailableChoices: availableChoices,
+	      	currentAvailableMediaOptions: availableMediaOptions
       	})
 			break;
 		case 'CHOICE_SELECTED':
@@ -104,13 +73,7 @@ let reducer = (state = {}, action) => {
       	})
 			break;
 		 case 'MEDIA_OPTION_SELECTED':
-			// let newBranch = state.selectedExperienceData.branches[action.selectedChoice.selected_branch_identifier];
-			// let choiceNextBranchData = getNextDataForBranch(newBranch, state.selectedExperienceData);
-
 			// return Object.assign({}, state, {
-	  //     	currentBranch: newBranch,
-	  //     	currentChoices: choiceNextBranchData.currentChoices,
-	  //     	nextPotentialBranches: choiceNextBranchData.nextPotentialBranches
    //    	})
 			break;
 
