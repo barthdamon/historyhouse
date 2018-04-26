@@ -72,12 +72,16 @@ let reducer = (state = {}, action) => {
 	      	nextPotentialBranches: choiceNextBranchData.nextPotentialBranches
       	})
 			break;
-		 case 'MEDIA_OPTION_SELECTED':
-			// return Object.assign({}, state, {
-   //    	})
+		case 'MEDIA_OPTION_SELECTED':
+			return Object.assign({}, state, {
+				selectedMediaOption: action.selectedMediaOption
+       	})
 			break;
-
-
+		case 'MEDIA_DISPLAY_FINISHED':
+			return Object.assign({}, state, {
+				selectedMediaOption: null
+       	})
+			break;
 		default:
 			return state;
 			break;

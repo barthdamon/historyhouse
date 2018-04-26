@@ -20,6 +20,7 @@ class ExperienceManager extends Component {
    	experience: PropTypes.object,
    	experienceData: PropTypes.object,
    	currentBranch: PropTypes.object,
+   	selectedMediaOption: PropTypes.object,
    	currentAvailableChoices: PropTypes.array,
    	currentAvailableMediaOptions: PropTypes.array,
    	nextPotentialBranches: PropTypes.array,
@@ -87,7 +88,7 @@ class ExperienceManager extends Component {
 		var mediaOptionDivStyle = {
 			position: 'absolute',
 			marginTop: '200px',
-			zIndex: '2147483647',
+			zIndex: '2147483646',
 			height: '100px',
 			width: '500px'
 		}
@@ -95,7 +96,7 @@ class ExperienceManager extends Component {
 		var choiceDivStyle = {
 			position: 'absolute',
 			// this z-index supposed to overlay on fullscreen videos?
-			zIndex: '2147483647',
+			zIndex: '2147483646',
 			height: '300px',
 			width: '500px'
 		}
@@ -104,32 +105,41 @@ class ExperienceManager extends Component {
 			'zIndex': '1'
 		}
 
+// When media object is selected, still render everything. pass the selected media object to RMH player
+// for it to pause the primary player and play (in the background) the audio for the selected media option
+// TODO: might want the rmh player to load mediaOption background sounds while playing dynamically...
+// How many media options will be presented at once? Probably only ever one....
+
 		return (
 			<div>
-				<div width="100%" height="50%" style={playerDivStyle}>
-					<RMHPlayer          
-						ref = {player => {
-			         if (player)
-			         {
-			            this.primaryPlayer = player;
-			         }}}
-			         currentBranch={this.props.currentBranch}
-			         nextPotentialBranches={this.props.nextPotentialBranches}
-			         onUpdate={this.onUpdate}
-			         onDuration={this.onDurationAcquired}
-			      />
-				</div>
-				<div style={choiceDivStyle}>
-		      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+				<div id="rmh-player-container">
+					<div width="100%" height="50%" style={playerDivStyle}>
+						<RMHPlayer          
+							ref = {player => {
+				         if (player)
+				         {
+				            this.primaryPlayer = player;
+				         }}}
+				         currentBranch={this.props.currentBranch}
+				         nextPotentialBranches={this.props.nextPotentialBranches}
+				         onUpdate={this.onUpdate}
+				         onDuration={this.onDurationAcquired}
+				      />
+					</div>
+					<div style={choiceDivStyle}>
+			      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+			      </div>
+			      <div style={mediaOptionDivStyle}>
+			      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
+			      </div>
 		      </div>
-		      <div style={mediaOptionDivStyle}>
-		      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
+		      <div>
+		      	<MediaDisplay selectedMediaOption={this.props.selectedMediaOption} onModalFinished={this.props.mediaDisplayFinished.bind(this)}/> 
 		      </div>
 		   </div>
 	   );
 	}
 }
-
 
 function mapStateToProps(state) {
    return { 
@@ -138,7 +148,8 @@ function mapStateToProps(state) {
    	currentBranch: state.reducer.currentBranch,
    	currentAvailableChoices: state.reducer.currentAvailableChoices,
    	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
-   	nextPotentialBranches: state.reducer.nextPotentialBranches
+   	nextPotentialBranches: state.reducer.nextPotentialBranches,
+   	selectedMediaOption: state.reducer.selectedMediaOption
    	// Props that logic in reducer decides:
    };
 }
@@ -149,6 +160,7 @@ function mapDispatchToProps(dispatch) {
 		onDurationAcquired: (duration) => {dispatch(actions.onPrimaryVideoDurationAcquired(duration))},
 		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
 		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
+		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
 	};
 }
 

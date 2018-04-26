@@ -39,6 +39,14 @@ let actions = {
 		}
 	},
 
+	mediaDisplayFinished: () => {
+		return dispatch => {
+			dispatch({
+				type: 'MEDIA_DISPLAY_FINISHED'
+			});
+		}
+	},
+
 
 // DISPLAYING EXPERIENCES
 	getExperiences: () => {
