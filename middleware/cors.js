@@ -7,7 +7,8 @@ var cors = require('cors');
 
 var whitelist = [
    'http://0.0.0.0:8000',
-   'http://localhost:3000'
+   'http://localhost:3000',
+   'https://s3-us-west-1.amazonaws.com/historyhouse'
 ];
 
 var corsOptions = {

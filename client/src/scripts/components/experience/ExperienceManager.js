@@ -57,6 +57,11 @@ class ExperienceManager extends Component {
 
 	getAvailableChoices(inAvailableChoices)
 	{
+		if (this.props.selectedMediaOption)
+	   {
+	   	return <div></div>
+	   }
+	   
 		var choices = inAvailableChoices.map(choice => {
 			// console.log("Mapping available choices");
 	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}/></li>;
@@ -66,10 +71,16 @@ class ExperienceManager extends Component {
 
 	getAvailableMediaOptions(inAvailableMediaOptions)
 	{
+		if (this.props.selectedMediaOption)
+	   {
+	   	return <div></div>
+	   }
+
 		var options = inAvailableMediaOptions.map(option => {
 			// console.log("Mapping available media options");
 	     	return <li key={option.media_option_identifier}><MediaOption mediaOption={option} mediaOptionSelected={this.mediaOptionSelected.bind(this)}/></li>;
 	   });
+
 	   return options;
 	}
 
@@ -121,9 +132,10 @@ class ExperienceManager extends Component {
 				            this.primaryPlayer = player;
 				         }}}
 				         currentBranch={this.props.currentBranch}
-				         nextPotentialBranches={this.props.nextPotentialBranches}
 				         onUpdate={this.onUpdate}
 				         onDuration={this.onDurationAcquired}
+				         nextPotentialBranches={this.props.nextPotentialBranches}
+				         selectedMediaOption={this.props.selectedMediaOption}
 				      />
 					</div>
 					<div style={choiceDivStyle}>

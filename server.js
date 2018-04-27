@@ -37,6 +37,7 @@ io.on('connection', (client) => {
 //Mark: Route Vars
 var Experience = require('./routes/Experience.js');
 var Branch = require('./routes/Branch.js');
+var AWS = require('./routes/AWS.js');
 
 //MARK: ROUTES
 var publicRouter = express.Router();
@@ -48,6 +49,7 @@ publicRouter.get('/experiences', Experience.getExperiences);
 publicRouter.post('/experienceFinished', Experience.experienceFinished);
 
 publicRouter.get('/branches/:experienceId', Branch.getBranchesForExperience);
+publicRouter.get('/aws/mediaDisplays/:fileKey', AWS.getFile);
 
 app.use('/', publicRouter);
 

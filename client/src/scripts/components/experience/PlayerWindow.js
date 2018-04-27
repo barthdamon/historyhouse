@@ -14,31 +14,21 @@ class PlayerWindow extends Component {
     playerDelegate: PropTypes.object.isRequired,
     bIsPrimaryPlayer: PropTypes.bool.isRequired,
     onPrimaryProgress: PropTypes.func.isRequired,
-    onPrimaryDuration: PropTypes.func.isRequired
+    onPrimaryDuration: PropTypes.func.isRequired,
+    bBackgroundPlayerActive: PropTypes.bool.isRequired
   };
 
   constructor(props) {
     super(props);
-    this.setInBackground = this.setInBackground.bind(this);
-    this.setInForeground = this.setInForeground.bind(this);
-  }
-
-  setInBackground()
-  {
-    this.playing = false;
-    this.muted = true;
-    //TODO: Seek to the beginning...
-  }
-
-  setInForeground()
-  {
-    this.playing = true;
-    this.muted = false;
-    //TODO: Seek to the beginning...
   }
 
   componentDidUpdate(prevProps, prevState, snapshot)
   {
+    if (prevProps.bBackgroundPlayerActive || this.props.bBackgroundPlayerActive)
+    {
+      return;
+    }
+
     if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
       this.player.getInternalPlayer().setCurrentTime(0);
@@ -70,10 +60,6 @@ class PlayerWindow extends Component {
     var visibility = this.props.bIsPrimaryPlayer ? 'visible' : 'hidden';
     var playerStyle = {
       position: 'absolute',
-      // color: 'white',
-      // backgroundImage: 'url(' + imgUrl + ')',
-      // WebkitTransition: 'all', // note the capital 'W' here
-      // msTransition: 'all' // 'ms' is the only lowercase vendor prefix
       visibility: visibility
     };
 
@@ -94,14 +80,14 @@ class PlayerWindow extends Component {
           width='500px'
           height='300px'
           url={this.props.src}
-          playing={true}
+          playing={!this.props.bBackgroundPlayerActive}
           loop={this.props.loop}
           playbackRate={1}
           //plays inline = false means it will try to go fullscreen...
           playsinline={!this.props.bIsPrimaryPlayer}
           volume={1}
-         // muted={!this.props.bIsPrimaryPlayer}
-          muted={true}
+          muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
+          //muted={true}
           onReady={() => console.log('onReady')}
           onStart={() => console.log('onStart')}
           onPlay={() => console.log('onPlay')}

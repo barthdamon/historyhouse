@@ -5,6 +5,7 @@ import actions from '../../redux/actions';
 
 import ReactPlayer from 'react-player';
 import PlayerWindow from './PlayerWindow';
+import BackgroundPlayer from './BackgroundPlayer';
 
 /*
   NOTES:
@@ -21,15 +22,20 @@ class RMHPlayer extends Component {
 
   static propTypes = {
     currentBranch: PropTypes.object.isRequired,
-    nextPotentialBranches: PropTypes.array,
     onUpdate: PropTypes.func.isRequired,
-    onDuration: PropTypes.func.isRequired
+    onDuration: PropTypes.func.isRequired,
+    nextPotentialBranches: PropTypes.array,
+
+    // Media Options:
+    currentMediaOptions: PropTypes.array,
+    selectedMediaOption: PropTypes.object
   };
 
   constructor(props) {
     super(props);
     this.handleNewPlayer = this.handleNewPlayer.bind(this);
     this.getBranchesForEachWindow = this.getBranchesForEachWindow.bind(this);
+    this.getBackgroundPlayerSource = this.getBackgroundPlayerSource.bind(this);
   }
 
   handleNewPlayer(inPlayer, inBranch)
@@ -45,7 +51,6 @@ class RMHPlayer extends Component {
   }
 
   render() {
-
     // First go through each window and find out which window is the new primary window... 
     // then set that windows properties to the current branch (even though basically leaving it alone)
     // Then take the remaining two windows and portray them for the current branches next options...
@@ -53,69 +58,108 @@ class RMHPlayer extends Component {
     // Window Two
     // Window Three
 
+
+    // When selected media object still want to have all the players rendered. 
+    // Just want them paused and then to have the background window playing....
     var windowBranches = this.getBranchesForEachWindow();
     var containerStyle = {
       position: 'relative'
     }
 
     return (
-      <div id="container" style={containerStyle}>
+      <div>
+        <div id="container" style={containerStyle}>
 
-        <PlayerWindow
-        ref = {player => {
-          if (player)
-          {
-            this.playerOne = player;
-            console.log("New ref for player: " + player);
-            this.handleNewPlayer(player, windowBranches[0]);
-          }
-        }}
-        branchIdentifier={windowBranches[0].branch_identifier}
-        src={windowBranches[0].video_url} 
-        loop={false} 
-        playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate.bind(this)}
-        onPrimaryDuration={this.props.onDuration.bind(this)}
-        bIsPrimaryPlayer={windowBranches[0].branch_identifier == this.props.currentBranch.branch_identifier}/>
-        
-        <PlayerWindow
-        ref = {player => {
-          if (player)
-          {
-            this.playerTwo = player;
-            console.log("New ref for player: " + player);
-            this.handleNewPlayer(player, windowBranches[1]);
-          }
-        }}
-        branchIdentifier={windowBranches[1].branch_identifier}
-        src={windowBranches[1].video_url} 
-        loop={false} 
-        playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate.bind(this)}
-        onPrimaryDuration={this.props.onDuration.bind(this)}
-        bIsPrimaryPlayer={windowBranches[1].branch_identifier == this.props.currentBranch.branch_identifier}/>
+          <PlayerWindow
+            ref = {player => {
+              if (player)
+              {
+                this.playerOne = player;
+                console.log("New ref for player: " + player);
+                this.handleNewPlayer(player, windowBranches[0]);
+              }
+            }}
+            branchIdentifier={windowBranches[0].branch_identifier}
+            src={windowBranches[0].video_url} 
+            loop={false} 
+            playerDelegate={this}
+            onPrimaryProgress={this.props.onUpdate.bind(this)}
+            onPrimaryDuration={this.props.onDuration.bind(this)}
+            bBackgroundPlayerActive={this.props.selectedMediaOption != null}
+            bIsPrimaryPlayer={windowBranches[0].branch_identifier == this.props.currentBranch.branch_identifier}
+          />
+          
+          <PlayerWindow
+            ref = {player => {
+              if (player)
+              {
+                this.playerTwo = player;
+                console.log("New ref for player: " + player);
+                this.handleNewPlayer(player, windowBranches[1]);
+              }
+            }}
+            branchIdentifier={windowBranches[1].branch_identifier}
+            src={windowBranches[1].video_url} 
+            loop={false} 
+            playerDelegate={this}
+            onPrimaryProgress={this.props.onUpdate.bind(this)}
+            onPrimaryDuration={this.props.onDuration.bind(this)}
+            bBackgroundPlayerActive={this.props.selectedMediaOption != null}
+            bIsPrimaryPlayer={windowBranches[1].branch_identifier == this.props.currentBranch.branch_identifier}
+          />
 
-        <PlayerWindow
-        ref = {player => {
-          if (player)
-          {
-            this.playerThree = player;
-            console.log("New ref for player: " + player);
-            this.handleNewPlayer(player, windowBranches[2]);
-          }
-        }}
-        branchIdentifier={windowBranches[2].branch_identifier}
-        src={windowBranches[2].video_url} 
-        loop={false} 
-        playerDelegate={this}
-        onPrimaryProgress={this.props.onUpdate.bind(this)}
-        onPrimaryDuration={this.props.onDuration.bind(this)}
-        bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}/>
-        
+          <PlayerWindow
+            ref = {player => {
+              if (player)
+              {
+                this.playerThree = player;
+                console.log("New ref for player: " + player);
+                this.handleNewPlayer(player, windowBranches[2]);
+              }
+            }}
+            branchIdentifier={windowBranches[2].branch_identifier}
+            src={windowBranches[2].video_url} 
+            loop={false} 
+            playerDelegate={this}
+            onPrimaryProgress={this.props.onUpdate.bind(this)}
+            onPrimaryDuration={this.props.onDuration.bind(this)}
+            bBackgroundPlayerActive={this.props.selectedMediaOption != null}
+            bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}
+          />
+        </div>
+
+        <div>
+          <BackgroundPlayer
+            ref = {player => {
+              if (player)
+              {
+                this.backgroundPlayer = player;
+                console.log("New background player: " + player);
+              }
+            }}
+            src={this.getBackgroundPlayerSource()} 
+            loop={true}
+            playerDelegate={this}
+            bBackgroundPlayerActive={this.props.selectedMediaOption != null}
+          />
+        </div>
       </div>
-
-      //TODO: have a player that is designated to looping while the choices linger...
     )
+  }
+
+  getBackgroundPlayerSource()
+  {
+    if (this.props.selectedMediaOption)
+    {
+      return this.props.selectedMediaOption.background_url;
+    }
+
+    if (this.props.currentMediaOptions && this.props.currentMediaOptions.length > 0)
+    {
+      return this.props.currentMediaOptions[0].background_url;
+    }
+
+    return "";
   }
 
   getBranchesForEachWindow()
