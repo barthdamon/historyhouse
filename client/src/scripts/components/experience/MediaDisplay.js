@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Document } from 'react-pdf/dist/entry.webpack';
+//import { Document } from 'react-pdf/dist/entry.webpack';
 import Img from 'react-image';
 
 import Modal from 'react-modal';

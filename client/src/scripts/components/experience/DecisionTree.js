@@ -7,7 +7,7 @@ import getNextDataForBranch from '../../redux/reducers/branchData';
 //import ReactGitGraph from 'react-gitgraph';
 import * as SRD from "storm-react-diagrams";
 
-// require("storm-react-diagrams/dist/style.min.css");
+require("storm-react-diagrams/dist/style.min.css");
 
 
 
@@ -176,10 +176,15 @@ class DecisionTree extends Component {
 
   render() {
     //let template = this.getGraphTemplate();
+    // var diagramStyles = {
+    //   width: '500px',
+    //   height: '500px'
+    // }
+
     console.log("RERENDERING DECISION TREE");
     return (
       <div>
-        <SRD.DiagramWidget diagramEngine={this.engine}/>
+        <SRD.DiagramWidget className="srd-demo-canvas" diagramEngine={this.engine}/>
       </div>
     )
   }

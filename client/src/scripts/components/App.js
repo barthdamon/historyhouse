@@ -5,7 +5,6 @@ import { bindActionCreators } from 'redux';
 import PropTypes from 'prop-types';
 
 import actions from '../redux/actions';
-import './main.css';
 
 import Home from './views/Home.js';
 import ExperienceView from './views/ExperienceView.js';
