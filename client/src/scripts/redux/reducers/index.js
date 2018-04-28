@@ -21,6 +21,7 @@ let reducer = (state = {}, action) => {
 				currentAvailableMediaOptions: [],
 	      	selectedExperience: action.selectedExperience,
 	      	selectedExperienceData: action.selectedExperienceData,
+	      	rootExperienceBranch: currentBranch,
 	      	currentBranch: currentBranch,
 	      	currentChoices: nextDataForBranch.currentChoices,
 	      	currentMediaOptions: nextDataForBranch.currentMediaOptions,
@@ -58,6 +59,17 @@ let reducer = (state = {}, action) => {
 	      	primaryVideoElapsed: elapsed,
 	      	currentAvailableChoices: availableChoices,
 	      	currentAvailableMediaOptions: availableMediaOptions
+      	})
+			break;
+		case 'BRANCH_SELECTED':
+			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
+
+			return Object.assign({}, state, {
+				currentAvailableChoices: [],
+				currentAvailableMediaOptions: [],
+	      	currentBranch: action.selectedBranch,
+	      	currentChoices: nextBranchData.currentChoices,
+	      	nextPotentialBranches: nextBranchData.nextPotentialBranches
       	})
 			break;
 		case 'CHOICE_SELECTED':

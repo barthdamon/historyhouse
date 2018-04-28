@@ -30,6 +30,15 @@ let actions = {
 		}
 	},
 
+	branchSelected: (inSelectedBranch) => {
+				return dispatch => {
+			dispatch({
+				type: 'BRANCH_SELECTED',
+				selectedBranch: inSelectedBranch
+			});
+		}
+	},
+
 	mediaOptionSelected: (inOption) => {
 		return dispatch => {
 			dispatch({

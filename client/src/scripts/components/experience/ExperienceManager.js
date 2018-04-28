@@ -8,7 +8,7 @@ import RMHPlayer from './RMHPlayer';
 import Choice from './Choice';
 import MediaOption from './MediaOption';
 import MediaDisplay from './MediaDisplay';
-// import DecisionTree from './DecisionTree';
+import DecisionTree from './DecisionTree';
 
 /* This contains the player, 
 and interfaces with choices, decision trees, ect to pull together a complete experience
@@ -61,7 +61,7 @@ class ExperienceManager extends Component {
 	   {
 	   	return <div></div>
 	   }
-	   
+
 		var choices = inAvailableChoices.map(choice => {
 			// console.log("Mapping available choices");
 	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}/></li>;
@@ -123,6 +123,15 @@ class ExperienceManager extends Component {
 
 		return (
 			<div>
+				<div id= "decisionTree">
+					<DecisionTree
+						experienceData={this.props.experienceData} 
+						rootExperienceBranch={this.props.rootExperienceBranch}
+						currentBranch={this.props.currentBranch}
+						userHistory={{}}
+						onBranchSelected={this.props.branchSelected.bind(this)}
+					/>
+				</div>
 				<div id="rmh-player-container">
 					<div width="100%" height="50%" style={playerDivStyle}>
 						<RMHPlayer          
@@ -157,6 +166,7 @@ function mapStateToProps(state) {
    return { 
      	experience: state.reducer.selectedExperience,
    	experienceData: state.reducer.selectedExperienceData,
+   	rootExperienceBranch: state.reducer.rootExperienceBranch,
    	currentBranch: state.reducer.currentBranch,
    	currentAvailableChoices: state.reducer.currentAvailableChoices,
    	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
@@ -173,6 +183,7 @@ function mapDispatchToProps(dispatch) {
 		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
 		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
+		branchSelected: (branch) => {dispatch(actions.branchSelected(branch))}
 	};
 }
 
