@@ -4,7 +4,11 @@ import { connect } from 'react-redux';
 import actions from '../../redux/actions';
 
 import getNextDataForBranch from '../../redux/reducers/branchData';
-import ReactGitGraph from 'react-gitgraph';
+//import ReactGitGraph from 'react-gitgraph';
+import * as SRD from "storm-react-diagrams";
+
+// require("storm-react-diagrams/dist/style.min.css");
+
 
 
 class DecisionTree extends Component {
@@ -23,19 +27,25 @@ class DecisionTree extends Component {
     this.gitGraphForBranch = this.gitGraphForBranch.bind(this);
     this.getGraphTemplate = this.getGraphTemplate.bind(this);
     this.getBranchGraphData = this.getBranchGraphData.bind(this);
+    this.updateBranchData = this.updateBranchData.bind(this);
+    this.stormEngine = this.stormEngine.bind(this);
   }
 
   componentWillMount()
   {
+    this.updateBranchData();
+    this.stormEngine();
+  }
+
+  componentWillUpdate()
+  {
+    this.updateBranchData();
+  }
+
+  updateBranchData()
+  {
     this.branchGraphConfigs = [];
     this.getBranchGraphData(this.props.rootExperienceBranch, "master");
-    // each branch has branch data, branch color, and a commit on it.... (essentially a branch representation)
-    // branch color depends on whether done, in progress, or not done
-    // commit color depends on whether result or not... (maybe they are white, outlined by branch color)
-
-    // set up the gitgraph logic here....
-    // then in initialize graph go through and pull the info for the commits.
-    // this is so we have the branches template.... Fucking should have a color option on there.
   }
 
   getBranchGraphData(inBranch, inParentIdentifier)
@@ -71,10 +81,21 @@ class DecisionTree extends Component {
     }
   }
 
-
   initializeGraph(gitgraph){
     this.gitGraphs = {};
     let master = gitgraph.branch("master");
+    let initialCommit = master.commit({
+      dotColor: "gray",
+      dotSize: 5,
+      message: "Start",
+      // author: "Jacky <prince@dutunning.com>",
+      // tag: "a-super-tag",
+      onClick: commit => {
+        console.log("Restart experience clicked", this.props.rootExperienceBranch);
+        this.props.onBranchSelected(this.props.rootExperienceBranch);
+      }
+    });
+
     this.gitGraphs["master"] = master;
 
     this.branchGraphConfigs.forEach(branchGraphConfig => {
@@ -120,28 +141,58 @@ class DecisionTree extends Component {
         }
       }
     };
-
+    console.log("have colors: ", colors);
     return myTemplateConfig;
   }
 
-  render() {
+  stormEngine()
+  {
+    this.engine = new SRD.DiagramEngine();
+    this.engine.installDefaultFactories();
 
-    let template = this.getGraphTemplate();
+    // 2) setup the diagram model
+    var model = new SRD.DiagramModel();
+
+    // 3) create a default node
+    var node1 = new SRD.DefaultNodeModel("Node 1", "rgb(0,192,255)");
+    let port1 = node1.addOutPort("Out");
+    node1.setPosition(100, 100);
+
+    // 4) create another default node
+    var node2 = new SRD.DefaultNodeModel("Node 2", "rgb(192,255,0)");
+    let port2 = node2.addInPort("In");
+    node2.setPosition(400, 100);
+
+    // 5) link the ports
+    let link1 = port1.link(port2);
+
+    // 6) add the models to the root graph
+    model.addAll(node1, node2, link1);
+
+    // 7) load model into engine
+    this.engine.setDiagramModel(model);
+  }
+
+
+  render() {
+    //let template = this.getGraphTemplate();
     console.log("RERENDERING DECISION TREE");
     return (
       <div>
-         <ReactGitGraph
-          initializeGraph={this.initializeGraph}
-          ref={(gitgraph)=>{this.gitgraph=gitgraph}}
-          options={{
-                template: template,
-                reverseArrow: false,
-                orientation: "horizontal",
-                mode: "compact"}}    />
+        <SRD.DiagramWidget diagramEngine={this.engine}/>
       </div>
     )
   }
 }
+
+         // <ReactGitGraph
+         //  initializeGraph={this.initializeGraph}
+         //  ref={(gitgraph)=>{this.gitgraph=gitgraph}}
+         //  options={{
+         //        template: template,
+         //        reverseArrow: false,
+         //        orientation: "horizontal",
+         //        mode: "compact"}}    />
 
 
 export default connect()(DecisionTree)
