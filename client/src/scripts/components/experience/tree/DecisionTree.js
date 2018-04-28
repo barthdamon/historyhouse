@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import actions from '../../redux/actions';
+import actions from '../../../redux/actions';
 
-import getNextDataForBranch from '../../redux/reducers/branchData';
+import getNextDataForBranch from '../../../redux/reducers/branchData';
 //import ReactGitGraph from 'react-gitgraph';
 import * as SRD from "storm-react-diagrams";
 
@@ -177,27 +177,18 @@ class DecisionTree extends Component {
   render() {
     //let template = this.getGraphTemplate();
     var diagramStyles = {
-      width: '500px',
-      height: '500px'
+      width: '100%',
+      height: '100%'
     }
 
     console.log("RERENDERING DECISION TREE");
     return (
-      <div>
-        <SRD.DiagramWidget className="srd-demo-canvas" style={diagramStyles} diagramEngine={this.engine}/>
+      <div style={diagramStyles} height={'500px'} width={'500px'}>
+        <SRD.DiagramWidget className="decision-tree" height={'500px'} width={'500px'} diagramEngine={this.engine}/>
       </div>
     )
   }
 }
-
-         // <ReactGitGraph
-         //  initializeGraph={this.initializeGraph}
-         //  ref={(gitgraph)=>{this.gitgraph=gitgraph}}
-         //  options={{
-         //        template: template,
-         //        reverseArrow: false,
-         //        orientation: "horizontal",
-         //        mode: "compact"}}    />
 
 
 export default connect()(DecisionTree)

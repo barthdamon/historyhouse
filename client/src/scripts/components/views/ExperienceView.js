@@ -4,7 +4,7 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 import PropTypes from 'prop-types';
 
-import Timeline from '../result/Timeline';
+import Timeline from '../experience/result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
 
 class ExperienceView extends Component {

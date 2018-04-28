@@ -11,3 +11,9 @@ body {
 #food-search {
   margin-top: 5em;
 }
+
+
+.decision-tree {
+	height: 500px;
+	width: 500px;
+}

@@ -4,11 +4,13 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 
-import RMHPlayer from './RMHPlayer';
+import RMHPlayer from './player/RMHPlayer';
+import DecisionTree from './tree/DecisionTree';
+
 import Choice from './Choice';
 import MediaOption from './MediaOption';
 import MediaDisplay from './MediaDisplay';
-import DecisionTree from './DecisionTree';
+
 
 /* This contains the player, 
 and interfaces with choices, decision trees, ect to pull together a complete experience
@@ -161,6 +163,8 @@ class ExperienceManager extends Component {
 	   );
 	}
 }
+
+
 
 
 

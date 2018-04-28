@@ -10,8 +10,7 @@ import "../semantic/dist/semantic.min.css";
 
 
 let initialState = {};
-const store = configureStore(initialState)
-//store.dispatch(getExperiences());
+const store = configureStore(initialState);
 
 render(
 	<Provider store={store}>
