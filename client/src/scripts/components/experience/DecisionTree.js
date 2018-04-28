@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import actions from '../../redux/actions';
 
 import getNextDataForBranch from '../../redux/reducers/branchData';
-import GitGraph from 'react-gitgraph';
+import ReactGitGraph from 'react-gitgraph';
 
 
 class DecisionTree extends Component {
@@ -20,33 +20,16 @@ class DecisionTree extends Component {
   constructor(props) {
     super(props);
     this.initializeGraph = this.initializeGraph.bind(this);
-    this.onChangeGraph = this.onChangeGraph.bind(this);
     this.gitGraphForBranch = this.gitGraphForBranch.bind(this);
   }
 
   initializeGraph(gitgraph){
     this.gitGraphs = {};
-    // start with the root experience branch and propogate it's children with git graph for parent...
-    // in that function for every child if it has potential next branches propogate their children recursively
-    // if ithas branch_result_identifier format it differently?
-    // Need the get next potential branch data function here too...
     console.log("root expeirence branch: " + this.props.rootExperienceBranch.branch_identifier);
     console.log("HAVE EXPERIENCE DATA? : " + this.props.experiecneData);
     let master = gitgraph.branch("master");
     this.gitGraphs["master"] = master;
     this.gitGraphForBranch(this.props.rootExperienceBranch, "master");
-
-    // gitgraph.commit("testing1").commit("testing2").commit("testing3");         // 3 commits upon HEAD
-    // let develop = gitgraph.branch("develop");    // New branch from HEAD
-    // let myfeature = develop.branch("myfeature"); // New branch from develop
-    // let hotfix = gitgraph.branch({
-    //     parentBranch: develop,
-    //     name: "hotfix",
-    //     column: 1             // which column index it should be displayed in
-    // });
-    // gitgraph.commit().commit().commit();
-    // master.commit().commit().commit();
-    // Start at root branch of experience data.
   };
 
   gitGraphForBranch(inBranch, inParentIdentifier)
@@ -62,13 +45,13 @@ class DecisionTree extends Component {
       dotColor: bIsResultBranch ? "red" : "blue",
       dotSize: 10,
       dotStrokeWidth: 10,
-//      sha1: "666",
+      sha1: "",
       message: inBranch.title,
       // author: "Jacky <prince@dutunning.com>",
       // tag: "a-super-tag",
       onClick: commit => {
         console.log("Commit clicked!", branchIdentifier);
-        this.onBranchSelected(inBranch);
+        this.props.onBranchSelected(inBranch);
       }
     });
 
@@ -82,22 +65,43 @@ class DecisionTree extends Component {
     }
   }
 
-  onChangeGraph(){
-    this.gitgraph.getGitGraph().commit();
-  }
-
   render() {
+
+    var myTemplateConfig = {
+      colors: [ "#F00", "#0F0", "#00F" ], // branches colors, 1 per column
+      branch: {
+        lineWidth: 8,
+        spacingX: 50,
+        showLabel: false,                  // display branch names on graph
+      },
+      commit: {
+        spacingY: -80,
+        dot: {
+          size: 12
+        },
+        message: {
+          displayAuthor: true,
+          displayBranch: false,
+          displayHash: false,
+          font: "normal 12pt Arial"
+        },
+        shouldDisplayTooltipsInCompactMode: false, // default = true
+        tooltipHTMLFormatter: function ( commit ) {
+          return commit.message;
+        }
+      }
+    };
+
     return (
       <div>
-         <GitGraph
+         <ReactGitGraph
           initializeGraph={this.initializeGraph}
           ref={(gitgraph)=>{this.gitgraph=gitgraph}}
           options={{
-                template: "metro",
+                template: myTemplateConfig,
                 reverseArrow: false,
                 orientation: "horizontal",
                 mode: "compact"}}    />
-          <button onClick={this.onChangeGraph}>Change</button>
       </div>
     )
   }
