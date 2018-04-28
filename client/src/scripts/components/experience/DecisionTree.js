@@ -176,15 +176,15 @@ class DecisionTree extends Component {
 
   render() {
     //let template = this.getGraphTemplate();
-    // var diagramStyles = {
-    //   width: '500px',
-    //   height: '500px'
-    // }
+    var diagramStyles = {
+      width: '500px',
+      height: '500px'
+    }
 
     console.log("RERENDERING DECISION TREE");
     return (
       <div>
-        <SRD.DiagramWidget className="srd-demo-canvas" diagramEngine={this.engine}/>
+        <SRD.DiagramWidget className="srd-demo-canvas" style={diagramStyles} diagramEngine={this.engine}/>
       </div>
     )
   }
