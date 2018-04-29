@@ -6,8 +6,9 @@ import actions from '../../../redux/actions';
 import getNextDataForBranch from '../../../redux/reducers/branchData';
 //import ReactGitGraph from 'react-gitgraph';
 import * as SRD from "storm-react-diagrams";
-
 require("storm-react-diagrams/dist/style.min.css");
+import '../../../../index.css';
+
 
 
 

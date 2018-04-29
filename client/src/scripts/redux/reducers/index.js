@@ -61,6 +61,20 @@ let reducer = (state = {}, action) => {
 	      	currentAvailableMediaOptions: availableMediaOptions
       	})
 			break;
+		case 'PRIMARY_VIDEO_FINISH':
+			// // If branch has default choice, select it.
+			// // If branch has a result id, then call out that the timeline is finished...
+			// let elapsed = action.primaryVideoElapsed;
+			// let availableChoices = getAvailableOptions(state.currentChoices, elapsed);
+			// let availableMediaOptions = getAvailableOptions(state.currentMediaOptions, elapsed);
+
+			// console.log("available media options: " + availableMediaOptions);
+			return Object.assign({}, state, {
+	      	// primaryVideoElapsed: elapsed,
+	      	// currentAvailableChoices: availableChoices,
+	      	// currentAvailableMediaOptions: availableMediaOptions
+      	})
+			break;
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
 

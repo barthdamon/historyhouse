@@ -15,6 +15,7 @@ class PlayerWindow extends Component {
     bIsPrimaryPlayer: PropTypes.bool.isRequired,
     onPrimaryProgress: PropTypes.func.isRequired,
     onPrimaryDuration: PropTypes.func.isRequired,
+    onPrimaryFinished: PropTypes.func.isRequired,
     bBackgroundPlayerActive: PropTypes.bool.isRequired
   };
 
@@ -48,6 +49,14 @@ class PlayerWindow extends Component {
     if (this.props.bIsPrimaryPlayer)
     {
       this.props.onPrimaryDuration(inDuration);
+    }
+  }
+
+  onFinished()
+  {
+    if (this.props.bIsPrimaryPlayer)
+    {
+      this.props.onPrimaryFinished();
     }
   }
 
@@ -94,7 +103,7 @@ class PlayerWindow extends Component {
           onPause={() => console.log('onPause')}
           onBuffer={() => console.log('onBuffer')}
           onSeek={e => console.log('onSeek', e)}
-          onEnded={() => console.log('onEnd')}
+          onEnded={this.onFinished.bind(this)}
           onError={e => console.log('onError', e)}
           onProgress={this.onProgress.bind(this)}
           onDuration={this.onDuration.bind(this)}

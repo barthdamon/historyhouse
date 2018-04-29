@@ -21,6 +21,38 @@ let actions = {
 		}
 	},
 
+	onPrimaryVideoFinish: () => {
+		return (dispatch, getState) => {
+			let currentExperienceIdentifier = getState.reducer.experience.experience_identifier;
+			let currentBranch = getState.reducer.currentBranch;
+			if (currentBranch)
+			{
+				let resultIdentifier = currentBranch.branch_result_identifier;
+				let defaultChoiceIdentifier = currentBranch.default_choice_identifier
+				if (defaultChoiceIdentifier)
+				{
+					let choice = getState.reducer.experienceData.choices[defaultChoiceIdentifier];
+					if (choice)
+					{
+						dispatch(
+							actions.choiceSelected(choice)
+						);
+					}
+				}
+				else if (resultIdentifier)
+				{
+					dispatch(
+						actions.experienceResultAcquired(currentExperienceIdentifier, currentBranch.branch_identifier, resultIdentifier)
+					);
+				}
+			}
+
+			dispatch({
+				type: 'PRIMARY_VIDEO_FINISHED'
+			});
+		}
+	},
+
 	choiceSelected: (inChoice) => {
 		return dispatch => {
 			dispatch({
@@ -125,9 +157,9 @@ let actions = {
 
 
 // EXPERIENCE RESULTS
-	experienceResultAcquired: (experienceIdntifier, branchIdentifier, branchResultIdentifier) => {
+	experienceResultAcquired: (experienceIdentifier, branchIdentifier, branchResultIdentifier) => {
 		return dispatch => {
-			var params = { experience_identifier: experienceIdntifier, branch_identifier: branchIdentifier, branch_result_identifier: branchResultIdentifier };
+			var params = { experience_identifier: experienceIdentifier, branch_identifier: branchIdentifier, branch_result_identifier: branchResultIdentifier };
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
 			return fetch('/experienceFinished', {
 				method: 'POST',

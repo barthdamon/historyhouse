@@ -5,7 +5,7 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 
 import RMHPlayer from './player/RMHPlayer';
-import DecisionTree from './tree/DecisionTree';
+//import DecisionTree from './tree/DecisionTree';
 
 import Choice from './Choice';
 import MediaOption from './MediaOption';
@@ -125,15 +125,7 @@ class ExperienceManager extends Component {
 
 		return (
 			<div>
-				<div id= "decisionTree">
-					<DecisionTree
-						experienceData={this.props.experienceData} 
-						rootExperienceBranch={this.props.rootExperienceBranch}
-						currentBranch={this.props.currentBranch}
-						userHistory={{}}
-						onBranchSelected={this.props.branchSelected.bind(this)}
-					/>
-				</div>
+
 				<div id="rmh-player-container">
 					<div width="100%" height="50%" style={playerDivStyle}>
 						<RMHPlayer          
@@ -145,6 +137,7 @@ class ExperienceManager extends Component {
 				         currentBranch={this.props.currentBranch}
 				         onUpdate={this.onUpdate}
 				         onDuration={this.onDurationAcquired}
+				         onFinished={this.onFinished}
 				         nextPotentialBranches={this.props.nextPotentialBranches}
 				         selectedMediaOption={this.props.selectedMediaOption}
 				      />
@@ -163,6 +156,16 @@ class ExperienceManager extends Component {
 	   );
 	}
 }
+
+/*				<div id= "decisionTree">
+					<DecisionTree
+						experienceData={this.props.experienceData} 
+						rootExperienceBranch={this.props.rootExperienceBranch}
+						currentBranch={this.props.currentBranch}
+						userHistory={{}}
+						onBranchSelected={this.props.branchSelected.bind(this)}
+					/>
+				</div> */
 
 
 
@@ -189,7 +192,8 @@ function mapDispatchToProps(dispatch) {
 		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
 		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
-		branchSelected: (branch) => {dispatch(actions.branchSelected(branch))}
+		branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
+		onFinished: () => {dispatch(actions.onPrimaryVideoFinish())},
 	};
 }
 

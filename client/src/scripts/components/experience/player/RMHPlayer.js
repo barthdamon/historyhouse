@@ -24,6 +24,7 @@ class RMHPlayer extends Component {
     currentBranch: PropTypes.object.isRequired,
     onUpdate: PropTypes.func.isRequired,
     onDuration: PropTypes.func.isRequired,
+    onFinished: PropTypes.func.isRequired,
     nextPotentialBranches: PropTypes.array,
 
     // Media Options:
@@ -85,6 +86,7 @@ class RMHPlayer extends Component {
             playerDelegate={this}
             onPrimaryProgress={this.props.onUpdate.bind(this)}
             onPrimaryDuration={this.props.onDuration.bind(this)}
+            onPrimaryFinished={this.props.onFinished.bind(this)}
             bBackgroundPlayerActive={this.props.selectedMediaOption != null}
             bIsPrimaryPlayer={windowBranches[0].branch_identifier == this.props.currentBranch.branch_identifier}
           />
@@ -104,6 +106,7 @@ class RMHPlayer extends Component {
             playerDelegate={this}
             onPrimaryProgress={this.props.onUpdate.bind(this)}
             onPrimaryDuration={this.props.onDuration.bind(this)}
+            onPrimaryFinished={this.props.onFinished.bind(this)}
             bBackgroundPlayerActive={this.props.selectedMediaOption != null}
             bIsPrimaryPlayer={windowBranches[1].branch_identifier == this.props.currentBranch.branch_identifier}
           />
@@ -123,6 +126,7 @@ class RMHPlayer extends Component {
             playerDelegate={this}
             onPrimaryProgress={this.props.onUpdate.bind(this)}
             onPrimaryDuration={this.props.onDuration.bind(this)}
+            onPrimaryFinished={this.props.onFinished.bind(this)}
             bBackgroundPlayerActive={this.props.selectedMediaOption != null}
             bIsPrimaryPlayer={windowBranches[2].branch_identifier == this.props.currentBranch.branch_identifier}
           />
