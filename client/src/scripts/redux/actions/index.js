@@ -23,15 +23,15 @@ let actions = {
 
 	onPrimaryVideoFinish: () => {
 		return (dispatch, getState) => {
-			let currentExperienceIdentifier = getState.reducer.experience.experience_identifier;
-			let currentBranch = getState.reducer.currentBranch;
+			let currentExperienceIdentifier = getState().reducer.selectedExperience.experience_identifier;
+			let currentBranch = getState().reducer.currentBranch;
 			if (currentBranch)
 			{
 				let resultIdentifier = currentBranch.branch_result_identifier;
 				let defaultChoiceIdentifier = currentBranch.default_choice_identifier
 				if (defaultChoiceIdentifier)
 				{
-					let choice = getState.reducer.experienceData.choices[defaultChoiceIdentifier];
+					let choice = getState().reducer.selectedExperienceData.choices[defaultChoiceIdentifier];
 					if (choice)
 					{
 						dispatch(

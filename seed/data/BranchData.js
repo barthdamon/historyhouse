@@ -9,7 +9,7 @@ let branches = [
 		title: "Branch One",
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
-		video_url: "https://vimeo.com/90509568?background=1",
+		video_url: "https://vimeo.com/191444383?background=1",
 		media_option_identifiers: ["test-media-option-1","test-media-option-2"],
 		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
 		default_choice_identifier: "choice-two",
@@ -21,7 +21,7 @@ let branches = [
 		title: "Branch Two",
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
-		video_url: "https://vimeo.com/169599296?background=1",
+		video_url: "https://vimeo.com/191444383?background=1",
 		media_option_identifiers: ["test-media-option-2"],
 		choice_identifiers: [],
 		branch_result_identifier: "to-be"
@@ -31,7 +31,7 @@ let branches = [
 		title: "Branch Three",
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
-		video_url: "https://vimeo.com/166240148?background=1",
+		video_url: "https://vimeo.com/191444383?background=1",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "not-to-be"

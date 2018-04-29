@@ -33,6 +33,7 @@ class ExperienceManager extends Component {
 		super(props);
 		this.onUpdate = this.props.onUpdate.bind(this);
 		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
+		this.onFinished = this.props.onFinished.bind(this);
 		this.getAvailableChoices.bind(this);
 		this.getAvailableMediaOptions.bind(this);
 	}

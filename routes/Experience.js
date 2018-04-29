@@ -30,8 +30,6 @@ exports.experienceFinished = function(req, res) {
 
 	console.log(JSON.stringify(req.body));
 
-	console.log("Last Branch: " + lastBranch);
-
  	var experienceResult = {};
 
 	Result.findOne({ result_identifier: branchResultIdentifier}).exec()

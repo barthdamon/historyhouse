@@ -40,6 +40,11 @@ class PlayerWindow extends Component {
   {
     if (this.props.bIsPrimaryPlayer)
     {
+      // if (p.playedSeconds < 40)
+      // {
+      //   console.log("speeidng things up!");
+      //   this.player.getInternalPlayer().setCurrentTime(41);
+      // }
       this.props.onPrimaryProgress(p.playedSeconds);
     }
   }
@@ -61,7 +66,7 @@ class PlayerWindow extends Component {
   }
 
   ref = player => {
-    this.player = player
+    this.player = player;
   }
 
   render() {
