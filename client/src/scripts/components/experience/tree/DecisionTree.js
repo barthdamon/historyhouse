@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
 import Konva from "konva";
-import { Stage, Layer, Rect, Line, Circle, Text } from "react-konva";
+import { Stage, Layer, Rect, Line, Circle, Text, Group } from "react-konva";
 
 import actions from '../../../redux/actions';
 import getNextDataForBranch from '../../../redux/reducers/branchData';
@@ -50,7 +50,7 @@ class DecisionTree extends Component {
   updateBranchData()
   {
     this.setState({branchGraphConfigs: []});
-    this.getBranchGraphData(this.props.rootExperienceBranch, {x: 20, y: 50}, -1);
+    this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1);
   }
 
 
@@ -65,11 +65,12 @@ class DecisionTree extends Component {
   {
     let branchIdentifier = inBranch.branch_identifier;
     var newBranchGraphConfig = {branch: inBranch, branchIdentifier: branchIdentifier};
+    let branchLength = inBranch.branch_length * TREE_SPACING_UNIT_LENGTH;
     // TODO: history...
 
     // if -1 straight ahead, if 0 45 degrees up, if 1 45 degrees down...
-    let yAddition = nextBranchIndex == -1 ? 0 : nextBranchIndex  == 0 ? inBranch.branch_length : -1 * inBranch.branch_length;
-    let endPoint = {x: inStartPoint.x + inBranch.branch_length, y: inStartPoint.y + yAddition};  
+    let yAddition = nextBranchIndex == -1 ? 0 : nextBranchIndex  == 0 ? branchLength : -1 * branchLength;
+    let endPoint = {x: inStartPoint.x + branchLength, y: inStartPoint.y + yAddition};
 
     let bIsResultBranch = inBranch.branch_result_identifier != null;
 
@@ -90,7 +91,7 @@ class DecisionTree extends Component {
       let nextData = getNextDataForBranch(inBranch, this.props.experienceData);
       // recursively create that branches children...
       nextData.nextPotentialBranches.forEach((branch, i) => {
-        this.getBranchGraphData(branch, branchIdentifier, endPoint, i);
+        this.getBranchGraphData(branch, endPoint, i);
       });
     }
   }
@@ -106,8 +107,8 @@ class DecisionTree extends Component {
         <Circle
           x={inBranchGraphConfig.branchDisplay.points[2]}
           y={inBranchGraphConfig.branchDisplay.points[3]}
-          fill={'red'}
-          radius={inBranchGraphConfig.choiceNodeWidth}
+          fill={'green'}
+          radius={50}
         />
       );
     }
@@ -126,44 +127,48 @@ class DecisionTree extends Component {
   getNodesForBranch(inBranchGraphConfig)
   {
     // render a line and then if it has choice identifiers a choice node at the end point
-    console.log("Getting node for branch!");
-    let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'blue' : 'gray';
+    console.log("Getting node for branch!" + inBranchGraphConfig.branchDisplay.points);
+    let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
     return (
-      <Layer>
-        <Layer>
+      <Group key={inBranchGraphConfig.branch.branch_identifier}>
+        <Group>
           <Line
             points={inBranchGraphConfig.branchDisplay.points}
-            stroke={branchColor}
-            strokeWidth={inBranchGraphConfig.lineWidth}
+            stroke={'red'}
+            strokeWidth={10}
             lineCap={'round'}
             lineJoin={'round'}
             tension={1}
           />
-        </Layer>
-        <Layer>
+        </Group>
+        <Group>
           {this.getEndNodeForBranch(inBranchGraphConfig)}
-        </Layer>
-      </Layer>
+        </Group>
+      </Group>
     );
   }
 
   getStage()
   {
-    let branchLayers = this.state.branchGraphConfigs.map(config => {
-      this.getNodesForBranch(config);
+    let branchNodes = this.state.branchGraphConfigs.map(config => {
+      return this.getNodesForBranch(config);
     });
 
     return (
       <Stage width={window.innerWidth} height={window.innerHeight} overflow='visible'>
         <Layer>
-          <Circle
-            x={150}
-            y={23}
-            fill={'blue'}
-            radius={50}
-          />
+          <Group>
+            <Circle
+              x={100}
+              y={300}
+              fill={'blue'}
+              radius={10}
+            />
+          </Group>
+          <Group>
+            {branchNodes}
+          </Group>
         </Layer>
-        {branchLayers}
       </Stage>
     );
   }
