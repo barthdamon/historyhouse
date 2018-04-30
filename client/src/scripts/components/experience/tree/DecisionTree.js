@@ -13,7 +13,7 @@ import DecisionTreeWindow from './DecisionTreeWindow';
 
 const TREE_SPACING_UNIT_LENGTH = 100;
 const BRANCH_WIDTH_MULTIPLIER = 10;
-const CHOICE_NODE_RADIUS_MULTIPLIER = 100;
+const CHOICE_NODE_RADIUS_MULTIPLIER = 10;
 const TIMELINE_NODE_WIDTH_MULTIPLIER = 100;
 
 class DecisionTree extends Component {
@@ -53,14 +53,6 @@ class DecisionTree extends Component {
     this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1);
   }
 
-
-
-  // Build root node (start), then the first branch.
-
-  // Build branch, get the choices for the branch and build nodes for them.
-
-  // Then build the choices branches and so on...
-
   getBranchGraphData(inBranch, inStartPoint, nextBranchIndex)
   {
     let branchIdentifier = inBranch.branch_identifier;
@@ -96,8 +88,6 @@ class DecisionTree extends Component {
     }
   }
 
-  // render a start node before starting the first branch
-
   getEndNodeForBranch(inBranchGraphConfig)
   {
     if (inBranchGraphConfig.branch.choice_identifiers.length > 0)
@@ -108,14 +98,22 @@ class DecisionTree extends Component {
           x={inBranchGraphConfig.branchDisplay.points[2]}
           y={inBranchGraphConfig.branchDisplay.points[3]}
           fill={'green'}
-          radius={50}
+          radius={inBranchGraphConfig.branchDisplay.resultNodeWidth}
         />
       );
     }
     else if (inBranchGraphConfig.branch.branch_result_identifier)
     {
       // put a result node - probably need to load results on with the branches then?
-      //return ();
+      return (
+        <Rect
+          x={inBranchGraphConfig.branchDisplay.points[2]}
+          y={inBranchGraphConfig.branchDisplay.points[3]}
+          width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
+          height={inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2}
+          fill={'yellow'}
+        />
+      );
     }
     else
     {
@@ -126,16 +124,15 @@ class DecisionTree extends Component {
 
   getNodesForBranch(inBranchGraphConfig)
   {
-    // render a line and then if it has choice identifiers a choice node at the end point
-    console.log("Getting node for branch!" + inBranchGraphConfig.branchDisplay.points);
+    // console.log("Getting node for branch!" + inBranchGraphConfig.branchDisplay.points);
     let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
     return (
       <Group key={inBranchGraphConfig.branch.branch_identifier}>
         <Group>
           <Line
             points={inBranchGraphConfig.branchDisplay.points}
-            stroke={'red'}
-            strokeWidth={10}
+            stroke={branchColor}
+            strokeWidth={inBranchGraphConfig.branchDisplay.lineWidth}
             lineCap={'round'}
             lineJoin={'round'}
             tension={1}
@@ -162,7 +159,7 @@ class DecisionTree extends Component {
               x={100}
               y={300}
               fill={'blue'}
-              radius={10}
+              radius={30}
             />
           </Group>
           <Group>
@@ -175,7 +172,6 @@ class DecisionTree extends Component {
 
 
   render() {
-    //let template = this.getGraphTemplate();
     var diagramStyles = {
       width: '100%',
       height: '100%'
@@ -184,9 +180,6 @@ class DecisionTree extends Component {
 // Scale this guy to the current branch x scale, then let users scroll around on their own and scale
 // THE CURRENTLY PLAYING BRANCH SHOULD HAVE AN ANIMATED LINE SHOWING HOW FAR YOU ARE INTO IT
 // THEN SHOW THE SAME LINE ON THE BOTTOM OF THE SCREEN with a choice node there too!
-
-    var width = '500px';
-    var height = '500px';
 
     return (
       <div style={diagramStyles} height={'500px'} width={'500px'}>
@@ -197,15 +190,6 @@ class DecisionTree extends Component {
     )
   }
 }
-
- /*                 <Line
-                    points={[5, -20, 150, 23]}
-                    stroke={"red"}
-                    strokeWidth={15}
-                    lineCap={"round"}
-                    lineJoin={"round"}
-                    tension={1}
-                  />*/
 
 
 

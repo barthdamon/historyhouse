@@ -31,19 +31,19 @@ class DecisionTreeWindow extends Component {
 
   onMouseUp(event)
   {
-    console.log('MOUSE UP');
+    //console.log('MOUSE UP');
     this.setState({dragging: false});
   }
 
   onMouseLeave(event)
   {
-    console.log('MOUSE LEAVE');
+    //console.log('MOUSE LEAVE');
     this.setState({dragging: false});
   }
 
   onMouseDown(event)
   {
-    console.log('MOUSE DOWN');
+    //console.log('MOUSE DOWN');
     this.setState({dragging: true});
     this.setState({lastDragX: event.screenX, lastDragY: event.screenY});
   }
@@ -77,7 +77,7 @@ class DecisionTreeWindow extends Component {
   }
 
   render() {
-    console.log("RE-Rendering");
+    //console.log("RE-Rendering");
 
     const containerDivStyle = {
       position: 'absolute',
