@@ -156,7 +156,7 @@ exports.getBranchesForExperience = function(req, res) {
 		.then(results => {
 			experienceData.results = {};
 			results.forEach(result => {
-				experienceData.results[results.result_identifier] = result;
+				experienceData.results[result.result_identifier] = result;
 			});
 
 			// let branchDisplay = formatBranchDisplay(experienceData.branches, experienceData.choices);
