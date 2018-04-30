@@ -35,6 +35,7 @@ class DecisionTree extends Component {
     this.getBranchGraphData = this.getBranchGraphData.bind(this);
     this.updateBranchData = this.updateBranchData.bind(this);
     this.getEndNodeForBranch = this.getEndNodeForBranch.bind(this);
+    this.branchConfigsContainsBranch = this.branchConfigsContainsBranch.bind(this);
     this.getStage = this.getStage.bind(this);
   }
 
@@ -51,12 +52,15 @@ class DecisionTree extends Component {
   updateBranchData()
   {
     this.setState({branchGraphConfigs: []});
-    this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1);
+    var newConfigs = [];
+    this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1, newConfigs);
+    this.setState({branchGraphConfigs: newConfigs});
   }
 
-  getBranchGraphData(inBranch, inStartPoint, nextBranchIndex)
+  getBranchGraphData(inBranch, inStartPoint, nextBranchIndex, inBranchConfigs)
   {
     let branchIdentifier = inBranch.branch_identifier;
+    console.log("Getting branch graph data for : ", branchIdentifier);
     var newBranchGraphConfig = {branch: inBranch, branchIdentifier: branchIdentifier};
     let branchLength = inBranch.branch_length * TREE_SPACING_UNIT_LENGTH;
     // TODO: history...
@@ -75,18 +79,33 @@ class DecisionTree extends Component {
       timelineNodeWidth: inBranch.branch_length * TIMELINE_NODE_WIDTH_MULTIPLIER
     };
 
-    var graphConfigs = this.state.branchGraphConfigs;
-    graphConfigs.push(newBranchGraphConfig);
-    this.setState({branchGraphConfigs : graphConfigs});
+    //var graphConfigs = this.state.branchGraphConfigs;
+    inBranchConfigs.push(newBranchGraphConfig);
+    //this.setState({branchGraphConfigs : graphConfigs});
 
     if (!bIsResultBranch)
     {
       let nextData = getNextDataForBranch(inBranch, this.props.experienceData);
       // recursively create that branches children...
       nextData.nextPotentialBranches.forEach((branch, i) => {
-        this.getBranchGraphData(branch, endPoint, i);
+        if (!this.branchConfigsContainsBranch(inBranchConfigs, branch))
+        {
+          this.getBranchGraphData(branch, endPoint, i, inBranchConfigs);
+        }
       });
     }
+  }
+
+  branchConfigsContainsBranch(inBranchConfigs, inBranch)
+  {
+    var bContainsBranch = false;
+    inBranchConfigs.forEach(config => {
+      if (config.branch.branch_identifier == inBranch.branch_identifier)
+      {
+        bContainsBranch = true;
+      }
+    });
+    return bContainsBranch;
   }
 
   getEndNodeForBranch(inBranchGraphConfig)
@@ -130,7 +149,7 @@ class DecisionTree extends Component {
 
   getNodesForBranch(inBranchGraphConfig)
   {
-    // console.log("Getting node for branch!" + inBranchGraphConfig.branchDisplay.points);
+    console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
     let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
     return (
       <Group key={inBranchGraphConfig.branch.branch_identifier}>

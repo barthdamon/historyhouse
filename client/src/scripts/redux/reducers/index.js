@@ -83,7 +83,8 @@ let reducer = (state = {}, action) => {
 				currentAvailableMediaOptions: [],
 	      	currentBranch: action.selectedBranch,
 	      	currentChoices: nextBranchData.currentChoices,
-	      	nextPotentialBranches: nextBranchData.nextPotentialBranches
+	      	nextPotentialBranches: nextBranchData.nextPotentialBranches,
+	      	result: null
       	})
 			break;
 		case 'CHOICE_SELECTED':

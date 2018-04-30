@@ -18,16 +18,16 @@ and interfaces with choices, decision trees, ect to pull together a complete exp
 
 class ExperienceManager extends Component {
 
-	static propTypes = {
-   	experience: PropTypes.object,
-   	experienceData: PropTypes.object,
-   	currentBranch: PropTypes.object,
-   	selectedMediaOption: PropTypes.object,
-   	currentAvailableChoices: PropTypes.array,
-   	currentAvailableMediaOptions: PropTypes.array,
-   	nextPotentialBranches: PropTypes.array,
-   	choiceSelected: PropTypes.func
-  	};
+	// static propTypes = {
+ //   	experience: PropTypes.object,
+ //   	experienceData: PropTypes.object,
+ //   	currentBranch: PropTypes.object,
+ //   	selectedMediaOption: PropTypes.object,
+ //   	currentAvailableChoices: PropTypes.array,
+ //   	currentAvailableMediaOptions: PropTypes.array,
+ //   	nextPotentialBranches: PropTypes.array,
+ //   	choiceSelected: PropTypes.func
+ //  	};
 
 	constructor(props) {
 		super(props);
@@ -126,21 +126,12 @@ class ExperienceManager extends Component {
 
 		return (
 			<div>
-				<div id= "decisionTree">
-					<DecisionTree
-						experienceData={this.props.experienceData} 
-						rootExperienceBranch={this.props.rootExperienceBranch}
-						currentBranch={this.props.currentBranch}
-						userHistory={{}}
-						onBranchSelected={this.props.branchSelected.bind(this)}
-						onResultSelected={this.props.resultSelected.bind(this)}
-					/>
-				</div>
 
 		   </div>
 	   );
 	}
 }
+
 
 				/*<div id="rmh-player-container">
 					<div width="100%" height="50%" style={playerDivStyle}>
@@ -172,7 +163,6 @@ class ExperienceManager extends Component {
 
 
 
-
 function mapStateToProps(state) {
    return { 
      	experience: state.reducer.selectedExperience,
@@ -194,8 +184,6 @@ function mapDispatchToProps(dispatch) {
 		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
 		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
-		branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
-		resultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
 		onFinished: () => {dispatch(actions.onPrimaryVideoFinish())},
 	};
 }

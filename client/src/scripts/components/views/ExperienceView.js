@@ -7,18 +7,22 @@ import PropTypes from 'prop-types';
 import Timeline from '../experience/result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
 
+import DecisionTree from '../experience/tree/DecisionTree';
+
 class ExperienceView extends Component {
 
-  static propTypes = {
-    selectedExperienceIdentifier: PropTypes.string,
-    selectedExperience: PropTypes.object,
-    experienceData: PropTypes.object,
-    result: PropTypes.object
-  };
+  // static propTypes = {
+  //   selectedExperienceIdentifier: PropTypes.string,
+  //   selectedExperience: PropTypes.object,
+  //   experienceData: PropTypes.object,
+  //   result: PropTypes.object
+  // };
 
 	constructor(props) {
 		super(props);
 		this.RenderForStage = this.RenderForStage.bind(this);
+    this.getDecisionTree = this.getDecisionTree.bind(this);
+    this.getExperienceView = this.getExperienceView.bind(this);
 	}
 
   componentDidMount() {
@@ -29,21 +33,53 @@ class ExperienceView extends Component {
     // }
   }
 
-	RenderForStage() {
+  getDecisionTree()
+  {
+    return (
+      <div className= "decisionTreeContainer">
+        <DecisionTree
+          experienceData={this.props.experienceData} 
+          rootExperienceBranch={this.props.rootExperienceBranch}
+          currentBranch={this.props.currentBranch}
+          userHistory={{}}
+          onBranchSelected={this.props.branchSelected.bind(this)}
+          onResultSelected={this.props.resultSelected.bind(this)}
+        />
+      </div>
+    )
+  }
+
+  getExperienceView()
+  {
     if (this.props.result)
     {
       //TODO: might want this to be it's own route to switch around with...
       return (
-        <div>
+        <div className={"timelineContainer"}>
           <h1>TIMELINE:</h1>
           <Timeline result={this.props.result}></Timeline>
         </div>
       );
     }
-		else if (this.props.experienceData) {
+    else
+    {
+      return (
+        <div className={"experienceManagerContainer"}>
+          <ExperienceManager></ExperienceManager>
+        </div>
+      );
+    }
+  }
+
+
+
+	RenderForStage() {
+
+		if (this.props.experienceData) {
       return (
         <div>
-          <ExperienceManager></ExperienceManager>
+          {this.getDecisionTree()}
+          {this.getExperienceView()}
         </div>
       );
 		}
@@ -71,6 +107,8 @@ function mapStateToProps(state) {
    return { 
     selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
     selectedExperience: state.reducer.selectedExperience,
+    rootExperienceBranch: state.reducer.rootExperienceBranch,
+    currentBranch: state.reducer.currentBranch,
     experienceData: state.reducer.selectedExperienceData,
     result: state.reducer.result
    };
@@ -78,6 +116,8 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
   return {
+    branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
+    resultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
     experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))}
   };
 }
