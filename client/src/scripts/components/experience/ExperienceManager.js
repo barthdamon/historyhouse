@@ -126,14 +126,7 @@ class ExperienceManager extends Component {
 
 		return (
 			<div>
-
-		   </div>
-	   );
-	}
-}
-
-
-				/*<div id="rmh-player-container">
+				<div id="rmh-player-container">
 					<div width="100%" height="50%" style={playerDivStyle}>
 						<RMHPlayer          
 							ref = {player => {
@@ -158,7 +151,14 @@ class ExperienceManager extends Component {
 		      </div>
 		      <div>
 		      	<MediaDisplay selectedMediaOption={this.props.selectedMediaOption} onModalFinished={this.props.mediaDisplayFinished.bind(this)}/> 
-		      </div>*/
+		      </div>
+		   </div>
+	   );
+	}
+}
+
+
+
 
 
 
