@@ -29,9 +29,7 @@ class DecisionTree extends Component {
 
   constructor(props) {
     super(props);
-    this.state = {
-      branchGraphConfigs: []
-    }
+    this.branchGraphConfigs = [];
     this.getBranchGraphData = this.getBranchGraphData.bind(this);
     this.updateBranchData = this.updateBranchData.bind(this);
     this.getEndNodeForBranch = this.getEndNodeForBranch.bind(this);
@@ -51,10 +49,10 @@ class DecisionTree extends Component {
 
   updateBranchData()
   {
-    this.setState({branchGraphConfigs: []});
+    this.branchGraphConfigs = [];
     var newConfigs = [];
     this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1, newConfigs);
-    this.setState({branchGraphConfigs: newConfigs});
+    this.branchGraphConfigs = newConfigs;
   }
 
   getBranchGraphData(inBranch, inStartPoint, nextBranchIndex, inBranchConfigs)
@@ -178,7 +176,7 @@ class DecisionTree extends Component {
 
   getStage()
   {
-    let branchNodes = this.state.branchGraphConfigs.map(config => {
+    let branchNodes = this.branchGraphConfigs.map(config => {
       return this.getNodesForBranch(config);
     });
 
@@ -204,7 +202,6 @@ class DecisionTree extends Component {
       </Stage>
     );
   }
-
 
   render() {
     var diagramStyles = {
