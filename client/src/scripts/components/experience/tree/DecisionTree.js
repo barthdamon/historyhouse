@@ -23,7 +23,8 @@ class DecisionTree extends Component {
     experienceData: PropTypes.object,
     currentBranch: PropTypes.object,
     userHistory: PropTypes.object,
-    onBranchSelected: PropTypes.func.isRequired
+    onBranchSelected: PropTypes.func.isRequired,
+    onResultSelected: PropTypes.func.isRequired
   };
 
   constructor(props) {
@@ -104,7 +105,7 @@ class DecisionTree extends Component {
     }
     else if (inBranchGraphConfig.branch.branch_result_identifier)
     {
-      // put a result node - probably need to load results on with the branches then?
+      let result = this.props.experienceData.results[inBranchGraphConfig.branch.branch_result_identifier];
       return (
         <Rect
           x={inBranchGraphConfig.branchDisplay.points[2]}
@@ -112,6 +113,10 @@ class DecisionTree extends Component {
           width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
           height={inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2}
           fill={'yellow'}
+          onClick={() => {
+            console.log("result selected");
+            this.props.onResultSelected(result, inBranchGraphConfig.branch);
+          }}
         />
       );
     }
@@ -119,6 +124,7 @@ class DecisionTree extends Component {
     {
       // this shouldn't ever happen...
       //return ();
+      //console.log("....Theres a problem with the data...");
     }
   }
 
@@ -136,6 +142,12 @@ class DecisionTree extends Component {
             lineCap={'round'}
             lineJoin={'round'}
             tension={1}
+            onClick={() => {
+              console.log("branch selected");
+              this.props.onBranchSelected(inBranchGraphConfig.branch);
+            }}
+            onMouseOver={()=> {console.log("mouse over");}}
+            onMouseLeave={()=> {console.log("mouse leave");}}
           />
         </Group>
         <Group>
@@ -160,6 +172,10 @@ class DecisionTree extends Component {
               y={300}
               fill={'blue'}
               radius={30}
+              onClick={() => {
+                console.log("start clicked");
+                this.props.onBranchSelected(this.props.rootExperienceBranch);
+              }}
             />
           </Group>
           <Group>

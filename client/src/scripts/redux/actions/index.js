@@ -63,11 +63,20 @@ let actions = {
 	},
 
 	branchSelected: (inSelectedBranch) => {
-				return dispatch => {
+		return dispatch => {
 			dispatch({
 				type: 'BRANCH_SELECTED',
 				selectedBranch: inSelectedBranch
 			});
+		}
+	},
+
+	resultSelected: (inResult, inBranch) => {
+		return (dispatch, getState) => {
+			let experienceIdentifier = getState().reducer.selectedExperience.experience_identifier;
+			dispatch(
+				actions.experienceResultAcquired(experienceIdentifier, inBranch.branch_identifier, inResult.result_identifier)
+			);
 		}
 	},
 

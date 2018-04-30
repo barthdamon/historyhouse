@@ -8,6 +8,7 @@ var Experience = require('../models/ExperienceSchema.js');
 var Branch = require('../models/BranchSchema.js');
 var Choice = require('../models/ChoiceSchema.js');
 var MediaOption = require('../models/MediaOptionSchema.js');
+var Result = require('../models/ResultSchema.js');
 
 // Branch
 	// Choice
@@ -117,6 +118,7 @@ exports.getBranchesForExperience = function(req, res) {
 	var selectedExperience = {};
 	var choiceIdentifiers = [];
 	var mediaOptionIdentifiers = [];
+	var resultIdentifiers = [];
 
 	Experience.findOne({ experience_identifier: experienceIdentifier }).exec()
 	.then(experience => {
@@ -128,6 +130,10 @@ exports.getBranchesForExperience = function(req, res) {
 			branches.forEach(branch => {
 				Array.prototype.push.apply(choiceIdentifiers, branch.choice_identifiers);
 				Array.prototype.push.apply(mediaOptionIdentifiers, branch.media_option_identifiers);
+				if (branch.branch_result_identifier)
+				{
+					resultIdentifiers.push(branch.branch_result_identifier);
+				}
 				experienceData.branches[branch.branch_identifier] = branch;
 			});
 			return Choice.find({choice_identifier : { $in: choiceIdentifiers } }).exec()
@@ -143,6 +149,14 @@ exports.getBranchesForExperience = function(req, res) {
 			experienceData.mediaOptions = {};
 			mediaOptions.forEach(option => {
 				experienceData.mediaOptions[option.media_option_identifier] = option;
+			});
+
+			return Result.find({result_identifier: { $in: resultIdentifiers }}).exec()
+		})
+		.then(results => {
+			experienceData.results = {};
+			results.forEach(result => {
+				experienceData.results[results.result_identifier] = result;
 			});
 
 			// let branchDisplay = formatBranchDisplay(experienceData.branches, experienceData.choices);

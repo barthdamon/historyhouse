@@ -133,6 +133,7 @@ class ExperienceManager extends Component {
 						currentBranch={this.props.currentBranch}
 						userHistory={{}}
 						onBranchSelected={this.props.branchSelected.bind(this)}
+						onResultSelected={this.props.resultSelected.bind(this)}
 					/>
 				</div>
 
@@ -194,6 +195,7 @@ function mapDispatchToProps(dispatch) {
 		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
 		branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
+		resultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
 		onFinished: () => {dispatch(actions.onPrimaryVideoFinish())},
 	};
 }
