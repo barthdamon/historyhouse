@@ -7,6 +7,7 @@ let branches = [
 	{
 		branch_identifier: "branch-one",
 		title: "Branch One",
+		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
 		video_url: "https://vimeo.com/191444383?background=1",
@@ -19,6 +20,7 @@ let branches = [
 	{
 		branch_identifier: "branch-two",
 		title: "Branch Two",
+		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
 		video_url: "https://vimeo.com/191444383?background=1",
@@ -29,6 +31,7 @@ let branches = [
 	{
 		branch_identifier: "branch-three",
 		title: "Branch Three",
+		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
 		video_url: "https://vimeo.com/191444383?background=1",

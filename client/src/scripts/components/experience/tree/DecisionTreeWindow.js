@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 class DecisionTreeWindow extends Component {
 
   static propTypes = {
-    children: PropTypes.func.isRequired,
+    children: PropTypes.object.isRequired,
     startingOffset: PropTypes.object
   };
 
@@ -72,6 +72,8 @@ class DecisionTreeWindow extends Component {
     // move the child div's offset position.
     // child div needs to be relative.
     // if we have one child div then the rest will move with it.
+    
+    
   }
 
   render() {
@@ -80,7 +82,7 @@ class DecisionTreeWindow extends Component {
     const containerDivStyle = {
       position: 'absolute',
       overflow: 'hidden',
-      background: 'gray',
+      background: 'black',
       height: '500px',
       width: '500px'
     }
@@ -89,7 +91,8 @@ class DecisionTreeWindow extends Component {
       position: 'absolute',
       height: '500px',
       width: '500px',
-      backgroundColor: 'white',
+      overflow: 'visible',
+      backgroundColor: 'gray',
       marginLeft: this.state.offsetX,
       marginTop: this.state.offsetY
     }
@@ -103,7 +106,7 @@ class DecisionTreeWindow extends Component {
         onMouseLeave={this.onMouseLeave}
       >
         <div style={childContainerStyle}>
-          {this.props.children()}
+          {this.props.children}
         </div>
       </div>
     );
