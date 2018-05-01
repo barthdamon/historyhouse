@@ -13,7 +13,8 @@ let results = [
 	   },
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["first-event", "second-event"],
-		era_identifiers: ["first-era", "second-era"]
+		era_identifiers: ["first-era", "second-era"],
+		b_is_reality: false
 	},
 	{
 		result_identifier: "not-to-be",
@@ -24,7 +25,8 @@ let results = [
 	   },
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["first-event", "second-event"],
-		era_identifiers: ["first-era", "second-era"]
+		era_identifiers: ["first-era", "second-era"],
+		b_is_reality: true
 	}
 ];
 

@@ -18,7 +18,8 @@ var resultSchema = mongoose.Schema({
 	text: Object,
 	experience_identifier: String,
 	event_identifiers: [String],
-	era_identifiers: [String]
+	era_identifiers: [String],
+	b_is_reality: Boolean
 });
 
 mongoose.model('Result', resultSchema);

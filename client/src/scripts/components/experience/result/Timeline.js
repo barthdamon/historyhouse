@@ -9,6 +9,7 @@ class Timeline extends Component {
 
 	constructor(props) {
 		super(props);
+		this.getResultHeader = this.getResultHeader.bind(this);
 	}
 
 	componentDidMount() {
@@ -16,9 +17,27 @@ class Timeline extends Component {
 		window.loadTimeline(this.props.result);
   	}
 
+  	getResultHeader() {
+  		if (this.props.result.title.b_is_reality)
+  		{
+  			return (
+  				<h1>You Remember History...</h1>
+  			);
+  		}
+  		else
+  		{
+  			return (
+  				<h1>You Remade History...</h1>
+  			);
+  		}
+  	}
+
 	render() {
 		return (
-			<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
+			<div>
+				{this.getResultHeader()}
+				<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
+				</div>
 			</div>
 		);
 	}

@@ -54,9 +54,9 @@ class ExperienceView extends Component {
     if (this.props.result)
     {
       //TODO: might want this to be it's own route to switch around with...
+      // Also might want to have "you remade history" be, "you remember history" if you get it right...
       return (
-        <div className={"timelineContainer column"}>
-          <h1>TIMELINE:</h1>
+        <div className={"timelineContainer"}>
           <Timeline result={this.props.result}></Timeline>
         </div>
       );
@@ -75,7 +75,7 @@ class ExperienceView extends Component {
 
 		if (this.props.experienceData) {
       return (
-        <div className="two column centered">
+        <div className="two column row centered">
           {this.getExperienceView()}
         </div>
       );
@@ -84,8 +84,8 @@ class ExperienceView extends Component {
     {
       return (
         <div className="column centered">
-          <div class="ui segment">
-            <h2 class="ui center aligned header">
+          <div className="ui segment">
+            <h2 className="ui center aligned header">
               Loading Experience...
             </h2>
           </div>

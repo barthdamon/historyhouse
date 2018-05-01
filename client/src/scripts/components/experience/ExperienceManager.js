@@ -158,11 +158,6 @@ class ExperienceManager extends Component {
 }
 
 
-
-
-
-
-
 function mapStateToProps(state) {
    return { 
      	experience: state.reducer.selectedExperience,
