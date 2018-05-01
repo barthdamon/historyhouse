@@ -21,6 +21,29 @@ class PlayerWindow extends Component {
 
   constructor(props) {
     super(props);
+    this.updateDimensions = this.updateDimensions.bind(this);
+  }
+
+  updateDimensions() {
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    console.log("WINDOW WIDTH: " + width);
+    this.setState({width: width, height: height});
+  }
+
+  componentWillMount() 
+  {
+    this.updateDimensions();
+  }
+
+  componentDidMount() 
+  {
+    window.addEventListener("resize", this.updateDimensions);
+  }
+
+  componentWillUnmount()
+  {
+    window.removeEventListener("resize", this.updateDimensions);
   }
 
   componentDidUpdate(prevProps, prevState, snapshot)
@@ -77,6 +100,12 @@ class PlayerWindow extends Component {
       visibility: visibility
     };
 
+    // going for 16x9
+    let containerWidth = this.state.width * 0.5;
+    let containerHeight = containerWidth * .5625;
+    let widthString = containerWidth + 'px';
+    let heightString = containerHeight + 'px';
+
     return (
       <div>
         <div className='player-wrapper' style={playerStyle}>
@@ -91,8 +120,8 @@ class PlayerWindow extends Component {
           }}
           className='react-player'
           controls={false}
-          width='1000px'
-          height='700px'
+          width={widthString}
+          height={heightString}
           url={this.props.src}
           playing={!this.props.bBackgroundPlayerActive}
           loop={this.props.loop}
