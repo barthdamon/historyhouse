@@ -4,21 +4,7 @@ body {
   font-family: sans-serif;
 }
 
-.App {
-  margin-top: 7em;
-}
-
-#food-search {
-  margin-top: 5em;
-}
-
-
 .decision-tree {
 	height: 500px;
 	width: 500px;
-}
-
-.srd-default-link
-{
-	fill: 'red'
 }

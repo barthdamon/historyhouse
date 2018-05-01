@@ -127,7 +127,7 @@ class ExperienceManager extends Component {
 		return (
 			<div>
 				<div id="rmh-player-container">
-					<div width="100%" height="50%" style={playerDivStyle}>
+					<div style={playerDivStyle}>
 						<RMHPlayer          
 							ref = {player => {
 				         if (player)

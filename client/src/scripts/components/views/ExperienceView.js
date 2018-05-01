@@ -55,7 +55,7 @@ class ExperienceView extends Component {
     {
       //TODO: might want this to be it's own route to switch around with...
       return (
-        <div className={"timelineContainer"}>
+        <div className={"timelineContainer column"}>
           <h1>TIMELINE:</h1>
           <Timeline result={this.props.result}></Timeline>
         </div>
@@ -64,21 +64,18 @@ class ExperienceView extends Component {
     else
     {
       return (
-        <div className={"experienceManagerContainer"}>
+        <div className="experienceManagerContainer column">
           <ExperienceManager></ExperienceManager>
         </div>
       );
     }
   }
-
-
-
+          //{this.getDecisionTree()}
 	RenderForStage() {
 
 		if (this.props.experienceData) {
       return (
-        <div>
-          {this.getDecisionTree()}
+        <div className="two column centered">
           {this.getExperienceView()}
         </div>
       );
@@ -86,8 +83,12 @@ class ExperienceView extends Component {
     else
     {
       return (
-        <div>
-          Loading Experience...
+        <div className="column centered">
+          <div class="ui segment">
+            <h2 class="ui center aligned header">
+              Loading Experience...
+            </h2>
+          </div>
         </div>
       );
     }
@@ -95,7 +96,7 @@ class ExperienceView extends Component {
 
 	render() {
 		return (
-			<div>
+			<div className="ui two column centered grid">
 				<this.RenderForStage />
 			</div>
 		);

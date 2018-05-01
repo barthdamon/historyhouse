@@ -91,8 +91,8 @@ class PlayerWindow extends Component {
           }}
           className='react-player'
           controls={false}
-          width='500px'
-          height='300px'
+          width='1000px'
+          height='700px'
           url={this.props.src}
           playing={!this.props.bBackgroundPlayerActive}
           loop={this.props.loop}

@@ -9,6 +9,7 @@ import actions from '../../../redux/actions';
 import getNextDataForBranch from '../../../redux/reducers/branchData';
 
 import DecisionTreeWindow from './DecisionTreeWindow';
+import Modal from 'react-modal';
 
 
 const TREE_SPACING_UNIT_LENGTH = 100;
@@ -35,6 +36,7 @@ class DecisionTree extends Component {
     this.getEndNodeForBranch = this.getEndNodeForBranch.bind(this);
     this.branchConfigsContainsBranch = this.branchConfigsContainsBranch.bind(this);
     this.getStage = this.getStage.bind(this);
+    Modal.setAppElement(document.getElementById('rmh-player-container'));
   }
 
   componentWillMount()
@@ -214,6 +216,7 @@ class DecisionTree extends Component {
 // THEN SHOW THE SAME LINE ON THE BOTTOM OF THE SCREEN with a choice node there too!
 
     return (
+
       <div style={diagramStyles} height={'500px'} width={'500px'}>
         <DecisionTreeWindow 
           startingOffset={{x: 0, y: 0}}
