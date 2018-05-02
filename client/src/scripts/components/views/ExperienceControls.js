@@ -17,8 +17,11 @@ class ExperienceControls extends Component {
     super(props);
   }
 
-
-
+	togglePaused()
+	{
+		console.log("Toggling experience paused");
+		this.props.toggleExperiencePaused(!this.props.bIsExperiencePaused);
+	}
 
   render() {
   	// Progress = seek time / duration...
@@ -26,11 +29,12 @@ class ExperienceControls extends Component {
   	// let iconName = 
   	// console.log("RENDERING CONTROLS");
   	var progress = this.props.primaryVideoProgressPercentage * 100;
-  	let elapsed = this.state.primaryVideoElapsed;
+  	let elapsed = this.props.primaryVideoElapsed;
 
   	// progress = Math.round( progress );
   	// console.log(this.props.primaryVideoProgressPercentage);
   	// console.log(progress);
+  	let currentIconName = this.props.bIsExperiencePaused ? 'play' : 'pause';
 
 	return (
 		<div className="column">
@@ -39,13 +43,25 @@ class ExperienceControls extends Component {
 				// progress
 				size={'large'}
 			/>
-			<Button icon>
-				<Icon name='pause' />
+			<Button onClick={this.togglePaused.bind(this)} icon>
+				<Icon name={currentIconName} />
 			</Button>
+
 		</div>
 	);
   }
 }
+
+/*			<Button
+		      icon='undo'
+		      label={{ as: 'a', basic: true, content: '2,048' }}
+		      labelPosition='bottom'
+		   />
+			<Button
+		      icon='redo'
+		      label={{ as: 'a', basic: true, content: '2,048' }}
+		      labelPosition='bottom'
+		   />*/
 
 
 function mapStateToProps(state) {
@@ -61,7 +77,7 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
 	return {
-		togglePaused: () => {dispatch(actions.toggleVideoPaused(!this.props.bIsExperiencePaused))},
+		toggleExperiencePaused: (inPaused) => {dispatch(actions.toggleExperiencePaused(inPaused))},
 	};
 }
 

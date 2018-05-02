@@ -64,6 +64,7 @@ class RMHPlayer extends Component {
         onPrimaryDuration={this.props.onDuration.bind(this)}
         onPrimaryFinished={this.props.onFinished.bind(this)}
         bBackgroundPlayerActive={this.props.selectedMediaOption != null}
+        bIsExperiencePaused={this.props.bIsExperiencePaused}
         bIsPrimaryPlayer={inWindowBranches[inPlayerIndex].branch_identifier == this.props.currentBranch.branch_identifier}
       />
     )

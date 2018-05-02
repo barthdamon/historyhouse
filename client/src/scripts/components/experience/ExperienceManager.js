@@ -126,17 +126,19 @@ class ExperienceManager extends Component {
 				         selectedMediaOption={this.props.selectedMediaOption}
 				      />
 					</div>
-					<div style={choiceDivStyle}>
-			      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
-			      </div>
-			      <div style={mediaOptionDivStyle}>
-			      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
-			      </div>
+
 		      </div>
 		   </div>
 	   );
 	}
 }
+
+/*					<div style={choiceDivStyle}>
+			      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+			      </div>
+			      <div style={mediaOptionDivStyle}>
+			      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
+			      </div>*/
 
 
 function mapStateToProps(state) {
