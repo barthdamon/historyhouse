@@ -29,7 +29,10 @@ class PlayerWindow extends Component {
 
   componentDidUpdate(prevProps, prevState, snapshot)
   {
-    if (prevProps.bBackgroundPlayerActive || this.props.bBackgroundPlayerActive)
+    if (prevProps.bBackgroundPlayerActive 
+        || this.props.bBackgroundPlayerActive 
+        || prevProps.bIsExperiencePaused 
+        || this.props.bIsExperiencePaused)
     {
       return;
     }

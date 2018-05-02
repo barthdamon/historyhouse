@@ -7,8 +7,11 @@ import actions from '../../redux/actions';
 import RMHPlayer from './player/RMHPlayer';
 import DecisionTree from './tree/DecisionTree';
 
+import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
+
 import Choice from './Choice';
 import MediaOption from './MediaOption';
+import ExperienceControls from '../views/ExperienceControls';
 
 
 /* This contains the player, 
@@ -106,39 +109,50 @@ class ExperienceManager extends Component {
 		}
 
 		return (
-			<div>
-				<div id="rmh-player-container">
+			<div id="rmh-player-container" className="ui centered grid">
+				<div className="column centered sixteen wide tablet fourteen wide computer">
 					<div style={playerDivStyle}>
 						<RMHPlayer          
 							ref = {player => {
-				         if (player)
-				         {
-				            this.primaryPlayer = player;
-				         }}}
-				         playerHeight={this.props.playerHeight}
-        					playerWidth={this.props.playerWidth}
-				         currentBranch={this.props.currentBranch}
-				         onUpdate={this.onUpdate}
-				         onDuration={this.onDurationAcquired}
-				         onFinished={this.onFinished}
-				         bIsExperiencePaused={this.props.bIsExperiencePaused}
-				         nextPotentialBranches={this.props.nextPotentialBranches}
-				         selectedMediaOption={this.props.selectedMediaOption}
-				      />
+							if (player)
+							{
+							   this.primaryPlayer = player;
+							}}}
+							playerHeight={this.props.playerHeight}
+								playerWidth={this.props.playerWidth}
+							currentBranch={this.props.currentBranch}
+							onUpdate={this.onUpdate}
+							onDuration={this.onDurationAcquired}
+							onFinished={this.onFinished}
+							bIsExperiencePaused={this.props.bIsExperiencePaused}
+							nextPotentialBranches={this.props.nextPotentialBranches}
+							selectedMediaOption={this.props.selectedMediaOption}
+						/>
 					</div>
-
-		      </div>
-		   </div>
+					<div style={{height:this.props.playerHeight * .6}}>
+					</div>
+					<Grid celled>
+				   	<Grid.Row style={{height:this.props.playerHeight * .2}}>
+					    	<Grid.Column width={4}>
+					    	</Grid.Column>
+					    	<Grid.Column width={8}>
+					    		<div>
+									<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+								</div>
+					    	</Grid.Column>
+					    	<Grid.Column width={4}>
+					    		<div>
+									<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
+								</div>
+					    	</Grid.Column>
+					   </Grid.Row>
+					</Grid>
+					<ExperienceControls/>
+				</div>
+			</div>
 	   );
 	}
 }
-
-/*					<div style={choiceDivStyle}>
-			      	<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
-			      </div>
-			      <div style={mediaOptionDivStyle}>
-			      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
-			      </div>*/
 
 
 function mapStateToProps(state) {

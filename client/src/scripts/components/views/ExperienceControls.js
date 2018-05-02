@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
-import { Progress, Button, Icon, Menu } from 'semantic-ui-react';
+import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
 
 class ExperienceControls extends Component {
 
@@ -15,12 +15,23 @@ class ExperienceControls extends Component {
 
   constructor(props) {
     super(props);
+    this.formatSecondsString = this.formatSecondsString.bind(this);
   }
 
 	togglePaused()
 	{
 		console.log("Toggling experience paused");
 		this.props.toggleExperiencePaused(!this.props.bIsExperiencePaused);
+	}
+
+	formatSecondsString(inSeconds)
+	{
+		let roundedSeconds = Math.round( inSeconds );
+	  	let minutes = Math.floor(roundedSeconds / 60);
+	  	let seconds = roundedSeconds - minutes * 60;
+	  	let secondsString = seconds >= 10 ? seconds : '0' + seconds;
+	  	let minutesString = minutes >= 10 ? minutes : '0' + minutes;
+	  	return minutesString + ':' + secondsString;
 	}
 
   render() {
@@ -30,24 +41,32 @@ class ExperienceControls extends Component {
   	// console.log("RENDERING CONTROLS");
   	var progress = this.props.primaryVideoProgressPercentage * 100;
   	let elapsed = this.props.primaryVideoElapsed;
+  	let displayTime = this.formatSecondsString(elapsed);
 
-  	// progress = Math.round( progress );
-  	// console.log(this.props.primaryVideoProgressPercentage);
-  	// console.log(progress);
   	let currentIconName = this.props.bIsExperiencePaused ? 'play' : 'pause';
 
 	return (
-		<div className="column">
-			<Progress 
-				percent={progress}
-				// progress
-				size={'large'}
-			/>
-			<Button onClick={this.togglePaused.bind(this)} icon>
-				<Icon name={currentIconName} />
-			</Button>
-
-		</div>
+	  <Grid celled>
+	   	<Grid.Row>
+		    	<Grid.Column width={2} style={{paddingRight: '0px'}}>
+		    		<Button onClick={this.togglePaused.bind(this)} style={{marginRight: '0px'}} icon>
+						<Icon name={currentIconName} />
+					</Button>
+				</Grid.Column>
+		      <Grid.Column width={12}>
+					<Progress 
+						percent={progress}
+						// progress
+						size={'medium'}
+					/>
+				</Grid.Column>
+				<Grid.Column width={2} style={{paddingLeft: '0px'}}>
+					<Label style={{marginLeft: '0px'}}>
+						{displayTime}
+					</Label>
+				</Grid.Column>
+			</Grid.Row>
+		</Grid>
 	);
   }
 }

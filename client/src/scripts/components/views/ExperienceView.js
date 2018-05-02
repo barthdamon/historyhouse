@@ -8,7 +8,6 @@ import { Dimmer, Loader, Segment } from 'semantic-ui-react'
 
 import Timeline from '../experience/result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
-import ExperienceControls from './ExperienceControls';
 
 import DecisionTree from '../experience/tree/DecisionTree';
 
@@ -89,13 +88,8 @@ class ExperienceView extends Component {
     else
     {
       return (
-        <div className="ui centered grid">
-          <div className="column centered sixteen wide tablet fourteen wide computer">
-            <ExperienceManager playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
-          </div>
-          <div className="column centered sixteen wide tablet fourteen wide computer">
-            <ExperienceControls playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
-          </div>
+        <div>
+          <ExperienceManager playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
         </div>
       );
     }
@@ -143,6 +137,8 @@ function mapStateToProps(state) {
     selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
     selectedExperience: state.reducer.selectedExperience,
     rootExperienceBranch: state.reducer.rootExperienceBranch,
+    currentAvailableChoices: state.reducer.currentAvailableChoices,
+    currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
     currentBranch: state.reducer.currentBranch,
     experienceData: state.reducer.selectedExperienceData,
     result: state.reducer.result
