@@ -31,7 +31,7 @@ class ExperienceManager extends Component {
 		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
 		this.onFinished = this.props.onFinished.bind(this);
 		this.getAvailableChoices.bind(this);
-		this.getAvailableMediaOptions.bind(this);
+		this.getAvailableMediaOption.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -68,22 +68,31 @@ class ExperienceManager extends Component {
 	   return choices;
 	}
 
-	getAvailableMediaOptions(inAvailableMediaOptions)
+	getAvailableMediaOption(inAvailableMediaOptions)
 	{
-		var options = inAvailableMediaOptions.map(option => {
-			// console.log("Mapping available media options");
-	     	return (
-	     		<li key={option.media_option_identifier}>
-	     			<MediaOption 
-	     				mediaOption={option}
-	     				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
-	     				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
-	     			/>
-	     		</li>
-	     	);
-	   });
+		// Right now only one option display available... Too much having multiple media options...
+		if (inAvailableMediaOptions.length > 0)
+		{
+			let option = inAvailableMediaOptions[0];
+			return (
+				<MediaOption 
+	  				mediaOption={option}
+	  				optionHeight={this.props.playerHeight * .3}
+	  				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
+	  				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
+	  			/>
+			);
+		}
+		// var options = inAvailableMediaOptions.map(option => {
+		// 	// console.log("Mapping available media options");
+	 //     	return (
+	 //     		<li key={option.media_option_identifier}>
 
-	   return options;
+	 //     		</li>
+	 //     	);
+	 //   });
+
+	 //   return options;
 	}
 
 	// Need a choice handler and a media option handler....
@@ -108,6 +117,10 @@ class ExperienceManager extends Component {
 			'zIndex': '1'
 		}
 
+		let optionColumnStyle = {
+			'padding': '0px'
+		}
+
 		return (
 			<div id="rmh-player-container" className="ui centered grid">
 				<div className="column centered sixteen wide tablet fourteen wide computer">
@@ -129,20 +142,20 @@ class ExperienceManager extends Component {
 							selectedMediaOption={this.props.selectedMediaOption}
 						/>
 					</div>
-					<div style={{height:this.props.playerHeight * .6}}>
+					<div style={{height:this.props.playerHeight * .5}}>
 					</div>
 					<Grid celled>
-				   	<Grid.Row style={{height:this.props.playerHeight * .2}}>
+				   	<Grid.Row style={{height:this.props.playerHeight * .3}}>
 					    	<Grid.Column width={4}>
 					    	</Grid.Column>
-					    	<Grid.Column width={8}>
+					    	<Grid.Column width={8} style={optionColumnStyle}>
 					    		<div>
 									<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
 								</div>
 					    	</Grid.Column>
-					    	<Grid.Column width={4}>
+					    	<Grid.Column width={4} style={optionColumnStyle}>
 					    		<div>
-									<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
+									{this.getAvailableMediaOption(this.props.currentAvailableMediaOptions)}
 								</div>
 					    	</Grid.Column>
 					   </Grid.Row>

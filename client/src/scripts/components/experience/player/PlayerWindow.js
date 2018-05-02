@@ -32,7 +32,9 @@ class PlayerWindow extends Component {
     if (prevProps.bBackgroundPlayerActive 
         || this.props.bBackgroundPlayerActive 
         || prevProps.bIsExperiencePaused 
-        || this.props.bIsExperiencePaused)
+        || this.props.bIsExperiencePaused
+        || prevProps.playerWidth !== this.props.playerWidth
+        )
     {
       return;
     }
