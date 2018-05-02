@@ -56,6 +56,11 @@ class ExperienceManager extends Component {
 
 	getAvailableMediaOption(inAvailableMediaOptions)
 	{
+		if (this.props.bIsExperiencePaused)
+		{
+			return <div></div>
+		}
+
 		// Right now only one option display available... Too much having multiple media options...
 		if (inAvailableMediaOptions.length > 0)
 		{
@@ -75,7 +80,7 @@ class ExperienceManager extends Component {
 
 	getAvailableChoices(inAvailableChoices)
 	{
-		if (this.props.selectedMediaOption)
+		if (this.props.selectedMediaOption || this.props.bIsExperiencePaused)
 	   {
 	   	return <div></div>
 	   }

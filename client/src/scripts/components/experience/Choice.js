@@ -37,9 +37,9 @@ class Choice extends Component {
     // let remainingHeight = this.props.choiceHeight - progressHeight;
     // let titleHeight = this.props.choiceHeight * 0.4;
     var availableTime = this.props.choice.available_timeframe;
-    if (this.props.choice.lingers_until_chosen)
+    if (this.props.choice.available_timeframe < 0)
     {
-      availableTime = this.props.primaryDuration;
+      availableTime = this.props.primaryDuration - this.props.choice.time_to_present;
     }
 
     let timePast =  this.props.timeElapsed - this.props.choice.time_to_present;

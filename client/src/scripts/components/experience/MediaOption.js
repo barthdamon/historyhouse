@@ -44,9 +44,9 @@ class MediaOption extends Component {
     let titleHeight = this.props.optionHeight * 0.4;
 
     var availableTime = Math.round( this.props.mediaOption.available_timeframe);
-    if (this.props.mediaOption.lingers)
+    if (this.props.mediaOption.available_timeframe < 0)
     {
-      availableTime = Math.round( this.props.primaryDuration );
+      availableTime = Math.round( this.props.primaryDuration - this.props.mediaOption.time_to_present );
     }
 
     let timePast = Math.round( this.props.timeElapsed - this.props.mediaOption.time_to_present );

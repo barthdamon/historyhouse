@@ -22,8 +22,7 @@ var mediaOptionSchema = mongoose.Schema({
 	// the amount of time from the end of branch until the media option appears
 	time_to_present: Number,
 	// time the option stays available after being presented
-	available_timeframe: Number,
-	lingers: Boolean
+	available_timeframe: Number
 });
 
 mongoose.model('MediaOption', mediaOptionSchema);

@@ -19,7 +19,6 @@ var choiceSchema = mongoose.Schema({
 	time_to_present: Number,
 	// time the option stays available after being presented
 	available_timeframe: Number,
-	lingers_until_chosen: Boolean,
 	selected_branch_identifier: String,
 	/* 
 	pass in the previous choices 

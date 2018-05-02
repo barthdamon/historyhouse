@@ -13,9 +13,8 @@ let branches = [
 		video_url: "https://vimeo.com/191444383?background=1",
 		media_option_identifiers: ["test-media-option-1","test-media-option-2"],
 		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
-		default_choice_identifier: "choice-two",
+		default_choice_identifier: "choice-one",
 		lingering_video_loop_url: "url",
-		default_choice_timeout: 20
 	},
 	{
 		branch_identifier: "branch-two",

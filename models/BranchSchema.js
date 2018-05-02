@@ -21,9 +21,8 @@ var branchSchema = mongoose.Schema({
 	video_url: String,
 	media_option_identifiers: [String],
 	choice_identifiers: [String],
-	// If default choice is valid will be selected if user takes too long to choose
+	// If the video ends this is the choice that is played next...
 	default_choice_identifier: String,
-	default_choice_timeout: Number,
 	// what loops after the branch is over and waiting for choices...
 	lingering_video_loop_url: String,
 	// only valid if this is the last branch in a path...

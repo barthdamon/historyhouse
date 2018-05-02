@@ -4,7 +4,7 @@ let getAvailableOptions = (inOptions, inTimeElapsed) => {
 
 	inOptions.forEach(option => {
 		var bWithinTimeframe = true;
-		if (option.available_timeframe > -1)
+		if (option.available_timeframe > 0)
 		{
 			let timeframe = option.time_to_present + option.available_timeframe;
 			bWithinTimeframe = inTimeElapsed < timeframe;

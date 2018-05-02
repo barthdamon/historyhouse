@@ -12,8 +12,7 @@ let mediaOptions = [
 		background_url: "https://vimeo.com/166240148?background=1",
 		media_type: "pdf",
 		time_to_present: 3,
-		available_timeframe: 7,
-		lingers: false
+		available_timeframe: 7
 	},
 	{
 		media_option_identifier: "test-media-option-2",
@@ -23,8 +22,7 @@ let mediaOptions = [
 		background_url: "https://vimeo.com/166240148?background=1",
 		media_type: "pdf",
 		time_to_present: 15,
-		available_timeframe: -1,
-		lingers: true
+		available_timeframe: -1
 	},
 ];
 
