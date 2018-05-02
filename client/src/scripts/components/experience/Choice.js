@@ -14,7 +14,8 @@ class Choice extends Component {
     choice: PropTypes.object.isRequired,
     choiceSelected: PropTypes.func.isRequired,
     timeElapsed: PropTypes.number.isRequired,
-    choiceHeight: PropTypes.number.isRequired
+    choiceHeight: PropTypes.number.isRequired,
+    primaryDuration: PropTypes.number
   };
 
   constructor(props) {
@@ -35,22 +36,27 @@ class Choice extends Component {
     // let progressHeight = 15;
     // let remainingHeight = this.props.choiceHeight - progressHeight;
     // let titleHeight = this.props.choiceHeight * 0.4;
+    var availableTime = this.props.choice.available_timeframe;
+    if (this.props.choice.lingers_until_chosen)
+    {
+      availableTime = this.props.primaryDuration;
+    }
 
-    //let progressVisibile = !this.props.mediaOption.lingers;
-
-    let availableTime = Math.round( this.props.choice.available_timeframe);
-    let timePast = Math.round( this.props.timeElapsed - this.props.choice.time_to_present );
-    let timeToShow = availableTime - timePast;
+    let timePast =  this.props.timeElapsed - this.props.choice.time_to_present;
+    let timeToShow = Math.round( availableTime - timePast );
+    let timeRemainingPercentage = (timeToShow / availableTime) * 100;
 
     return (
-       <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}}>
+       <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}} onClick={this.onChoiceClicked}>
         <Grid.Row style={{height:'100%'}}>
           <Grid.Column width={2} style={columnStyle}>
           </Grid.Column>
           <Grid.Column width={12} style={columnStyle}>
             <CircularProgressBar
-              percentage={50}
-              textForPercentage={pct => `Option One' + {<br />} + '${pct}%`}
+              percentage={timeRemainingPercentage}
+              textForPercentage={pct =>
+                `${timeToShow}`
+              }
             />
           </Grid.Column>
           <Grid.Column width={2} style={columnStyle}>

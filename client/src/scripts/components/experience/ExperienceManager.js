@@ -64,6 +64,7 @@ class ExperienceManager extends Component {
 				<MediaOption 
 	  				mediaOption={option}
 	  				timeElapsed={this.props.primaryVideoElapsed}
+	  				primaryDuration={this.props.primaryVideoDuration}
 	  				optionHeight={this.props.playerHeight * .3}
 	  				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
 	  				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
@@ -86,10 +87,10 @@ class ExperienceManager extends Component {
 	     		<Grid.Column 
 	     			width={16 / numberOfChoices}
 	     			key={choice.choice_identifier}
-	     			centered
 	     		>
 	     			<Choice 
 		     			timeElapsed={this.props.primaryVideoElapsed} 
+		     			primaryDuration={this.props.primaryVideoDuration}
 		     			choiceHeight= {this.props.playerHeight * .3} 
 		     			choice={choice} 
 		     			choiceSelected={this.choiceSelected.bind(this)}
@@ -191,7 +192,8 @@ function mapStateToProps(state) {
    	nextPotentialBranches: state.reducer.nextPotentialBranches,
    	selectedMediaOption: state.reducer.selectedMediaOption,
    	bIsExperiencePaused: state.reducer.bIsExperiencePaused,
-   	primaryVideoElapsed: state.reducer.primaryVideoElapsed
+   	primaryVideoElapsed: state.reducer.primaryVideoElapsed,
+   	primaryVideoDuration: state.reducer.primaryVideoDuration,
    	// Props that logic in reducer decides:
    };
 }

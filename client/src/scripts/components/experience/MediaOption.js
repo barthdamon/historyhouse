@@ -13,6 +13,7 @@ class MediaOption extends Component {
     mediaOptionSelected: PropTypes.func.isRequired,
     onModalFinished: PropTypes.func.isRequired,
     timeElapsed: PropTypes.number.isRequired,
+    primaryDuration: PropTypes.number.isRequired,
     optionHeight: PropTypes.number.isRequired
   };
 
@@ -42,11 +43,16 @@ class MediaOption extends Component {
     let imageHeight = remainingHeight * 0.6;
     let titleHeight = this.props.optionHeight * 0.4;
 
-    let progressVisibile = !this.props.mediaOption.lingers;
+    var availableTime = Math.round( this.props.mediaOption.available_timeframe);
+    if (this.props.mediaOption.lingers)
+    {
+      availableTime = Math.round( this.props.primaryDuration );
+    }
 
-    let availableTime = Math.round( this.props.mediaOption.available_timeframe);
     let timePast = Math.round( this.props.timeElapsed - this.props.mediaOption.time_to_present );
+
     let timeToShow = availableTime - timePast;
+
 
     return (
       <Modal 
@@ -63,7 +69,7 @@ class MediaOption extends Component {
                   value={timeToShow}
                   total={availableTime}
                   progress='value'
-                  style={{padding: '0px', visibility: progressVisibile}}
+                  style={{padding: '0px'}}
                 />
               </Grid.Column>
               <Grid.Column width={2} style={columnStyle}>
