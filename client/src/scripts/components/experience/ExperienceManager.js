@@ -89,16 +89,6 @@ class ExperienceManager extends Component {
 
 	// Need a choice handler and a media option handler....
 	render() {
-		console.log("RERENDERING EXPERIENCE MANAGER");
-		// var choices = <div></div>
-		// if (this.props.currentAvailableChoices)
-		// {
-		// 	choices = this.props.currentAvailableChoices.map(choice => {
-		// 		console.log("Mapping available choices");
-		//      	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}></Choice></li>;
-		//    });
-		// }
-
 		var mediaOptionDivStyle = {
 			position: 'absolute',
 			marginTop: '200px',
@@ -118,12 +108,7 @@ class ExperienceManager extends Component {
 		var playerDivStyle = {
 			'zIndex': '1'
 		}
-
-// When media object is selected, still render everything. pass the selected media object to RMH player
-// for it to pause the primary player and play (in the background) the audio for the selected media option
-// TODO: might want the rmh player to load mediaOption background sounds while playing dynamically...
-// How many media options will be presented at once? Probably only ever one....
-
+		
 		return (
 			<div>
 				<div id="rmh-player-container">

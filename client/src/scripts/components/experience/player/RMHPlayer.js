@@ -73,7 +73,8 @@ class RMHPlayer extends Component {
     // When selected media object still want to have all the players rendered. 
     // Just want them paused and then to have the background window playing....
     var containerStyle = {
-      position: 'relative'
+      position: 'relative',
+      margin: '0 auto'
     }
 
     return (

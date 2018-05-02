@@ -56,16 +56,20 @@ class ExperienceView extends Component {
       //TODO: might want this to be it's own route to switch around with...
       // Also might want to have "you remade history" be, "you remember history" if you get it right...
       return (
-        <div className={"timelineContainer"}>
-          <Timeline result={this.props.result}></Timeline>
+        <div className="ui centered grid">
+          <div className={"timelineContainer"}>
+            <Timeline result={this.props.result}></Timeline>
+          </div>
         </div>
       );
     }
     else
     {
       return (
-        <div className="experienceManagerContainer column">
-          <ExperienceManager></ExperienceManager>
+        <div className="ui centered grid">
+          <div className="column centered sixteen wide tablet fourteen wide computer">
+            <ExperienceManager></ExperienceManager>
+          </div>
         </div>
       );
     }
@@ -75,7 +79,7 @@ class ExperienceView extends Component {
 
 		if (this.props.experienceData) {
       return (
-        <div className="two column row centered">
+        <div>
           {this.getExperienceView()}
         </div>
       );
@@ -83,11 +87,13 @@ class ExperienceView extends Component {
     else
     {
       return (
-        <div className="column centered">
-          <div className="ui segment">
-            <h2 className="ui center aligned header">
-              Loading Experience...
-            </h2>
+        <div className="ui centered grid">
+          <div className="column centered">
+            <div className="ui segment">
+              <h2 className="ui center aligned header">
+                Loading Experience...
+              </h2>
+            </div>
           </div>
         </div>
       );
@@ -96,7 +102,7 @@ class ExperienceView extends Component {
 
 	render() {
 		return (
-			<div className="ui two column centered grid">
+			<div>
 				<this.RenderForStage />
 			</div>
 		);

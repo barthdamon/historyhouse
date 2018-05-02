@@ -97,52 +97,52 @@ class PlayerWindow extends Component {
     var visibility = this.props.bIsPrimaryPlayer ? 'visible' : 'hidden';
     var playerStyle = {
       position: 'absolute',
-      visibility: visibility
+      visibility: visibility,
+      margin: '0 auto'
     };
 
+    let multiplier = this.state.width < 991 ? 1 : 0.85;
     // going for 16x9
-    let containerWidth = this.state.width * 0.5;
+    let containerWidth = this.state.width * multiplier;
     let containerHeight = containerWidth * .5625;
     let widthString = containerWidth + 'px';
     let heightString = containerHeight + 'px';
 
     return (
-      <div>
-        <div className='player-wrapper' style={playerStyle}>
-          <ReactPlayer
-          ref={this.ref}
-          config={{
-            vimeo: {
-              playerVars: { 
-                showinfo: 1 
-              }
+      <div className='player-wrapper' style={playerStyle}>
+        <ReactPlayer
+        ref={this.ref}
+        config={{
+          vimeo: {
+            playerVars: { 
+              showinfo: 1 
             }
-          }}
-          className='react-player'
-          controls={false}
-          width={widthString}
-          height={heightString}
-          url={this.props.src}
-          playing={!this.props.bBackgroundPlayerActive}
-          loop={this.props.loop}
-          playbackRate={1}
-          //plays inline = false means it will try to go fullscreen...
-          playsinline={!this.props.bIsPrimaryPlayer}
-          volume={1}
-         // muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
-          muted={true}
-          onReady={() => console.log('onReady')}
-          onStart={() => console.log('onStart')}
-          onPlay={() => console.log('onPlay')}
-          onPause={() => console.log('onPause')}
-          onBuffer={() => console.log('onBuffer')}
-          onSeek={e => console.log('onSeek', e)}
-          onEnded={this.onFinished.bind(this)}
-          onError={e => console.log('onError', e)}
-          onProgress={this.onProgress.bind(this)}
-          onDuration={this.onDuration.bind(this)}
-          />
-        </div>
+          }
+        }}
+        className='react-player'
+        controls={false}
+        width={widthString}
+        height={heightString}
+        url={this.props.src}
+        playing={!this.props.bBackgroundPlayerActive}
+        loop={this.props.loop}
+        playbackRate={1}
+        //plays inline = false means it will try to go fullscreen...
+        playsinline={!this.props.bIsPrimaryPlayer}
+        volume={1}
+       // muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
+        muted={true}
+        onReady={() => console.log('onReady')}
+        onStart={() => console.log('onStart')}
+        onPlay={() => console.log('onPlay')}
+        onPause={() => console.log('onPause')}
+        onBuffer={() => console.log('onBuffer')}
+        onSeek={e => console.log('onSeek', e)}
+        onEnded={this.onFinished.bind(this)}
+        onError={e => console.log('onError', e)}
+        onProgress={this.onProgress.bind(this)}
+        onDuration={this.onDuration.bind(this)}
+        />
       </div>
     );
 
