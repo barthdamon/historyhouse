@@ -12,6 +12,7 @@ class MediaOption extends Component {
     mediaOption: PropTypes.object.isRequired,
     mediaOptionSelected: PropTypes.func.isRequired,
     onModalFinished: PropTypes.func.isRequired,
+    timeElapsed: PropTypes.number.isRequired,
     optionHeight: PropTypes.number.isRequired
   };
 
@@ -31,8 +32,6 @@ class MediaOption extends Component {
   // }
 
   render() {
-    let value = 5;
-    let total = 10;
 
     let columnStyle = {
       padding: '0px'
@@ -43,27 +42,38 @@ class MediaOption extends Component {
     let imageHeight = remainingHeight * 0.6;
     let titleHeight = this.props.optionHeight * 0.4;
 
+    let progressVisibile = !this.props.mediaOption.lingers;
+
+    let availableTime = Math.round( this.props.mediaOption.available_timeframe);
+    let timePast = Math.round( this.props.timeElapsed - this.props.mediaOption.time_to_present );
+    let timeToShow = availableTime - timePast;
+    // time_to_present: 15,
+    // available_timeframe: -1,
+    // lingers: true
+
     return (
       <Modal 
         size={'fullscreen'}
         trigger={
-          <Grid celled style={{height:this.props.optionHeight}}>
+          <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}}>
+
             <Grid.Row style={{height:progressHeight}}>
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
               <Grid.Column width={12} style={columnStyle}>
                 <Progress
                   size={'small'}
-                  value={value}
-                  total={total}
+                  value={timeToShow}
+                  total={availableTime}
                   progress='value'
-                  style={{padding: '0px'}}
+                  style={{padding: '0px', visibility: progressVisibile}}
                 />
               </Grid.Column>
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
             </Grid.Row>
-            <Grid.Row style={{height:imageHeight}}>
+
+            <Grid.Row style={{height:imageHeight, marginTop:'3px'}}>
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
               <Grid.Column width={12} style={columnStyle}>
@@ -72,7 +82,8 @@ class MediaOption extends Component {
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
             </Grid.Row>
-            <Grid.Row style={{height:titleHeight}}>
+
+            <Grid.Row style={{height:titleHeight, marginTop:'3px'}}>
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
               <Grid.Column width={12} style={columnStyle}>
@@ -86,6 +97,7 @@ class MediaOption extends Component {
               <Grid.Column width={2} style={columnStyle}>
               </Grid.Column>
             </Grid.Row>
+
           </Grid>
         }
         onClose={this.props.onModalFinished.bind(this)}

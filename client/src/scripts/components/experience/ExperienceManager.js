@@ -77,6 +77,7 @@ class ExperienceManager extends Component {
 			return (
 				<MediaOption 
 	  				mediaOption={option}
+	  				timeElapsed={this.props.primaryVideoElapsed}
 	  				optionHeight={this.props.playerHeight * .3}
 	  				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
 	  				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
@@ -178,7 +179,8 @@ function mapStateToProps(state) {
    	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
    	nextPotentialBranches: state.reducer.nextPotentialBranches,
    	selectedMediaOption: state.reducer.selectedMediaOption,
-   	bIsExperiencePaused: state.reducer.bIsExperiencePaused
+   	bIsExperiencePaused: state.reducer.bIsExperiencePaused,
+   	primaryVideoElapsed: state.reducer.primaryVideoElapsed
    	// Props that logic in reducer decides:
    };
 }
