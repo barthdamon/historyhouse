@@ -17,6 +17,9 @@ let reducer = (state = {}, action) => {
 			console.log("next data for banch: " + nextDataForBranch);
 			console.log("next choices for banch: " + nextDataForBranch.currentChoices);
       	return Object.assign({}, state, {
+      		primaryVideoProgressPercentage: 0,
+      		primaryVideoElapsed: 0,
+      		bIsExperiencePaused: false,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	selectedExperience: action.selectedExperience,
@@ -45,17 +48,36 @@ let reducer = (state = {}, action) => {
       	})
 		   break;
 
-
-
+		// Player Controlers
+		case 'TOGGLE_EXPERIENCE_PAUSED':
+			return Object.assign({}, state, {
+	      	bIsExperiencePaused: action.bIsExperiencePaused
+      	})
+			break;
 		 // PLAYER
+		case 'PRIMARY_VIDEO_DURATION_ACQUIRED':
+			return Object.assign({}, state, {
+	      	primaryVideoDuration: action.primaryVideoDuration
+      	})
+			break;
 		case 'PRIMARY_VIDEO_UPDATE':
 			// Most important function in the reducer.
 			let elapsed = action.primaryVideoElapsed;
+
+			var progress = 0;
+			console.log("Primary duration: " + state.primaryVideoDuration);
+			if (state.primaryVideoDuration)
+			{
+				progress = elapsed / state.primaryVideoDuration;
+			}
+			console.log("Primary video progress: " + progress);
+
 			let availableChoices = getAvailableOptions(state.currentChoices, elapsed);
 			let availableMediaOptions = getAvailableOptions(state.currentMediaOptions, elapsed);
 
 			console.log("available media options: " + availableMediaOptions);
 			return Object.assign({}, state, {
+				primaryVideoProgressPercentage: progress,
 	      	primaryVideoElapsed: elapsed,
 	      	currentAvailableChoices: availableChoices,
 	      	currentAvailableMediaOptions: availableMediaOptions

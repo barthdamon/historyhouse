@@ -27,6 +27,10 @@ class RMHPlayer extends Component {
     onFinished: PropTypes.func.isRequired,
     nextPotentialBranches: PropTypes.array,
 
+    playerHeight: PropTypes.number.isRequired,
+    playerWidth: PropTypes.number.isRequired,
+    bIsExperiencePaused: PropTypes.bool.isRequired,
+
     // Media Options:
     currentMediaOptions: PropTypes.array,
     selectedMediaOption: PropTypes.object
@@ -50,6 +54,8 @@ class RMHPlayer extends Component {
             this.players[inPlayerIndex] = player;
           }
         }}
+        playerHeight={this.props.playerHeight}
+        playerWidth={this.props.playerWidth}
         branchIdentifier={inWindowBranches[inPlayerIndex].branch_identifier}
         src={inWindowBranches[inPlayerIndex].video_url} 
         loop={false} 

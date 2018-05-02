@@ -4,33 +4,56 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 import PropTypes from 'prop-types';
 
+import { Dimmer, Loader, Segment } from 'semantic-ui-react'
+
 import Timeline from '../experience/result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
+import ExperienceControls from './ExperienceControls';
 
 import DecisionTree from '../experience/tree/DecisionTree';
 
 class ExperienceView extends Component {
-
-  // static propTypes = {
-  //   selectedExperienceIdentifier: PropTypes.string,
-  //   selectedExperience: PropTypes.object,
-  //   experienceData: PropTypes.object,
-  //   result: PropTypes.object
-  // };
 
 	constructor(props) {
 		super(props);
 		this.RenderForStage = this.RenderForStage.bind(this);
     this.getDecisionTree = this.getDecisionTree.bind(this);
     this.getExperienceView = this.getExperienceView.bind(this);
+    this.updateDimensions = this.updateDimensions.bind(this);
 	}
 
-  componentDidMount() {
+  updateDimensions() {
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    let multiplier = width < 991 ? 1 : 0.872;
+    // maintaining 16x9
+    let playerWidth = width * multiplier;
+    let playerHeight = playerWidth * .5625;
+
+    console.log("WINDOW WIDTH: " + width);
+    this.setState({playerWidth: playerWidth, playerHeight: playerHeight});
+  }
+
+  componentWillMount()
+  {
     const identifier = this.props.selectedExperienceIdentifier;
+
     // if (identifier)
     // {
     //   this.props.experienceSelected(identifier);
     // }
+    this.updateDimensions();
+  }
+
+  componentDidMount() 
+  {
+    window.addEventListener("resize", this.updateDimensions);
+  }
+
+  componentWillUnmount()
+  {
+    window.removeEventListener("resize", this.updateDimensions);
   }
 
   getDecisionTree()
@@ -68,7 +91,10 @@ class ExperienceView extends Component {
       return (
         <div className="ui centered grid">
           <div className="column centered sixteen wide tablet fourteen wide computer">
-            <ExperienceManager></ExperienceManager>
+            <ExperienceManager playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
+          </div>
+          <div className="column centered sixteen wide tablet fourteen wide computer">
+            <ExperienceControls playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
           </div>
         </div>
       );
@@ -88,12 +114,14 @@ class ExperienceView extends Component {
     {
       return (
         <div className="ui centered grid">
-          <div className="column centered">
-            <div className="ui segment">
-              <h2 className="ui center aligned header">
+          <div className="column centered" style={{marginTop: '150px'}}>
+            <Dimmer active inverted>
+              <Loader
+                inline={true}
+              >
                 Loading Experience...
-              </h2>
-            </div>
+              </Loader>
+            </Dimmer>
           </div>
         </div>
       );

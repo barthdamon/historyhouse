@@ -31,6 +31,7 @@ class MediaOption extends Component {
         trigger={<Button>{this.props.mediaOption.title}</Button>}
         onClose={this.props.onModalFinished.bind(this)}
         onOpen={this.onOptionClicked}
+        closeIcon
       >
         <Modal.Header>{this.props.mediaOption.title}</Modal.Header>
         <Modal.Content image>

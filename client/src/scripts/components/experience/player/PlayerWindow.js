@@ -8,6 +8,8 @@ import ReactPlayer from 'react-player';
 class PlayerWindow extends Component {
 
   static propTypes = {
+    playerHeight: PropTypes.number.isRequired,
+    playerWidth: PropTypes.number.isRequired,
     branchIdentifier: PropTypes.string.isRequired,
     src: PropTypes.string.isRequired,
     loop: PropTypes.bool.isRequired,
@@ -16,34 +18,13 @@ class PlayerWindow extends Component {
     onPrimaryProgress: PropTypes.func.isRequired,
     onPrimaryDuration: PropTypes.func.isRequired,
     onPrimaryFinished: PropTypes.func.isRequired,
-    bBackgroundPlayerActive: PropTypes.bool.isRequired
+    bBackgroundPlayerActive: PropTypes.bool.isRequired,
+    bIsExperiencePaused: PropTypes.bool.isRequired
   };
 
   constructor(props) {
     super(props);
-    this.updateDimensions = this.updateDimensions.bind(this);
-  }
-
-  updateDimensions() {
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    console.log("WINDOW WIDTH: " + width);
-    this.setState({width: width, height: height});
-  }
-
-  componentWillMount() 
-  {
-    this.updateDimensions();
-  }
-
-  componentDidMount() 
-  {
-    window.addEventListener("resize", this.updateDimensions);
-  }
-
-  componentWillUnmount()
-  {
-    window.removeEventListener("resize", this.updateDimensions);
+    this.getShouldPlay.bind(this);
   }
 
   componentDidUpdate(prevProps, prevState, snapshot)
@@ -88,6 +69,11 @@ class PlayerWindow extends Component {
     }
   }
 
+  getShouldPlay()
+  {
+    return !this.props.bIsExperiencePaused && !this.props.bBackgroundPlayerActive
+  }
+
   ref = player => {
     this.player = player;
   }
@@ -101,12 +87,8 @@ class PlayerWindow extends Component {
       margin: '0 auto'
     };
 
-    let multiplier = this.state.width < 991 ? 1 : 0.85;
-    // maintaining 16x9
-    let containerWidth = this.state.width * multiplier;
-    let containerHeight = containerWidth * .5625;
-    let widthString = containerWidth + 'px';
-    let heightString = containerHeight + 'px';
+    let widthString = this.props.playerWidth + 'px';
+    let heightString = this.props.playerHeight + 'px';
 
     return (
       <div className='player-wrapper' style={playerStyle}>
@@ -124,7 +106,7 @@ class PlayerWindow extends Component {
         width={widthString}
         height={heightString}
         url={this.props.src}
-        playing={!this.props.bBackgroundPlayerActive}
+        playing={this.getShouldPlay()}
         loop={this.props.loop}
         playbackRate={1}
         //plays inline = false means it will try to go fullscreen...

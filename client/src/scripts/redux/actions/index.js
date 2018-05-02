@@ -2,7 +2,18 @@ import fetch from 'cross-fetch';
 
 
 let actions = {
-// EXPERIENCE ACTIONS:
+
+	// EXPERIENCE CONTROLS:
+	toggleVideoPaused: inPaused => {
+		return dispatch => {
+			dispatch({
+				type: 'TOGGLE_EXPERIENCE_PAUSED',
+				bIsExperiencePaused: inPaused
+			});
+		}
+	}
+
+	// EXPERIENCE ACTIONS:
 	onPrimaryVideoDurationAcquired: (inDuration) => {
 		return dispatch => {
 			dispatch({

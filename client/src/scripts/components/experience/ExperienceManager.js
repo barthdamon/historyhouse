@@ -17,16 +17,10 @@ and interfaces with choices, decision trees, ect to pull together a complete exp
 
 class ExperienceManager extends Component {
 
-	// static propTypes = {
- //   	experience: PropTypes.object,
- //   	experienceData: PropTypes.object,
- //   	currentBranch: PropTypes.object,
- //   	selectedMediaOption: PropTypes.object,
- //   	currentAvailableChoices: PropTypes.array,
- //   	currentAvailableMediaOptions: PropTypes.array,
- //   	nextPotentialBranches: PropTypes.array,
- //   	choiceSelected: PropTypes.func
- //  	};
+	static propTypes = {
+		playerWidth: PropTypes.number.isRequired,
+		playerHeight: PropTypes.number.isRequired
+  	};
 
 	constructor(props) {
 		super(props);
@@ -121,10 +115,13 @@ class ExperienceManager extends Component {
 				         {
 				            this.primaryPlayer = player;
 				         }}}
+				         playerHeight={this.props.playerHeight}
+        					playerWidth={this.props.playerWidth}
 				         currentBranch={this.props.currentBranch}
 				         onUpdate={this.onUpdate}
 				         onDuration={this.onDurationAcquired}
 				         onFinished={this.onFinished}
+				         bIsExperiencePaused={this.props.bIsExperiencePaused}
 				         nextPotentialBranches={this.props.nextPotentialBranches}
 				         selectedMediaOption={this.props.selectedMediaOption}
 				      />
@@ -151,7 +148,8 @@ function mapStateToProps(state) {
    	currentAvailableChoices: state.reducer.currentAvailableChoices,
    	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
    	nextPotentialBranches: state.reducer.nextPotentialBranches,
-   	selectedMediaOption: state.reducer.selectedMediaOption
+   	selectedMediaOption: state.reducer.selectedMediaOption,
+   	bIsExperiencePaused: state.reducer.bIsExperiencePaused
    	// Props that logic in reducer decides:
    };
 }
