@@ -9,7 +9,6 @@ import DecisionTree from './tree/DecisionTree';
 
 import Choice from './Choice';
 import MediaOption from './MediaOption';
-//import MediaDisplay from './MediaDisplay';
 
 
 /* This contains the player, 
@@ -74,10 +73,6 @@ class ExperienceManager extends Component {
 
 	getAvailableMediaOptions(inAvailableMediaOptions)
 	{
-		// if (this.props.selectedMediaOption)
-	 //   {
-	 //   	return <div></div>
-	 //   }
 		var options = inAvailableMediaOptions.map(option => {
 			// console.log("Mapping available media options");
 	     	return (
