@@ -54,20 +54,6 @@ class ExperienceManager extends Component {
 		//this.updateCurrentBranchData();
 	}
 
-	getAvailableChoices(inAvailableChoices)
-	{
-		if (this.props.selectedMediaOption)
-	   {
-	   	return <div></div>
-	   }
-
-		var choices = inAvailableChoices.map(choice => {
-			// console.log("Mapping available choices");
-	     	return <li key={choice.choice_identifier}><Choice choice={choice} choiceSelected={this.choiceSelected.bind(this)}/></li>;
-	   });
-	   return choices;
-	}
-
 	getAvailableMediaOption(inAvailableMediaOptions)
 	{
 		// Right now only one option display available... Too much having multiple media options...
@@ -84,16 +70,41 @@ class ExperienceManager extends Component {
 	  			/>
 			);
 		}
-		// var options = inAvailableMediaOptions.map(option => {
-		// 	// console.log("Mapping available media options");
-	 //     	return (
-	 //     		<li key={option.media_option_identifier}>
+	}
 
-	 //     		</li>
-	 //     	);
-	 //   });
+	getAvailableChoices(inAvailableChoices)
+	{
+		if (this.props.selectedMediaOption)
+	   {
+	   	return <div></div>
+	   }
 
-	 //   return options;
+	   let numberOfChoices = inAvailableChoices.length;
+		var choices = inAvailableChoices.map(choice => {
+			// console.log("Mapping available choices");
+	     	return (
+	     		<Grid.Column 
+	     			width={16 / numberOfChoices}
+	     			key={choice.choice_identifier}
+	     			centered
+	     		>
+	     			<Choice 
+		     			timeElapsed={this.props.primaryVideoElapsed} 
+		     			choiceHeight= {this.props.playerHeight * .3} 
+		     			choice={choice} 
+		     			choiceSelected={this.choiceSelected.bind(this)}
+	     			/>
+	     		</Grid.Column>
+	     	);
+	   });
+
+	   return (
+	   	<Grid celled>
+	   		<Grid.Row>
+	   			{choices}
+	   		</Grid.Row>
+	   	</Grid>
+	   );
 	}
 
 	// Need a choice handler and a media option handler....
@@ -133,7 +144,7 @@ class ExperienceManager extends Component {
 							   this.primaryPlayer = player;
 							}}}
 							playerHeight={this.props.playerHeight}
-								playerWidth={this.props.playerWidth}
+							playerWidth={this.props.playerWidth}
 							currentBranch={this.props.currentBranch}
 							onUpdate={this.onUpdate}
 							onDuration={this.onDurationAcquired}

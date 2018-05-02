@@ -47,9 +47,6 @@ class MediaOption extends Component {
     let availableTime = Math.round( this.props.mediaOption.available_timeframe);
     let timePast = Math.round( this.props.timeElapsed - this.props.mediaOption.time_to_present );
     let timeToShow = availableTime - timePast;
-    // time_to_present: 15,
-    // available_timeframe: -1,
-    // lingers: true
 
     return (
       <Modal 
