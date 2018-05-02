@@ -9,7 +9,7 @@ import DecisionTree from './tree/DecisionTree';
 
 import Choice from './Choice';
 import MediaOption from './MediaOption';
-import MediaDisplay from './MediaDisplay';
+//import MediaDisplay from './MediaDisplay';
 
 
 /* This contains the player, 
@@ -74,14 +74,21 @@ class ExperienceManager extends Component {
 
 	getAvailableMediaOptions(inAvailableMediaOptions)
 	{
-		if (this.props.selectedMediaOption)
-	   {
-	   	return <div></div>
-	   }
-
+		// if (this.props.selectedMediaOption)
+	 //   {
+	 //   	return <div></div>
+	 //   }
 		var options = inAvailableMediaOptions.map(option => {
 			// console.log("Mapping available media options");
-	     	return <li key={option.media_option_identifier}><MediaOption mediaOption={option} mediaOptionSelected={this.mediaOptionSelected.bind(this)}/></li>;
+	     	return (
+	     		<li key={option.media_option_identifier}>
+	     			<MediaOption 
+	     				mediaOption={option}
+	     				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
+	     				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
+	     			/>
+	     		</li>
+	     	);
 	   });
 
 	   return options;
@@ -92,7 +99,7 @@ class ExperienceManager extends Component {
 		var mediaOptionDivStyle = {
 			position: 'absolute',
 			marginTop: '200px',
-			zIndex: '2147483646',
+			zIndex: '1000',
 			height: '100px',
 			width: '500px'
 		}
@@ -100,7 +107,7 @@ class ExperienceManager extends Component {
 		var choiceDivStyle = {
 			position: 'absolute',
 			// this z-index supposed to overlay on fullscreen videos?
-			zIndex: '2147483646',
+			zIndex: '1000',
 			height: '300px',
 			width: '500px'
 		}
@@ -108,7 +115,7 @@ class ExperienceManager extends Component {
 		var playerDivStyle = {
 			'zIndex': '1'
 		}
-		
+
 		return (
 			<div>
 				<div id="rmh-player-container">
@@ -133,9 +140,6 @@ class ExperienceManager extends Component {
 			      <div style={mediaOptionDivStyle}>
 			      	<ul>{this.getAvailableMediaOptions(this.props.currentAvailableMediaOptions)}</ul>
 			      </div>
-		      </div>
-		      <div>
-		      	<MediaDisplay selectedMediaOption={this.props.selectedMediaOption} onModalFinished={this.props.mediaDisplayFinished.bind(this)}/> 
 		      </div>
 		   </div>
 	   );

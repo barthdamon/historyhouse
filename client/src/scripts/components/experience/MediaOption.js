@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { Button, Header, Image, Modal } from 'semantic-ui-react';
 import actions from '../../redux/actions';
 
 import ReactPlayer from 'react-player'
@@ -9,7 +10,8 @@ class MediaOption extends Component {
 
   static propTypes = {
     mediaOption: PropTypes.object.isRequired,
-    mediaOptionSelected: PropTypes.func.isRequired
+    mediaOptionSelected: PropTypes.func.isRequired,
+    onModalFinished: PropTypes.func.isRequired
   };
 
   constructor(props) {
@@ -23,21 +25,19 @@ class MediaOption extends Component {
   }
 
   render() {
-    var optionStyle = {
-      backgroundColor: 'rgba(0, 0, 192, 0.5)',
-      cursor: 'pointer'
-    }
-
-    console.log("Rendering: " + this.props.mediaOption.media_option_identifier);
     return (
-      <div>
-        <a>
-          <div style={optionStyle}onClick={this.onOptionClicked}>
-            <h1>{this.props.mediaOption.title}</h1>
-          </div>
-        </a>
-      </div>
-    )
+      <Modal 
+        size={'fullscreen'}
+        trigger={<Button>{this.props.mediaOption.title}</Button>}
+        onClose={this.props.onModalFinished.bind(this)}
+        onOpen={this.onOptionClicked}
+      >
+        <Modal.Header>{this.props.mediaOption.title}</Modal.Header>
+        <Modal.Content image>
+          <Image wrapped size='large' src={this.props.mediaOption.media_url} />
+        </Modal.Content>
+      </Modal>
+    );
   }
 }
 

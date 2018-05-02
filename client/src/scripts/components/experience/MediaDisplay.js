@@ -58,8 +58,13 @@ class MediaOption extends Component {
     if (this.props.selectedMediaOption)
     {
       return (
-        <div>
-          <Modal
+        <div class="ui active fullscreen modal">
+          <div class="header">Header</div>
+          <div class="image content">
+            <img class="image" src={this.props.selectedMediaOption.media_url}>
+          </div>
+        </div>
+
             isOpen={this.props.selectedMediaOption != null}
             // onAfterOpen={this.afterOpenModal}
             onRequestClose={this.closeModal.bind(this)}
@@ -70,7 +75,6 @@ class MediaOption extends Component {
             <div>
               <Img style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
             </div>
-          </Modal>
         </div>
       );
     }
@@ -90,3 +94,15 @@ class MediaOption extends Component {
               // </Document>
 
 export default MediaOption
+
+
+
+        // onHide: function(){
+        //     console.log('hidden');
+
+        // },
+        // onShow: function(){
+        //     console.log('shown');
+        // },
+
+

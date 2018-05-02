@@ -57,7 +57,7 @@ class ExperienceView extends Component {
       // Also might want to have "you remade history" be, "you remember history" if you get it right...
       return (
         <div className="ui centered grid">
-          <div className={"timelineContainer"}>
+          <div className={"column timelineContainer"}>
             <Timeline result={this.props.result}></Timeline>
           </div>
         </div>

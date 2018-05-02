@@ -102,7 +102,7 @@ class PlayerWindow extends Component {
     };
 
     let multiplier = this.state.width < 991 ? 1 : 0.85;
-    // going for 16x9
+    // maintaining 16x9
     let containerWidth = this.state.width * multiplier;
     let containerHeight = containerWidth * .5625;
     let widthString = containerWidth + 'px';
