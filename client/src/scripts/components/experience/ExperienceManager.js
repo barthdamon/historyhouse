@@ -142,9 +142,12 @@ class ExperienceManager extends Component {
 			'padding': '0px'
 		}
 
+		let browserCSS = this.props.bIsExperienceFullscreen ? "" : "fourteen wide computer";
+		let playerCSS = "column centered sixteen wide tablet " + browserCSS;
+
 		return (
 			<div id="rmh-player-container" className="ui centered grid">
-				<div className="column centered sixteen wide tablet fourteen wide computer">
+				<div className={playerCSS}>
 					<div style={playerDivStyle}>
 						<RMHPlayer          
 							ref = {player => {
@@ -202,6 +205,7 @@ function mapStateToProps(state) {
    	bIsExperiencePaused: state.reducer.bIsExperiencePaused,
    	primaryVideoElapsed: state.reducer.primaryVideoElapsed,
    	primaryVideoDuration: state.reducer.primaryVideoDuration,
+   	bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
    	// Props that logic in reducer decides:
    };
 }

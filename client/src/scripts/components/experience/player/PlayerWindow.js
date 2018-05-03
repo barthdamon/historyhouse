@@ -41,7 +41,7 @@ class PlayerWindow extends Component {
 
     if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
-      this.player.getInternalPlayer().setCurrentTime(0);
+      this.player.getInternalPlayer().setCurrentTime(1);
     }
   }
 

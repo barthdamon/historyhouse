@@ -16,12 +16,19 @@ class ExperienceControls extends Component {
   constructor(props) {
     super(props);
     this.formatSecondsString = this.formatSecondsString.bind(this);
+    this.togglePaused = this.togglePaused.bind(this);
+    this.toggleFullscreen = this.toggleFullscreen.bind(this);
   }
 
 	togglePaused()
 	{
 		console.log("Toggling experience paused");
 		this.props.toggleExperiencePaused(!this.props.bIsExperiencePaused);
+	}
+
+	toggleFullscreen()
+	{
+		this.props.onFullScreenChange(!this.props.bIsExperienceFullscreen);
 	}
 
 	formatSecondsString(inSeconds)
@@ -35,25 +42,23 @@ class ExperienceControls extends Component {
 	}
 
   render() {
-  	// Progress = seek time / duration...
-  	// iconPauseName = video paused (new field separate from media option)
-  	// let iconName = 
-  	// console.log("RENDERING CONTROLS");
   	var progress = this.props.primaryVideoProgressPercentage * 100;
   	let elapsed = this.props.primaryVideoElapsed;
   	let displayTime = this.formatSecondsString(elapsed);
 
-  	let currentIconName = this.props.bIsExperiencePaused ? 'play' : 'pause';
+  	let playIconName = this.props.bIsExperiencePaused ? 'play' : 'pause';
+  	let fullscreenIconName = this.props.bIsExperienceFullscreen ? 'compress' : 'expand';
+
 
 	return (
 	  <Grid celled>
 	   	<Grid.Row>
 		    	<Grid.Column width={2} style={{paddingRight: '0px'}}>
-		    		<Button onClick={this.togglePaused.bind(this)} style={{marginRight: '0px'}} icon>
-						<Icon name={currentIconName} />
+		    		<Button onClick={this.togglePaused} style={{marginRight: '0px'}} icon>
+						<Icon name={playIconName} />
 					</Button>
 				</Grid.Column>
-		      <Grid.Column width={12}>
+		      <Grid.Column width={10}>
 					<Progress 
 						percent={progress}
 						// progress
@@ -65,23 +70,16 @@ class ExperienceControls extends Component {
 						{displayTime}
 					</Label>
 				</Grid.Column>
+				<Grid.Column width={2} style={{paddingLeft: '0px'}}>
+		    		<Button onClick={this.toggleFullscreen} style={{marginLeft: '0px'}} icon>
+						<Icon name={fullscreenIconName} />
+					</Button>
+				</Grid.Column>
 			</Grid.Row>
 		</Grid>
 	);
   }
 }
-
-/*			<Button
-		      icon='undo'
-		      label={{ as: 'a', basic: true, content: '2,048' }}
-		      labelPosition='bottom'
-		   />
-			<Button
-		      icon='redo'
-		      label={{ as: 'a', basic: true, content: '2,048' }}
-		      labelPosition='bottom'
-		   />*/
-
 
 function mapStateToProps(state) {
    return { 
@@ -90,13 +88,15 @@ function mapStateToProps(state) {
      	currentBranch: state.reducer.currentBranch,
      	currentMediaOptions: state.reducer.currentMediaOptions,
      	currentChoices: state.reducer.currentChoices,
-     	bIsExperiencePaused: state.reducer.bIsExperiencePaused
+     	bIsExperiencePaused: state.reducer.bIsExperiencePaused,
+     	bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
    };
 }
 
 function mapDispatchToProps(dispatch) {
 	return {
 		toggleExperiencePaused: (inPaused) => {dispatch(actions.toggleExperiencePaused(inPaused))},
+		onFullScreenChange: (isFull) => {dispatch(actions.toggleExperienceFullScreen(isFull))}
 	};
 }
 

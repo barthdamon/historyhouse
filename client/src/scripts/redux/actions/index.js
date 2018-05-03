@@ -4,6 +4,16 @@ import fetch from 'cross-fetch';
 let actions = {
 
 	// EXPERIENCE CONTROLS:
+	toggleExperienceFullScreen: isFull => {
+		console.log("Toggling experience fullscreen");
+		return dispatch => {
+			dispatch({
+				type: 'TOGGLE_EXPERIENCE_FULLSCREEN',
+				bIsExperienceFullscreen: isFull
+			});
+		}
+	},
+
 	toggleExperiencePaused: inPaused => {
 		return dispatch => {
 			dispatch({

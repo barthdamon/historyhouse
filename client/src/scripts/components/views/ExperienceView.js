@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 import PropTypes from 'prop-types';
-
+import Fullscreen from "react-full-screen";
 import { Dimmer, Loader, Segment } from 'semantic-ui-react'
 
 import Timeline from '../experience/result/Timeline';
@@ -25,10 +25,11 @@ class ExperienceView extends Component {
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    let multiplier = width < 991 ? 1 : 0.872;
-    // maintaining 16x9
-    let playerWidth = width * multiplier;
-    let playerHeight = playerWidth * .5625;
+    let widthMultiplier = this.props.bIsExperienceFullscreen ? 1 : width < 991 ? 1 : 0.872;
+    let playerWidth = width * widthMultiplier;
+
+    // maintaining 16x9 if not fullscreen
+    let playerHeight = this.props.bIsExperienceFullscreen ? height : playerWidth * .5625;
 
     console.log("WINDOW WIDTH: " + width);
     this.setState({playerWidth: playerWidth, playerHeight: playerHeight});
@@ -124,11 +125,17 @@ class ExperienceView extends Component {
 
 	render() {
 		return (
-			<div>
-				<this.RenderForStage />
-			</div>
+      <Fullscreen
+        enabled={this.props.bIsExperienceFullscreen}
+        onChange={isFull => this.props.onFullScreenChange(isFull)}
+      >
+        <div className="full-screenable-node">
+          <this.RenderForStage />
+        </div>
+      </Fullscreen>
 		);
 	}
+
 }
 
 
@@ -141,7 +148,8 @@ function mapStateToProps(state) {
     currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
     currentBranch: state.reducer.currentBranch,
     experienceData: state.reducer.selectedExperienceData,
-    result: state.reducer.result
+    result: state.reducer.result,
+    bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
    };
 }
 
@@ -149,7 +157,8 @@ function mapDispatchToProps(dispatch) {
   return {
     branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
     resultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
-    experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))}
+    experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))},
+    onFullScreenChange: (isFull) => {dispatch(actions.loadExperience(isFull))}
   };
 }
 
