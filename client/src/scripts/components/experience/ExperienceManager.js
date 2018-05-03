@@ -56,10 +56,11 @@ class ExperienceManager extends Component {
 
 	getAvailableMediaOption(inAvailableMediaOptions)
 	{
-		if (this.props.bIsExperiencePaused)
-		{
-			return <div></div>
-		}
+		// UNCOMMENT FOR IRL
+		// if (this.props.bIsExperiencePaused)
+		// {
+		// 	return <div></div>
+		// }
 
 		// Right now only one option display available... Too much having multiple media options...
 		if (inAvailableMediaOptions.length > 0)
@@ -80,10 +81,11 @@ class ExperienceManager extends Component {
 
 	getAvailableChoices(inAvailableChoices)
 	{
-		if (this.props.selectedMediaOption || this.props.bIsExperiencePaused)
-	   {
-	   	return <div></div>
-	   }
+		// UNCOMMENT FOR IRL
+		// if (this.props.selectedMediaOption || this.props.bIsExperiencePaused)
+	 //   {
+	 //   	return <div></div>
+	 //   }
 
 	   let numberOfChoices = inAvailableChoices.length;
 		var choices = inAvailableChoices.map(choice => {
@@ -92,6 +94,7 @@ class ExperienceManager extends Component {
 	     		<Grid.Column 
 	     			width={16 / numberOfChoices}
 	     			key={choice.choice_identifier}
+	     			style={{padding:'0px'}}
 	     		>
 	     			<Choice 
 		     			timeElapsed={this.props.primaryVideoElapsed} 
@@ -105,7 +108,7 @@ class ExperienceManager extends Component {
 	   });
 
 	   return (
-	   	<Grid celled>
+	   	<Grid celled style={{margin: '0px'}}>
 	   		<Grid.Row>
 	   			{choices}
 	   		</Grid.Row>

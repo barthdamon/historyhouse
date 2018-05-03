@@ -47,12 +47,17 @@ class Choice extends Component {
     let timeRemainingPercentage = (timeToShow / availableTime) * 100;
 
     return (
-       <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}} onClick={this.onChoiceClicked}>
-        <Grid.Row style={{height:'100%'}}>
+       <Grid celled style={{height:this.props.choiceHeight, margin: '0px', cursor:'pointer'}} onClick={this.onChoiceClicked}>
+        <Grid.Row style={{height:this.props.choiceHeight}}>
           <Grid.Column width={2} style={columnStyle}>
           </Grid.Column>
           <Grid.Column width={12} style={columnStyle}>
             <CircularProgressBar
+              styles={{
+                textTitle: { fontSize: '14px', fill: 'black' },
+                text: { fontSize: '12px' }   
+              }}
+              textTitle={this.props.choice.title}
               percentage={timeRemainingPercentage}
               textForPercentage={pct =>
                 `${timeToShow}`

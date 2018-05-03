@@ -107,6 +107,7 @@ class CircularProgressbar extends React.Component {
       <svg
         className={`${classes.root} ${className} ${classForPercentage}`}
         viewBox={`0 0 ${MAX_X} ${MAX_Y}`}
+        height={'100%'}
       >
         {
           this.props.background ? (
@@ -137,17 +138,17 @@ class CircularProgressbar extends React.Component {
         />
 
         {
-        //   textTitle ? (
-        //     <text
-        //       className={classes.text}
-        //       style={styles.text}
-        //       x={CENTER_X}
-        //       y={CENTER_Y}
-        //     >
-        //       {textTitle}
-        //     </text>
-        //   ) : null
-        // }
+          textTitle ? (
+            <text
+              className={classes.text}
+              style={styles.textTitle}
+              x={CENTER_X}
+              y={CENTER_Y}
+            >
+              {textTitle}
+            </text>
+          ) : null
+        }
         }
 
         {
@@ -156,7 +157,7 @@ class CircularProgressbar extends React.Component {
               className={classes.text}
               style={styles.text}
               x={CENTER_X}
-              y={CENTER_Y}
+              y={CENTER_Y * 1.5}
             >
               {textProgress}
             </text>
