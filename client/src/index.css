@@ -10,7 +10,9 @@ body {
 }
 
 
-
+.ui.modal {
+  z-index: 2147483647;
+}
 
 
 

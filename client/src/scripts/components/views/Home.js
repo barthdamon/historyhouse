@@ -2,6 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
+import { Grid, Button, Header, Image } from 'semantic-ui-react';
+
 import actions from '../../redux/actions';
 
 import ExperienceSelection from './ExperienceSelection';
@@ -33,10 +35,10 @@ class Home extends Component {
     {
       var availableExperiences = this.props.availableExperiences.map((selection) => {
         let selectionKey = selection.experience_identifier;
-        return <li key={selectionKey}><ExperienceSelection experience={selection}></ExperienceSelection></li>;
+        return <ExperienceSelection experience={selection} key={selectionKey}></ExperienceSelection>;
       });
 
-      return <div><ul>{availableExperiences}</ul></div>;
+      return <Grid celled>{availableExperiences}</Grid>;
     }
     else
     {

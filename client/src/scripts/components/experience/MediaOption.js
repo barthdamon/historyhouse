@@ -57,6 +57,7 @@ class MediaOption extends Component {
     return (
       <Modal 
         size={'fullscreen'}
+        style={{zIndex: 2147483647}}
         trigger={
           <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}}>
 

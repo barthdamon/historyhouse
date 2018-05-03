@@ -2,6 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Router, Route, IndexRoute, Link, hashHistory } from 'react-router-dom'
+import { Grid, Button, Header, Image } from 'semantic-ui-react';
+
 import actions from '../../redux/actions';
 
 
@@ -17,10 +19,33 @@ class ExperienceSelection extends Component {
 	}
 
 	render() {
-		return (<Link to={`/view`} onClick={this.onClick}><div>
-			{this.props.experience.title}
-		</div></Link>);
+		return (
+			<Grid.Row style={{height:'400px', width:'auto'}}>
+				<Grid.Column width={2}>
+				</Grid.Column>
+				<Grid.Column width={12} style={{cursor:'pointer'}}>
+					<Link to={`/view`} onClick={this.onClick}>
+						<Image 
+							src={this.props.experience.preview_image}
+							centered
+							fluid
+							style={{height:'100%', width:'auto'}}
+						/>
+	                <Header 
+	                  as='h1'
+	                  textAlign='center'
+	                >
+							{this.props.experience.title}
+						</Header>
+					</Link>
+				</Grid.Column>
+				<Grid.Column width={2}>
+				</Grid.Column>
+			</Grid.Row>
+		);
 	}
+
+
 
 	onClick()
 	{
