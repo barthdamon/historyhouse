@@ -52,7 +52,7 @@ class ExperienceControls extends Component {
 
 	return (
 	  <Grid celled>
-	   	<Grid.Row>
+	   	<Grid.Row  style={{zIndex: 1000}}>
 		    	<Grid.Column width={2} style={{paddingRight: '0px'}}>
 		    		<Button onClick={this.togglePaused} style={{marginRight: '0px'}} icon>
 						<Icon name={playIconName} />

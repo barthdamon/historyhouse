@@ -4,13 +4,14 @@ import { connect } from 'react-redux';
 import { Grid, Progress, Button, Header, Image, Modal } from 'semantic-ui-react';
 import actions from '../../redux/actions';
 
-import ReactPlayer from 'react-player'
+import MediaDisplay from './MediaDisplay';
 
 class MediaOption extends Component {
 
   static propTypes = {
     mediaOption: PropTypes.object.isRequired,
-    mediaOptionSelected: PropTypes.func.isRequired,
+    selectedMediaOption: PropTypes.object,
+    onMediaOptionSelected: PropTypes.func.isRequired,
     onModalFinished: PropTypes.func.isRequired,
     timeElapsed: PropTypes.number.isRequired,
     primaryDuration: PropTypes.number.isRequired,
@@ -24,7 +25,8 @@ class MediaOption extends Component {
 
   onOptionClicked()
   {
-    this.props.mediaOptionSelected(this.props.mediaOption);
+    console.log("OPTION CLICKED!");
+    this.props.onMediaOptionSelected(this.props.mediaOption);
   }
 
   // getTimeRemainingForMediaOption()
@@ -55,55 +57,62 @@ class MediaOption extends Component {
 
 
     return (
-      <Modal 
+      <div>
+        <MediaDisplay selectedMediaOption={this.props.selectedMediaOption} onModalFinished={this.props.onModalFinished}/>
+        <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}} onClick={this.onOptionClicked}>
+
+          <Grid.Row style={{height:progressHeight}}>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+            <Grid.Column width={12} style={columnStyle}>
+              <Progress
+                size={'small'}
+                value={timeToShow}
+                total={availableTime}
+                progress='value'
+                style={{padding: '0px'}}
+              />
+            </Grid.Column>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+          </Grid.Row>
+
+          <Grid.Row style={{height:imageHeight, marginTop:'3px'}}>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+            <Grid.Column width={12} style={columnStyle}>
+              <Image src={this.props.mediaOption.preview_image_url} style={{height:imageHeight}} centered/>
+            </Grid.Column>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+          </Grid.Row>
+
+          <Grid.Row style={{height:titleHeight, marginTop:'3px'}}>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+            <Grid.Column width={12} style={columnStyle}>
+              <Header 
+                as='h4'
+                textAlign='center'
+              >
+                {this.props.mediaOption.title}
+              </Header>
+            </Grid.Column>
+            <Grid.Column width={2} style={columnStyle}>
+            </Grid.Column>
+          </Grid.Row>
+
+        </Grid>
+      </div>
+    );
+  }
+}
+
+/*      <Modal 
         size={'fullscreen'}
         style={{zIndex: 2147483647}}
         trigger={
-          <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}}>
-
-            <Grid.Row style={{height:progressHeight}}>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-              <Grid.Column width={12} style={columnStyle}>
-                <Progress
-                  size={'small'}
-                  value={timeToShow}
-                  total={availableTime}
-                  progress='value'
-                  style={{padding: '0px'}}
-                />
-              </Grid.Column>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-            </Grid.Row>
-
-            <Grid.Row style={{height:imageHeight, marginTop:'3px'}}>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-              <Grid.Column width={12} style={columnStyle}>
-                <Image src={this.props.mediaOption.preview_image_url} style={{height:imageHeight}} centered/>
-              </Grid.Column>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-            </Grid.Row>
-
-            <Grid.Row style={{height:titleHeight, marginTop:'3px'}}>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-              <Grid.Column width={12} style={columnStyle}>
-                <Header 
-                  as='h4'
-                  textAlign='center'
-                >
-                  {this.props.mediaOption.title}
-                </Header>
-              </Grid.Column>
-              <Grid.Column width={2} style={columnStyle}>
-              </Grid.Column>
-            </Grid.Row>
-
-          </Grid>
-        }
+                  }
         onClose={this.props.onModalFinished.bind(this)}
         onOpen={this.onOptionClicked}
         closeIcon
@@ -112,9 +121,6 @@ class MediaOption extends Component {
         <Modal.Content image>
           <Image wrapped size='large' src={this.props.mediaOption.media_url} />
         </Modal.Content>
-      </Modal>
-    );
-  }
-}
+      </Modal>*/
 
 export default connect()(MediaOption)

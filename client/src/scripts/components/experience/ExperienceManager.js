@@ -42,11 +42,11 @@ class ExperienceManager extends Component {
 		this.props.choiceSelected(inChoice);
 	}
 
-	mediaOptionSelected(inMediaOption)
+	onMediaOptionSelected(inMediaOption)
 	{
 		// do this when a new choice is selected and call the action on the store...
 		console.log("MEDIA OPTION SELECTED!" + inMediaOption.media_option_identifier);
-		this.props.mediaOptionSelected(inMediaOption);
+		this.props.onMediaOptionSelected(inMediaOption);
 	}
 
 	componentDidMount()
@@ -69,10 +69,11 @@ class ExperienceManager extends Component {
 			return (
 				<MediaOption 
 	  				mediaOption={option}
+					selectedMediaOption={this.props.selectedMediaOption}
 	  				timeElapsed={this.props.primaryVideoElapsed}
 	  				primaryDuration={this.props.primaryVideoDuration}
 	  				optionHeight={this.props.playerHeight * .3}
-	  				mediaOptionSelected={this.mediaOptionSelected.bind(this)}
+	  				onMediaOptionSelected={this.onMediaOptionSelected.bind(this)}
 	  				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
 	  			/>
 			);
@@ -118,28 +119,29 @@ class ExperienceManager extends Component {
 
 	// Need a choice handler and a media option handler....
 	render() {
-		var mediaOptionDivStyle = {
-			position: 'absolute',
-			marginTop: '200px',
-			zIndex: '1000',
-			height: '100px',
-			width: '500px'
-		}
+		// var mediaOptionDivStyle = {
+		// 	position: 'absolute',
+		// 	marginTop: '200px',
+		// 	zIndex: '1000',
+		// 	height: '100px',
+		// 	width: '500px'
+		// }
 
-		var choiceDivStyle = {
-			position: 'absolute',
-			// this z-index supposed to overlay on fullscreen videos?
-			zIndex: '1000',
-			height: '300px',
-			width: '500px'
-		}
+		// var choiceDivStyle = {
+		// 	position: 'absolute',
+		// 	// this z-index supposed to overlay on fullscreen videos?
+		// 	zIndex: '1000',
+		// 	height: '300px',
+		// 	width: '500px'
+		// }
 
 		var playerDivStyle = {
 			'zIndex': '1'
 		}
 
 		let optionColumnStyle = {
-			'padding': '0px'
+			padding: '0px',
+			zIndex: '1000'
 		}
 
 		let browserCSS = this.props.bIsExperienceFullscreen ? "" : "fourteen wide computer";
@@ -215,7 +217,7 @@ function mapDispatchToProps(dispatch) {
 		onUpdate: (elapsed) => {dispatch(actions.onPrimaryVideoUpdate(elapsed))},
 		onDurationAcquired: (duration) => {dispatch(actions.onPrimaryVideoDurationAcquired(duration))},
 		choiceSelected: (choice) => {dispatch(actions.choiceSelected(choice))},
-		mediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
+		onMediaOptionSelected: (mediaOption) => {dispatch(actions.mediaOptionSelected(mediaOption))},
 		mediaDisplayFinished: () => {dispatch(actions.mediaDisplayFinished())},
 		onFinished: () => {dispatch(actions.onPrimaryVideoFinish())},
 	};

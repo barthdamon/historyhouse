@@ -72,10 +72,10 @@ class RMHPlayer extends Component {
 
   render() {
     let windowBranches = this.getBranchesForEachWindow();
-    let mapper = [0,1,2];
-    let playerWindows = mapper.map(index => {
-      return this.getPlayerWindow(index, windowBranches);
-    })
+    //let mapper = [0,1,2];
+    // let playerWindows = mapper.map(index => {
+    //   return this.getPlayerWindow(index, windowBranches);
+    // })
 
     // When selected media object still want to have all the players rendered. 
     // Just want them paused and then to have the background window playing....
@@ -87,7 +87,9 @@ class RMHPlayer extends Component {
     return (
       <div>
         <div id="container" style={containerStyle}>
-          {playerWindows}
+          {this.getPlayerWindow(0, windowBranches)}
+          {this.getPlayerWindow(1, windowBranches)}
+          {this.getPlayerWindow(2, windowBranches)}
         </div>
         <div>
           <BackgroundPlayer

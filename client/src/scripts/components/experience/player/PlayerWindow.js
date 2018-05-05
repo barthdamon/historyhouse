@@ -27,6 +27,21 @@ class PlayerWindow extends Component {
     this.getShouldPlay.bind(this);
   }
 
+  componentWillMount()
+  {
+    this.sourceToShow = this.props.src;
+  }
+
+  componentDidMount()
+  {
+    if (this.skippedSourceUpdate)
+    {
+      this.skippedSourceUpdate = false;
+      this.sourceToShow = this.props.src;
+      this.forceUpdate();
+    }
+  }
+
   componentDidUpdate(prevProps, prevState, snapshot)
   {
     if (prevProps.bBackgroundPlayerActive 
@@ -39,9 +54,18 @@ class PlayerWindow extends Component {
       return;
     }
 
+    if (prevProps.bIsPrimaryPlayer && !this.props.bIsPrimaryPlayer)
+    {
+      this.skippedSourceUpdate = true;
+    }
+    else
+    {
+      this.sourceToShow = this.props.src;
+    }
+
     if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
-      this.player.getInternalPlayer().setCurrentTime(1);
+      //this.player.getInternalPlayer().setCurrentTime(3);
     }
   }
 
@@ -83,13 +107,16 @@ class PlayerWindow extends Component {
     this.player = player;
   }
 
+// black death occurs when source changes before players swap...
   render() {
 
     var visibility = this.props.bIsPrimaryPlayer ? 'visible' : 'hidden';
+    var zIndex = this.props.bIsPrimaryPlayer ? 2 : 1;
     var playerStyle = {
       position: 'absolute',
       visibility: visibility,
-      margin: '0 auto'
+      margin: '0 auto',
+     // zIndex: zIndex
     };
 
     let widthString = this.props.playerWidth + 'px';
@@ -110,12 +137,12 @@ class PlayerWindow extends Component {
         controls={false}
         width={widthString}
         height={heightString}
-        url={this.props.src}
+        url={this.sourceToShow}
         playing={this.getShouldPlay()}
         loop={this.props.loop}
         playbackRate={1}
         //plays inline = false means it will try to go fullscreen...
-        playsinline={!this.props.bIsPrimaryPlayer}
+        //playsinline={!this.props.bIsPrimaryPlayer}
         volume={1}
        // muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
         muted={true}
