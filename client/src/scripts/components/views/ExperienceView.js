@@ -21,6 +21,16 @@ class ExperienceView extends Component {
     this.updateDimensions = this.updateDimensions.bind(this);
 	}
 
+
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+    if (prevProps.bIsExperienceFullscreen && !this.props.bIsExperienceFullscreen)
+    {
+      this.updateDimensions();
+    }
+
+  }
+
   updateDimensions() {
     let width = window.innerWidth;
     let height = window.innerHeight;
