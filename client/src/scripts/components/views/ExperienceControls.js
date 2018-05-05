@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
-import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
+import { Grid, Label, Button, Icon, Menu } from 'semantic-ui-react';
+import ProgressBar from './ProgressBar';
 
 class ExperienceControls extends Component {
 
@@ -59,10 +60,9 @@ class ExperienceControls extends Component {
 					</Button>
 				</Grid.Column>
 		      <Grid.Column width={10}>
-					<Progress 
-						percent={progress}
-						// progress
-						size={'medium'}
+					<ProgressBar 
+						completed={progress}
+						height={10}
 					/>
 				</Grid.Column>
 				<Grid.Column width={2} style={{paddingLeft: '0px'}}>
