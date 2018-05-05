@@ -1,24 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-//import { Document } from 'react-pdf/dist/entry.webpack';
 import Img from 'react-image';
 
-import Modal from 'react-modal';
-
-const customStyles = {
-  content : {
-    top                   : '50%',
-    left                  : '50%',
-    right                 : 'auto',
-    bottom                : 'auto',
-    marginRight           : '-50%',
-    transform             : 'translate(-50%, -50%)'
-  },
-  width: '500px',
-  height:'300px',
-  zIndex: '2147483647'
-};
-
+import { Grid, Button, Header, Image } from 'semantic-ui-react';
  
 class MediaDisplay extends Component {
 
@@ -31,7 +15,6 @@ class MediaDisplay extends Component {
 
   constructor(props) {
     super(props);
-    Modal.setAppElement(document.getElementById('rmh-player-container'));
     this.closeModal = this.closeModal.bind(this);
   }
 
@@ -60,17 +43,26 @@ class MediaDisplay extends Component {
     }
 
     var imgStyle = {
-      'width' : '100%',
-      'height' : '100%'
+      'width' : 'auto',
+      'height' : this.props.playerHeight
+    }
+
+    let buttonStyle = {
+      display: 'inline-block',
+      float: 'left',
+      zIndex: '10',
+      position: 'absolute'
     }
 
     if (this.props.selectedMediaOption)
     {
       return (
         <div style={displayStyle}>
-          <button onClick={this.closeModal}>Close</button>
-          <div>
-            <Img style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
+          <Button style={buttonStyle} onClick={this.closeModal} floated>Done</Button>
+          <div className="ui centered grid">
+            <div className="row column">
+              <Image style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
+            </div>
           </div>
         </div>
       );
