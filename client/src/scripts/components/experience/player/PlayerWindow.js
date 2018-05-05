@@ -34,12 +34,14 @@ class PlayerWindow extends Component {
 
   componentDidMount()
   {
+    // HACK to prevent black death!
     if (this.skippedSourceUpdate)
     {
       this.skippedSourceUpdate = false;
       this.sourceToShow = this.props.src;
       this.forceUpdate();
     }
+    // end black death hack
   }
 
   componentDidUpdate(prevProps, prevState, snapshot)
@@ -54,6 +56,7 @@ class PlayerWindow extends Component {
       return;
     }
 
+    // HACK to prevent black death!
     if (prevProps.bIsPrimaryPlayer && !this.props.bIsPrimaryPlayer)
     {
       this.skippedSourceUpdate = true;
@@ -62,10 +65,11 @@ class PlayerWindow extends Component {
     {
       this.sourceToShow = this.props.src;
     }
+    // end black death hack
 
     if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
-      //this.player.getInternalPlayer().setCurrentTime(3);
+      this.player.getInternalPlayer().setCurrentTime(0);
     }
   }
 
