@@ -12,7 +12,7 @@ class MediaOption extends Component {
     mediaOption: PropTypes.object.isRequired,
     selectedMediaOption: PropTypes.object,
     onMediaOptionSelected: PropTypes.func.isRequired,
-    onModalFinished: PropTypes.func.isRequired,
+    // onModalFinished: PropTypes.func.isRequired,
     timeElapsed: PropTypes.number.isRequired,
     primaryDuration: PropTypes.number.isRequired,
     optionHeight: PropTypes.number.isRequired
@@ -57,53 +57,50 @@ class MediaOption extends Component {
 
 
     return (
-      <div>
-        <MediaDisplay selectedMediaOption={this.props.selectedMediaOption} onModalFinished={this.props.onModalFinished}/>
-        <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}} onClick={this.onOptionClicked}>
+      <Grid celled style={{height:this.props.optionHeight, cursor:'pointer'}} onClick={this.onOptionClicked}>
 
-          <Grid.Row style={{height:progressHeight}}>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-            <Grid.Column width={12} style={columnStyle}>
-              <Progress
-                size={'small'}
-                value={timeToShow}
-                total={availableTime}
-                progress='value'
-                style={{padding: '0px'}}
-              />
-            </Grid.Column>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-          </Grid.Row>
+        <Grid.Row style={{height:progressHeight}}>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+          <Grid.Column width={12} style={columnStyle}>
+            <Progress
+              size={'small'}
+              value={timeToShow}
+              total={availableTime}
+              progress='value'
+              style={{padding: '0px'}}
+            />
+          </Grid.Column>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+        </Grid.Row>
 
-          <Grid.Row style={{height:imageHeight, marginTop:'3px'}}>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-            <Grid.Column width={12} style={columnStyle}>
-              <Image src={this.props.mediaOption.preview_image_url} style={{height:imageHeight}} centered/>
-            </Grid.Column>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-          </Grid.Row>
+        <Grid.Row style={{height:imageHeight, marginTop:'3px'}}>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+          <Grid.Column width={12} style={columnStyle}>
+            <Image src={this.props.mediaOption.preview_image_url} style={{height:imageHeight}} centered/>
+          </Grid.Column>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+        </Grid.Row>
 
-          <Grid.Row style={{height:titleHeight, marginTop:'3px'}}>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-            <Grid.Column width={12} style={columnStyle}>
-              <Header 
-                as='h4'
-                textAlign='center'
-              >
-                {this.props.mediaOption.title}
-              </Header>
-            </Grid.Column>
-            <Grid.Column width={2} style={columnStyle}>
-            </Grid.Column>
-          </Grid.Row>
+        <Grid.Row style={{height:titleHeight, marginTop:'3px'}}>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+          <Grid.Column width={12} style={columnStyle}>
+            <Header 
+              as='h4'
+              textAlign='center'
+            >
+              {this.props.mediaOption.title}
+            </Header>
+          </Grid.Column>
+          <Grid.Column width={2} style={columnStyle}>
+          </Grid.Column>
+        </Grid.Row>
 
-        </Grid>
-      </div>
+      </Grid>
     );
   }
 }

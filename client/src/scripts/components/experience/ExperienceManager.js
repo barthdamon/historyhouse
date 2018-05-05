@@ -11,6 +11,7 @@ import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
 
 import Choice from './Choice';
 import MediaOption from './MediaOption';
+import MediaDisplay from './MediaDisplay';
 import ExperienceControls from '../views/ExperienceControls';
 
 
@@ -74,7 +75,7 @@ class ExperienceManager extends Component {
 	  				primaryDuration={this.props.primaryVideoDuration}
 	  				optionHeight={this.props.playerHeight * .3}
 	  				onMediaOptionSelected={this.onMediaOptionSelected.bind(this)}
-	  				onModalFinished={this.props.mediaDisplayFinished.bind(this)}
+	  				// onModalFinished={this.props.mediaDisplayFinished.bind(this)}
 	  			/>
 			);
 		}
@@ -119,24 +120,9 @@ class ExperienceManager extends Component {
 
 	// Need a choice handler and a media option handler....
 	render() {
-		// var mediaOptionDivStyle = {
-		// 	position: 'absolute',
-		// 	marginTop: '200px',
-		// 	zIndex: '1000',
-		// 	height: '100px',
-		// 	width: '500px'
-		// }
-
-		// var choiceDivStyle = {
-		// 	position: 'absolute',
-		// 	// this z-index supposed to overlay on fullscreen videos?
-		// 	zIndex: '1000',
-		// 	height: '300px',
-		// 	width: '500px'
-		// }
 
 		var playerDivStyle = {
-			'zIndex': '1'
+			'zIndex': '2'
 		}
 
 		let optionColumnStyle = {
@@ -150,6 +136,12 @@ class ExperienceManager extends Component {
 		return (
 			<div id="rmh-player-container" className="ui centered grid">
 				<div className={playerCSS}>
+					<MediaDisplay 
+						selectedMediaOption={this.props.selectedMediaOption} 
+						onModalFinished={this.props.mediaDisplayFinished}
+						playerHeight={this.props.playerHeight}
+						playerWidth={this.props.playerWidth}
+					/>
 					<div style={playerDivStyle}>
 						<RMHPlayer          
 							ref = {player => {
@@ -192,7 +184,6 @@ class ExperienceManager extends Component {
 	   );
 	}
 }
-
 
 function mapStateToProps(state) {
    return { 

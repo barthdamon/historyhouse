@@ -24,7 +24,9 @@ class MediaDisplay extends Component {
 
   static propTypes = {
     selectedMediaOption: PropTypes.object,
-    onModalFinished: PropTypes.func.isRequired
+    onModalFinished: PropTypes.func.isRequired,
+    playerWidth: PropTypes.number.isRequired,
+    playerHeight: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -46,28 +48,30 @@ class MediaDisplay extends Component {
     //const { pageNumber, numPages } = this.state;
     //<p>Page {pageNumber} of {numPages}</p>
     //<Page pageNumber={pageNumber} />
+    let zIndex = this.props.selectedMediaOption != null ? 1001 : 1;
+    let visibility = this.props.selectedMediaOption != null ? 'visible' : 'hidden';
+    let displayStyle = {
+      'visibility': visibility,
+      'zIndex': zIndex,
+      'height': this.props.playerHeight,
+      'width': this.props.playerWidth,
+      'position': 'absolute',
+      'backgroundColor' : 'gray'
+    }
+
     var imgStyle = {
-      'width' : '100px',
-      'height' : '100px'
+      'width' : '100%',
+      'height' : '100%'
     }
 
     if (this.props.selectedMediaOption)
     {
       return (
-        <div>
-          <Modal
-            ref={this.ref}
-            isOpen={this.props.selectedMediaOption != null}
-            // onAfterOpen={this.afterOpenModal}
-            onRequestClose={this.closeModal}
-            style={customStyles}
-            contentLabel={this.props.selectedMediaOption.title}
-            >
-            <button onClick={this.closeModal}>Close</button>
-            <div>
-              <Img style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
-            </div>
-          </Modal>
+        <div style={displayStyle}>
+          <button onClick={this.closeModal}>Close</button>
+          <div>
+            <Img style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
+          </div>
         </div>
       );
     }
