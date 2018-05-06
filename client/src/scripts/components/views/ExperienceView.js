@@ -42,8 +42,8 @@ class ExperienceView extends Component {
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    let widthMultiplier = this.props.bIsExperienceFullscreen ? 1 : width < 991 ? 1 : 0.872;
-    let playerWidth = width * widthMultiplier;
+    //let widthMultiplier = this.props.bIsExperienceFullscreen ? 1 : width < 991 ? 1 : 0.872;
+    let playerWidth = width;
 
     // maintaining 16x9 if not fullscreen
     let playerHeight = this.props.bIsExperienceFullscreen ? height : playerWidth * .5625;

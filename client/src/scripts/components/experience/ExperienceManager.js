@@ -166,8 +166,8 @@ class ExperienceManager extends Component {
 			zIndex: '1000'
 		}
 
-		let browserCSS = this.props.bIsExperienceFullscreen ? "" : "fourteen wide computer";
-		let playerCSS = "column centered sixteen wide tablet " + browserCSS;
+		//let browserCSS = this.props.bIsExperienceFullscreen ? "" : "fourteen wide computer";
+		let playerCSS = "column centered sixteen wide tablet ";/* + browserCSS;*/
 
 		var overlayVisibility = this.props.bIsExperiencePaused ? 'visible' : 'hidden';
 		/// todo: loading functionality...
@@ -175,6 +175,13 @@ class ExperienceManager extends Component {
 		// {
 		// 	overlayVisibility = 'visible';
 		// }
+
+		var spacer = this.props.playerWidth < 991 ? 0.4 : 0.5;
+		if (this.props.playerWidth < 500)
+		{
+			spacer = 0.3;
+		}
+		spacer *= this.props.playerHeight;
 
 		return (
 			<div 
@@ -222,7 +229,7 @@ class ExperienceManager extends Component {
 						<Grid.Column width={16} style={{height: this.props.playerHeight}}>
 						</Grid.Column>
 					</Grid>
-					<Grid celled style={{height: this.props.playerHeight * .5 , margin: '0px'}}>
+					<Grid celled style={{height: spacer, margin: '0px'}}>
 						<Grid.Column width={16} style={{height: this.props.playerHeight * .5}}>
 						</Grid.Column>
 					</Grid>
