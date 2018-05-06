@@ -10,7 +10,8 @@ import ProgressBar from './ProgressBar';
 class ExperienceControls extends Component {
 
   static propTypes = {
-   controlsVisible: PropTypes.bool.isRequired
+   controlsVisible: PropTypes.bool.isRequired,
+   playerHeight: PropTypes.number.isRequired
     // mediaOptionSelected: PropTypes.func.isRequired,
     // onModalFinished: PropTypes.func.isRequired
   };
@@ -20,6 +21,7 @@ class ExperienceControls extends Component {
 		this.formatSecondsString = this.formatSecondsString.bind(this);
 		this.togglePaused = this.togglePaused.bind(this);
 		this.toggleFullscreen = this.toggleFullscreen.bind(this);
+		this.showDecisionTree = this.showDecisionTree.bind(this);
 	}
 
 	togglePaused()
@@ -32,6 +34,12 @@ class ExperienceControls extends Component {
 	{
 		this.props.onFullScreenChange(!this.props.bIsExperienceFullscreen);
 	}
+
+	showDecisionTree()
+	{
+		this.props.showDecisiontree();
+	}
+
 
 	formatSecondsString(inSeconds)
 	{
@@ -65,9 +73,16 @@ class ExperienceControls extends Component {
 			duration={3}>
          {
          	this.props.controlsVisible &&
-		      <Grid celled>
+		      <Grid celled style={{height:this.props.playerHeight * .2, margin: '0px'}}>
 			   	<Grid.Row  style={{zIndex: 1000}}>
-				      <Grid.Column width={7}>
+						<Grid.Column width={2} style={{paddingRight: '0px'}}>
+				    		<Button 
+				    			onClick={this.showDecisionTree} 
+				    			// style={{marginLeft: '0px'}} 
+				    			icon={'sitemap'}
+				    		/>
+						</Grid.Column>			   	
+				      <Grid.Column width={5}>
 						</Grid.Column>
 						<Grid.Column width={2} size={'large'} style={{textAlign: 'center'}}>
 				    		<Button
@@ -110,7 +125,8 @@ function mapStateToProps(state) {
 function mapDispatchToProps(dispatch) {
 	return {
 		toggleExperiencePaused: (inPaused) => {dispatch(actions.toggleExperiencePaused(inPaused))},
-		onFullScreenChange: (isFull) => {dispatch(actions.toggleExperienceFullScreen(isFull))}
+		onFullScreenChange: (isFull) => {dispatch(actions.toggleExperienceFullScreen(isFull))},
+		showDecisiontree: () => {dispatch(actions.toggleDecisionTree(true))}
 	};
 }
 

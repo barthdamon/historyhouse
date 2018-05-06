@@ -23,6 +23,15 @@ let actions = {
 		}
 	},
 
+	toggleDecisionTree: inActive => {
+		return dispatch => {
+			dispatch({
+				type: 'TOGGLE_DECISION_TREE',
+				bDecisionTreeActive: inActive
+			});
+		}
+	},
+
 	// EXPERIENCE ACTIONS:
 	onPrimaryVideoDurationAcquired: (inDuration) => {
 		return dispatch => {

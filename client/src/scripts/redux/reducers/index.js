@@ -136,6 +136,12 @@ let reducer = (state = {}, action) => {
 				selectedMediaOption: null
        	})
 			break;
+
+		case 'TOGGLE_DECISION_TREE':
+			return Object.assign({}, state, {
+				bDecisionTreeActive: action.bDecisionTreeActive
+       	})
+       	break;
 		default:
 			return state;
 			break;

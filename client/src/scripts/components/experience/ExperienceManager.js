@@ -5,7 +5,6 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 
 import RMHPlayer from './player/RMHPlayer';
-import DecisionTree from './tree/DecisionTree';
 
 import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
 
@@ -16,7 +15,7 @@ import ExperienceControls from '../views/ExperienceControls';
 
 
 /* This contains the player, 
-and interfaces with choices, decision trees, ect to pull together a complete experience
+and interfaces with choices, media, ect to pull together a complete experience
 */
 
 class ExperienceManager extends Component {
@@ -170,6 +169,13 @@ class ExperienceManager extends Component {
 		let browserCSS = this.props.bIsExperienceFullscreen ? "" : "fourteen wide computer";
 		let playerCSS = "column centered sixteen wide tablet " + browserCSS;
 
+		var overlayVisibility = this.props.bIsExperiencePaused ? 'visible' : 'hidden';
+		/// todo: loading functionality...
+		// if (this.props.primaryVideoElapsed === 0)
+		// {
+		// 	overlayVisibility = 'visible';
+		// }
+
 		return (
 			<div 
 				id="rmh-player-container" 
@@ -203,12 +209,25 @@ class ExperienceManager extends Component {
 							selectedMediaOption={this.props.selectedMediaOption}
 						/>
 					</div>
-					<Grid celled style={{height: this.props.playerHeight * .5}}>
+					<Grid 
+						celled 
+						style={{
+							margin: '0px', 
+							zIndex: 5, 
+							height: this.props.playerHeight, 
+							position: 'absolute', 
+							backgroundColor: 'gray',
+							visibility: overlayVisibility
+						}}>
+						<Grid.Column width={16} style={{height: this.props.playerHeight}}>
+						</Grid.Column>
+					</Grid>
+					<Grid celled style={{height: this.props.playerHeight * .5 , margin: '0px'}}>
 						<Grid.Column width={16} style={{height: this.props.playerHeight * .5}}>
 						</Grid.Column>
 					</Grid>
 					<Grid celled>
-				   	<Grid.Row style={{height:this.props.playerHeight * .3}}>
+				   	<Grid.Row style={{height:this.props.playerHeight * .3 , margin: '0px'}}>
 					    	<Grid.Column width={4}>
 					    	</Grid.Column>
 					    	<Grid.Column width={8} style={optionColumnStyle}>
@@ -223,7 +242,7 @@ class ExperienceManager extends Component {
 					    	</Grid.Column>
 					   </Grid.Row>
 					</Grid>
-					<ExperienceControls controlsVisible={this.state.bControlsVisible}/>
+					<ExperienceControls playerHeight= {this.props.playerHeight} controlsVisible={this.state.bControlsVisible}/>
 				</div>
 			</div>
 	   );

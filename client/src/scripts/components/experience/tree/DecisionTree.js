@@ -19,12 +19,7 @@ const TIMELINE_NODE_WIDTH_MULTIPLIER = 100;
 class DecisionTree extends Component {
 
   static propTypes = {
-    rootExperienceBranch: PropTypes.object,
-    experienceData: PropTypes.object,
-    currentBranch: PropTypes.object,
-    userHistory: PropTypes.object,
-    onBranchSelected: PropTypes.func.isRequired,
-    onResultSelected: PropTypes.func.isRequired
+    playerHeight: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -224,6 +219,31 @@ class DecisionTree extends Component {
   }
 }
 
+function mapStateToProps(state) {
+   return { 
+    rootExperienceBranch: state.reducer.rootExperienceBranch,
+    experienceData: state.reducer.selectedExperienceData,
+    currentBranch: state.reducer.currentBranch,
+//    userHistory: PropTypes.object,
 
+    selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
+    selectedExperience: state.reducer.selectedExperience,
+    rootExperienceBranch: state.reducer.rootExperienceBranch,
+    currentAvailableChoices: state.reducer.currentAvailableChoices,
+    currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
+    currentBranch: state.reducer.currentBranch,
+    experienceData: state.reducer.selectedExperienceData,
+    result: state.reducer.result,
+    bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
+   };
+}
 
-export default connect()(DecisionTree)
+function mapDispatchToProps(dispatch) {
+  return {
+    onBranchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
+    onResultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
+  };
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(DecisionTree)
+

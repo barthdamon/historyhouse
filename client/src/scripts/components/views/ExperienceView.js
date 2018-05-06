@@ -4,7 +4,8 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 import PropTypes from 'prop-types';
 import Fullscreen from "react-full-screen";
-import { Dimmer, Loader, Segment } from 'semantic-ui-react'
+import { Dimmer, Loader, Segment } from 'semantic-ui-react';
+import { Grid } from 'semantic-ui-react';
 
 import Timeline from '../experience/result/Timeline';
 import ExperienceManager from '../experience/ExperienceManager';
@@ -16,9 +17,13 @@ class ExperienceView extends Component {
 	constructor(props) {
 		super(props);
 		this.RenderForStage = this.RenderForStage.bind(this);
-    this.getDecisionTree = this.getDecisionTree.bind(this);
     this.getExperienceView = this.getExperienceView.bind(this);
     this.updateDimensions = this.updateDimensions.bind(this);
+
+    this.state = {
+      playerWidth: 0,
+      playerHeight: 0
+    }
 	}
 
 
@@ -66,22 +71,6 @@ class ExperienceView extends Component {
     window.removeEventListener("resize", this.updateDimensions);
   }
 
-  getDecisionTree()
-  {
-    return (
-      <div className= "decisionTreeContainer">
-        <DecisionTree
-          experienceData={this.props.experienceData} 
-          rootExperienceBranch={this.props.rootExperienceBranch}
-          currentBranch={this.props.currentBranch}
-          userHistory={{}}
-          onBranchSelected={this.props.branchSelected.bind(this)}
-          onResultSelected={this.props.resultSelected.bind(this)}
-        />
-      </div>
-    )
-  }
-
   getExperienceView()
   {
     if (this.props.result)
@@ -105,12 +94,26 @@ class ExperienceView extends Component {
       );
     }
   }
-          //{this.getDecisionTree()}
+
 	RenderForStage() {
+    let decisionTreeVisibility = this.props.bDecisionTreeActive ? 'visible': 'hidden';
 
 		if (this.props.experienceData) {
       return (
         <div>
+          <Grid 
+            celled 
+            style={{
+              margin: '0px', 
+              zIndex: 2000, 
+              height: this.state.playerHeight, 
+              position: 'absolute',
+              visibility: decisionTreeVisibility
+            }}>
+            <Grid.Column width={16} style={{height: this.state.playerHeight}}>
+              <DecisionTree playerHeight={this.state.playerHeight}/>
+            </Grid.Column>
+          </Grid>
           {this.getExperienceView()}
         </div>
       );
@@ -159,17 +162,18 @@ function mapStateToProps(state) {
     currentBranch: state.reducer.currentBranch,
     experienceData: state.reducer.selectedExperienceData,
     result: state.reducer.result,
-    bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
+    bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen,
+    bDecisionTreeActive: state.reducer.bDecisionTreeActive
    };
 }
 
 function mapDispatchToProps(dispatch) {
   return {
-    branchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
-    resultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
     experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))},
     onFullScreenChange: (isFull) => {dispatch(actions.loadExperience(isFull))}
   };
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(ExperienceView);
+
+
