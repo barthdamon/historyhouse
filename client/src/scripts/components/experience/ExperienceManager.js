@@ -126,6 +126,7 @@ class ExperienceManager extends Component {
 
 	onMouseMove(event)
 	{
+		console.log("ON MOUSE MOVE!");
 		if (!this.state.bControlsVisible)
 		{
 			this.setState({
@@ -173,9 +174,11 @@ class ExperienceManager extends Component {
 			<div 
 				id="rmh-player-container" 
 				className="ui centered grid"
-				onMouseMove={this.onMouseMove}
 			>
-				<div className={playerCSS}>
+				<div 
+					className={playerCSS}
+					onMouseMove={this.onMouseMove}
+				>
 					<MediaDisplay 
 						selectedMediaOption={this.props.selectedMediaOption} 
 						onModalFinished={this.props.mediaDisplayFinished}
@@ -200,8 +203,10 @@ class ExperienceManager extends Component {
 							selectedMediaOption={this.props.selectedMediaOption}
 						/>
 					</div>
-					<div style={{height:this.props.playerHeight * .5}}>
-					</div>
+					<Grid celled style={{height: this.props.playerHeight * .5}}>
+						<Grid.Column width={16} style={{height: this.props.playerHeight * .5}}>
+						</Grid.Column>
+					</Grid>
 					<Grid celled>
 				   	<Grid.Row style={{height:this.props.playerHeight * .3}}>
 					    	<Grid.Column width={4}>
