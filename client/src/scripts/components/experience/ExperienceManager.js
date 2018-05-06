@@ -28,11 +28,17 @@ class ExperienceManager extends Component {
 
 	constructor(props) {
 		super(props);
+		this.state={
+			bControlsVisible: false,
+			currentCount: 0
+		};
+
 		this.onUpdate = this.props.onUpdate.bind(this);
 		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
 		this.onFinished = this.props.onFinished.bind(this);
 		this.getAvailableChoices.bind(this);
 		this.getAvailableMediaOption.bind(this);
+		this.onMouseMove = this.onMouseMove.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -118,6 +124,36 @@ class ExperienceManager extends Component {
 	   );
 	}
 
+	onMouseMove(event)
+	{
+		if (!this.state.bControlsVisible)
+		{
+			this.setState({
+				bControlsVisible: true
+			});
+		}
+
+		clearInterval(this.intervalId);
+		this.intervalId = setInterval(this.timer.bind(this), 1000);
+		this.setState({
+			currentCount: 0
+		});
+	}
+
+	timer() {
+		this.setState({
+			currentCount: this.state.currentCount + 1
+		});
+
+		if (this.state.currentCount >= 2)
+		{
+			clearInterval(this.intervalId);
+			this.setState({
+				bControlsVisible: false
+			})
+		}
+	}
+
 	// Need a choice handler and a media option handler....
 	render() {
 
@@ -134,7 +170,11 @@ class ExperienceManager extends Component {
 		let playerCSS = "column centered sixteen wide tablet " + browserCSS;
 
 		return (
-			<div id="rmh-player-container" className="ui centered grid">
+			<div 
+				id="rmh-player-container" 
+				className="ui centered grid"
+				onMouseMove={this.onMouseMove}
+			>
 				<div className={playerCSS}>
 					<MediaDisplay 
 						selectedMediaOption={this.props.selectedMediaOption} 
@@ -168,7 +208,7 @@ class ExperienceManager extends Component {
 					    	</Grid.Column>
 					    	<Grid.Column width={8} style={optionColumnStyle}>
 					    		<div>
-									<ul>{this.getAvailableChoices(this.props.currentAvailableChoices)}</ul>
+									{this.getAvailableChoices(this.props.currentAvailableChoices)}
 								</div>
 					    	</Grid.Column>
 					    	<Grid.Column width={4} style={optionColumnStyle}>
@@ -178,7 +218,7 @@ class ExperienceManager extends Component {
 					    	</Grid.Column>
 					   </Grid.Row>
 					</Grid>
-					<ExperienceControls/>
+					<ExperienceControls controlsVisible={this.state.bControlsVisible}/>
 				</div>
 			</div>
 	   );

@@ -3,23 +3,24 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
-import { Grid, Label, Button, Icon, Menu } from 'semantic-ui-react';
+import { Grid, Label, Button, Icon, Transition } from 'semantic-ui-react';
+import { Slider } from 'react-semantic-ui-range'
 import ProgressBar from './ProgressBar';
 
 class ExperienceControls extends Component {
 
   static propTypes = {
-    // mediaOption: PropTypes.object.isRequired,
+   controlsVisible: PropTypes.bool.isRequired
     // mediaOptionSelected: PropTypes.func.isRequired,
     // onModalFinished: PropTypes.func.isRequired
   };
 
-  constructor(props) {
-    super(props);
-    this.formatSecondsString = this.formatSecondsString.bind(this);
-    this.togglePaused = this.togglePaused.bind(this);
-    this.toggleFullscreen = this.toggleFullscreen.bind(this);
-  }
+	constructor(props) {
+		super(props);
+		this.formatSecondsString = this.formatSecondsString.bind(this);
+		this.togglePaused = this.togglePaused.bind(this);
+		this.toggleFullscreen = this.toggleFullscreen.bind(this);
+	}
 
 	togglePaused()
 	{
@@ -51,32 +52,45 @@ class ExperienceControls extends Component {
   	let fullscreenIconName = this.props.bIsExperienceFullscreen ? 'compress' : 'expand';
 
 
+// Don't give option to go back. Whole point is you are making history on the fly. Pausing is fine.
+// Options are big pause button in the middle, volume, fullscreen, and closed captions on the right.
+// WHERE IS THE TREE OPTION??? BENEATH PLAY? - NO. no need. Upper right on pause? - that seems right.
+// 
+// controls animate up when your mouse moves. Go away after the mouse stops moving after a few seconds.
+// on the top there is a back button when the video is paused that has "Cuban Missile Crises" and a back button
+
 	return (
-	  <Grid celled>
-	   	<Grid.Row  style={{zIndex: 1000}}>
-		    	<Grid.Column width={2} style={{paddingRight: '0px'}}>
-		    		<Button onClick={this.togglePaused} style={{marginRight: '0px'}} icon>
-						<Icon name={playIconName} />
-					</Button>
-				</Grid.Column>
-		      <Grid.Column width={10}>
-					<ProgressBar 
-						completed={progress}
-						height={10}
-					/>
-				</Grid.Column>
-				<Grid.Column width={2} style={{paddingLeft: '0px'}}>
-					<Label style={{marginLeft: '0px'}}>
-						{displayTime}
-					</Label>
-				</Grid.Column>
-				<Grid.Column width={2} style={{paddingLeft: '0px'}}>
-		    		<Button onClick={this.toggleFullscreen} style={{marginLeft: '0px'}} icon>
-						<Icon name={fullscreenIconName} />
-					</Button>
-				</Grid.Column>
-			</Grid.Row>
-		</Grid>
+		<Transition.Group 
+			animation={'slide up'} 
+			duration={3}>
+         {
+         	this.props.controlsVisible &&
+		      <Grid celled>
+			   	<Grid.Row  style={{zIndex: 1000}}>
+				      <Grid.Column width={7}>
+						</Grid.Column>
+						<Grid.Column width={2} size={'large'} style={{textAlign: 'center'}}>
+				    		<Button
+				    			circular
+				    			primary
+				    			onClick={this.togglePaused} 
+				    			// style={{marginLeft: '0px'}} 
+				    			icon={playIconName}
+				    		/>
+						</Grid.Column>
+				      <Grid.Column width={5}>
+						</Grid.Column>
+						<Grid.Column width={2} style={{paddingLeft: '0px'}}>
+				    		<Button 
+				    			onClick={this.toggleFullscreen} 
+				    			// style={{marginLeft: '0px'}} 
+				    			icon={fullscreenIconName}
+				    		/>
+						</Grid.Column>
+					</Grid.Row>
+				</Grid>
+			}
+      </Transition.Group>
 	);
   }
 }

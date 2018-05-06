@@ -12,7 +12,9 @@ class Progress extends React.Component {
       }
     }),
     color: PropTypes.string,
+    containerColor: PropTypes.string,
     animation: PropTypes.number,
+    handleClick: PropTypes.func.isRequired,
     height: PropTypes.oneOfType([
       PropTypes.string,
       PropTypes.number
@@ -21,7 +23,8 @@ class Progress extends React.Component {
 
   static defaultProps = {
     completed: 0,
-    color: '#0BD318',
+    color: 'green',
+    containerColor: 'gray',
     animation: 200,
     height: 10
   }
@@ -31,7 +34,7 @@ class Progress extends React.Component {
   }
 
   render () {
-    const {color, completed, animation, height, className, children, ...rest} = this.props;
+    const {color, containerColor, completed, animation, height, className, children, ...rest} = this.props;
     const style = {
       backgroundColor: color,
       width: completed + '%',
@@ -39,8 +42,12 @@ class Progress extends React.Component {
       height: height
     };
 
+    const containerStyle = {
+      backgroundColor: containerColor
+    }
+
     return (
-      <div className={className || "progressbar-container"} {...rest}>
+      <div className={className || "progressbar-container"} style={containerStyle} onClick={this.props.handleClick} {...rest}>
         <div className="progressbar-progress" style={style}>{children}</div>
       </div>
     );
