@@ -19,7 +19,8 @@ const TIMELINE_NODE_WIDTH_MULTIPLIER = 100;
 class DecisionTree extends Component {
 
   static propTypes = {
-    playerHeight: PropTypes.number.isRequired
+    height: PropTypes.number.isRequired,
+    width: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -176,7 +177,7 @@ class DecisionTree extends Component {
     });
 
     return (
-      <Stage width={window.innerWidth} height={window.innerHeight} overflow='visible'>
+      <Stage width={this.props.width} height={this.props.height} overflow='visible'>
         <Layer>
           <Group>
             <Circle
@@ -210,8 +211,10 @@ class DecisionTree extends Component {
 
     return (
 
-      <div style={diagramStyles} height={'500px'} width={'500px'}>
-        <DecisionTreeWindow 
+      <div style={diagramStyles}>
+        <DecisionTreeWindow
+          height={this.props.height} 
+          width={this.props.width}
           startingOffset={{x: 0, y: 0}}
           children={this.getStage()}/>
       </div>

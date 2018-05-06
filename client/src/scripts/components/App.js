@@ -9,7 +9,6 @@ import actions from '../redux/actions';
 import Home from './views/Home.js';
 import ExperienceView from './views/ExperienceView.js';
 import Timeline from './experience/result/Timeline.js';
-import Header from './views/Header';
 
 
 class App extends Component {
@@ -19,8 +18,7 @@ class App extends Component {
 
   render() {
     return (
-      <div className="button">
-        <Header/>
+      <div>
         <Route exact path="/" component={Home}/>
         <Route path="/view" component={ExperienceView}/>
         <Route path="/timeline" component={Timeline}/>

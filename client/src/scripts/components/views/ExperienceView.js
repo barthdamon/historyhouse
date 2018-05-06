@@ -22,7 +22,9 @@ class ExperienceView extends Component {
 
     this.state = {
       playerWidth: 0,
-      playerHeight: 0
+      playerHeight: 0,
+      windowWidth: 0,
+      windowHeight: 0
     }
 	}
 
@@ -47,7 +49,12 @@ class ExperienceView extends Component {
     let playerHeight = this.props.bIsExperienceFullscreen ? height : playerWidth * .5625;
 
     console.log("WINDOW WIDTH: " + width);
-    this.setState({playerWidth: playerWidth, playerHeight: playerHeight});
+    this.setState({
+      playerWidth: playerWidth, 
+      playerHeight: playerHeight, 
+      windowWidth: width, 
+      windowHeight: height
+    });
   }
 
   componentWillMount()
@@ -78,8 +85,8 @@ class ExperienceView extends Component {
       //TODO: might want this to be it's own route to switch around with...
       // Also might want to have "you remade history" be, "you remember history" if you get it right...
       return (
-        <div className="ui centered grid">
-          <div className={"column timelineContainer"}>
+        <div className="ui centered grid" style={{marginTop: '0px'}}>
+          <div className={"column timelineContainer"} style={{paddingTop: '0px'}}>
             <Timeline result={this.props.result}></Timeline>
           </div>
         </div>
@@ -104,14 +111,15 @@ class ExperienceView extends Component {
           <Grid 
             celled 
             style={{
+              padding: '0px',
               margin: '0px', 
               zIndex: 2000, 
               height: this.state.playerHeight, 
               position: 'absolute',
               visibility: decisionTreeVisibility
             }}>
-            <Grid.Column width={16} style={{height: this.state.playerHeight}}>
-              <DecisionTree playerHeight={this.state.playerHeight}/>
+            <Grid.Column width={16} style={{height: this.state.playerHeight, padding: '0px'}}>
+              <DecisionTree height={this.state.windowHeight} width={this.state.windowWidth}/>
             </Grid.Column>
           </Grid>
           {this.getExperienceView()}

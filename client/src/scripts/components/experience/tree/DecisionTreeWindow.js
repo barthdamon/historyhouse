@@ -9,7 +9,9 @@ class DecisionTreeWindow extends Component {
 
   static propTypes = {
     children: PropTypes.object.isRequired,
-    startingOffset: PropTypes.object
+    startingOffset: PropTypes.object,
+    width: PropTypes.number.isRequired,
+    height: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -83,14 +85,14 @@ class DecisionTreeWindow extends Component {
       position: 'absolute',
       overflow: 'hidden',
       background: 'black',
-      height: '500px',
-      width: '500px'
+      height: this.props.height,
+      width: this.props.width
     }
 
     const childContainerStyle = {
       position: 'absolute',
-      height: '500px',
-      width: '500px',
+      height: this.props.height,
+      width: this.props.width,
       overflow: 'visible',
       backgroundColor: 'gray',
       marginLeft: this.state.offsetX,

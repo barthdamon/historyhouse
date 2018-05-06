@@ -1,5 +1,10 @@
 import React, { Component } from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import { bindActionCreators } from 'redux';
+import actions from '../../../redux/actions';
+import { Link } from 'react-router-dom';
+import { Grid, Menu, Button } from 'semantic-ui-react';
 
 class Timeline extends Component {
 
@@ -9,7 +14,7 @@ class Timeline extends Component {
 
 	constructor(props) {
 		super(props);
-		this.getResultHeader = this.getResultHeader.bind(this);
+//		this.getResultHeader = this.getResultHeader.bind(this);
 	}
 
 	componentDidMount() {
@@ -17,25 +22,37 @@ class Timeline extends Component {
 		window.loadTimeline(this.props.result);
   	}
 
-  	getResultHeader() {
-  		if (this.props.result.title.b_is_reality)
-  		{
-  			return (
-  				<h1>You Remember History...</h1>
-  			);
-  		}
-  		else
-  		{
-  			return (
-  				<h1>You Remade History...</h1>
-  			);
-  		}
-  	}
+  	// getResultHeader() {
+  	// 	if (this.props.result.title.b_is_reality)
+  	// 	{
+  	// 		return (
+  	// 			<h1>You Remember History...</h1>
+  	// 		);
+  	// 	}
+  	// 	else
+  	// 	{
+  	// 		return (
+  	// 			<h1>You Remade History...</h1>
+  	// 		);
+  	// 	}
+  	// }
 
 	render() {
 		return (
 			<div>
-				{this.getResultHeader()}
+				<Menu>
+				<Menu.Item>
+					<Link to={`/`}>
+						Remake History
+					</Link>
+				</Menu.Item>
+			    <Menu.Item>
+			      <Button primary onClick={this.props.restartExperience}>Restart</Button>
+			    </Menu.Item>
+			    <Menu.Item>
+			      <Button icon={'sitemap'} onClick={this.props.showDecisiontree}/>
+			    </Menu.Item>
+			  </Menu>
 				<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
 				</div>
 			</div>
@@ -43,8 +60,19 @@ class Timeline extends Component {
 	}
 }
 
+function mapStateToProps(state) {
+   return {
+   };
+}
 
 
 
+function mapDispatchToProps(dispatch) {
+  return {
+		showDecisiontree: () => {dispatch(actions.toggleDecisionTree(true))},
+		restartExperience: () => {dispatch(actions.restartExperience())}
+  };
+}
 
-export default Timeline
+export default connect(mapStateToProps, mapDispatchToProps)(Timeline)
+

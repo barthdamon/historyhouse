@@ -5,11 +5,20 @@ let actions = {
 
 	// EXPERIENCE CONTROLS:
 	toggleExperienceFullScreen: isFull => {
-		console.log("Toggling experience fullscreen");
 		return dispatch => {
 			dispatch({
 				type: 'TOGGLE_EXPERIENCE_FULLSCREEN',
 				bIsExperienceFullscreen: isFull
+			});
+		}
+	},
+
+	restartExperience: () => {
+		return (dispatch, getState) => {
+			dispatch({
+				type: 'EXPERIENCE_LOADED',
+				selectedExperience: getState().reducer.selectedExperience,
+				selectedExperienceData: getState().reducer.selectedExperienceData
 			});
 		}
 	},
@@ -94,6 +103,7 @@ let actions = {
 
 	branchSelected: (inSelectedBranch) => {
 		return dispatch => {
+			dispatch(actions.toggleDecisionTree(false));
 			dispatch({
 				type: 'BRANCH_SELECTED',
 				selectedBranch: inSelectedBranch
@@ -103,6 +113,7 @@ let actions = {
 
 	resultSelected: (inResult, inBranch) => {
 		return (dispatch, getState) => {
+			dispatch(actions.toggleDecisionTree(false));
 			let experienceIdentifier = getState().reducer.selectedExperience.experience_identifier;
 			dispatch(
 				actions.experienceResultAcquired(experienceIdentifier, inBranch.branch_identifier, inResult.result_identifier)

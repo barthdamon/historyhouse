@@ -2,35 +2,27 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { Grid, Button, Header, Image } from 'semantic-ui-react';
+import { Grid, Button, Header, Image, Dimmer, Loader } from 'semantic-ui-react';
 
 import actions from '../../redux/actions';
 
 import ExperienceSelection from './ExperienceSelection';
+import HeaderView from './Header';
 
-let createHandlers = function(dispatch) {
-  let getExperiences = function() {
-    dispatch(actions.getExperiences());
-  };
-
-  return {
-    getExperiences,
-  };
-}
 
 class Home extends Component {
 
 	constructor(props) {
 		super(props);
-		this.handlers = createHandlers(this.props.dispatch);
+    this.getHomeView = this.getHomeView.bind(this);
 	}
 
 	componentDidMount() {
-		this.handlers.getExperiences();
+		this.props.getExperiences();
   }
 
-	render() {
-    console.log("rendering with experiences");
+  getHomeView()
+  {
     if (this.props.availableExperiences)
     {
       var availableExperiences = this.props.availableExperiences.map((selection) => {
@@ -43,10 +35,33 @@ class Home extends Component {
     else
     {
       // show loading screen if available experieinces doesn't exist yet...
-      return <div>Loading...</div>
+      return (
+        <div className="ui centered grid">
+          <div className="column centered" style={{marginTop: '150px'}}>
+            <Dimmer active inverted>
+              <Loader
+                inline={true}
+              >
+              </Loader>
+            </Dimmer>
+          </div>
+        </div>
+      );
     }
-	}
+  }
 
+	render() {
+    return(
+      <Grid centered>
+        <Grid.Row>
+          <HeaderView/>
+        </Grid.Row>
+        <Grid.Row>
+          {this.getHomeView()}
+        </Grid.Row>
+      </Grid>
+    );
+	}
 }
 
 function mapStateToProps(state) {
@@ -55,5 +70,11 @@ function mapStateToProps(state) {
   };
 }
 
+function mapDispatchToProps(dispatch) {
+  return {
+    getExperiences: () => {dispatch(actions.getExperiences())}
+  };
+}
 
-export default connect(mapStateToProps)(Home);
+
+export default connect(mapStateToProps, mapDispatchToProps)(Home);

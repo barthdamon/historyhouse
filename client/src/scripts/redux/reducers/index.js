@@ -20,6 +20,8 @@ let reducer = (state = {}, action) => {
       		primaryVideoProgressPercentage: 0,
       		primaryVideoElapsed: 0,
       		bIsExperiencePaused: false,
+      		bDecisionTreeActive: false,
+      		result: null,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	selectedExperience: action.selectedExperience,
@@ -43,7 +45,6 @@ let reducer = (state = {}, action) => {
 		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
 	      return Object.assign({}, state, {
-	      	bHasResultData: true,
 		      result: action.result
       	})
 		   break;
@@ -139,9 +140,11 @@ let reducer = (state = {}, action) => {
 
 		case 'TOGGLE_DECISION_TREE':
 			return Object.assign({}, state, {
-				bDecisionTreeActive: action.bDecisionTreeActive
+				bDecisionTreeActive: action.bDecisionTreeActive,
+				bIsExperiencePaused: action.bDecisionTreeActive
        	})
        	break;
+
 		default:
 			return state;
 			break;
