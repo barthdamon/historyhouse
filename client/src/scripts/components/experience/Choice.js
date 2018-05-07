@@ -25,6 +25,7 @@ class Choice extends Component {
 
   onChoiceClicked()
   {
+    console.log("Choice");
     this.props.choiceSelected(this.props.choice);
   }
 
@@ -32,7 +33,6 @@ class Choice extends Component {
     let columnStyle = {
       padding: '0px'
     }
-
     // let progressHeight = 15;
     // let remainingHeight = this.props.choiceHeight - progressHeight;
     // let titleHeight = this.props.choiceHeight * 0.4;
