@@ -71,7 +71,7 @@ class ExperienceView extends Component {
               visibility: decisionTreeVisibility
             }}>
             <Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight, padding: '0px'}}>
-              <DecisionTree height={this.props.windowDimensions.windowHeight} width={this.props.windowDimensions.windowWidth}/>
+              <DecisionTree/>
             </Grid.Column>
           </Grid>
           {this.getExperienceView()}

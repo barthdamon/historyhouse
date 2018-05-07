@@ -19,8 +19,6 @@ const TIMELINE_NODE_WIDTH_MULTIPLIER = 100;
 class DecisionTree extends Component {
 
   static propTypes = {
-    height: PropTypes.number.isRequired,
-    width: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -224,6 +222,8 @@ class DecisionTree extends Component {
 
 function mapStateToProps(state) {
    return { 
+    height: state.reducer.windowDimensions.windowHeight,
+    width: state.reducer.windowDimensions.windowWidth,
     rootExperienceBranch: state.reducer.rootExperienceBranch,
     experienceData: state.reducer.selectedExperienceData,
     currentBranch: state.reducer.currentBranch,
