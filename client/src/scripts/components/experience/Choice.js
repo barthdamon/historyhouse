@@ -25,7 +25,7 @@ class Choice extends Component {
 
   onChoiceClicked()
   {
-    console.log("Choice");
+//    console.log("Choice");
     this.props.choiceSelected(this.props.choice);
   }
 
