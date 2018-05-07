@@ -11,7 +11,6 @@ import ProgressBar from './ProgressBar';
 class ExperienceControls extends Component {
 
   static propTypes = {
-   controlsVisible: PropTypes.bool.isRequired
   };
 
 	constructor(props) {
@@ -20,6 +19,11 @@ class ExperienceControls extends Component {
 		this.togglePaused = this.togglePaused.bind(this);
 		this.toggleFullscreen = this.toggleFullscreen.bind(this);
 		this.showDecisionTree = this.showDecisionTree.bind(this);
+		this.onMouseMove = this.onMouseMove.bind(this);
+		this.state={
+			bControlsVisible: false,
+			currentCount: 0
+		};
 	}
 
 	togglePaused()
@@ -37,6 +41,38 @@ class ExperienceControls extends Component {
 	{
 		this.props.showDecisiontree();
 	}
+
+	onMouseMove(event)
+	{
+		console.log("ON MOUSE MOVE!");
+		if (!this.state.bControlsVisible)
+		{
+			this.setState({
+				bControlsVisible: true
+			});
+		}
+
+		clearInterval(this.intervalId);
+		this.intervalId = setInterval(this.timer.bind(this), 1000);
+		this.setState({
+			currentCount: 0
+		});
+	}
+
+	timer() {
+		this.setState({
+			currentCount: this.state.currentCount + 1
+		});
+
+		if (this.state.currentCount >= 2 && !this.props.bIsExperiencePaused)
+		{
+			clearInterval(this.intervalId);
+			this.setState({
+				bControlsVisible: false
+			})
+		}
+	}
+
 
 
 	formatSecondsString(inSeconds)
@@ -64,14 +100,32 @@ class ExperienceControls extends Component {
 // 
 // controls animate up when your mouse moves. Go away after the mouse stops moving after a few seconds.
 // on the top there is a back button when the video is paused that has "Cuban Missile Crises" and a back button
+	let height = this.props.windowDimensions.playerHeight * .2;
+	let width = this.props.windowDimensions.playerWidth;
+
+	if (!this.state.bControlsVisible)
+	{
+		return (
+			<div style={{width:width, height:height, zIndex: 1000}} onMouseMove={this.onMouseMove}>
+				<Grid celled style={{width: width, height: height, margin: '0px', zIndex: 1000}}>
+					<Grid.Column width={16} style={{height: height, zIndex: 1000}}>
+					</Grid.Column>
+				</Grid>
+			</div>
+		);
+	}
 
 	return (
 		<Transition.Group 
 			animation={'slide up'} 
 			duration={3}>
          {
-         	this.props.controlsVisible &&
-		      <Grid celled style={{height:this.props.windowDimensions.playerHeight * .2, margin: '0px'}}>
+         	this.state.bControlsVisible &&
+				<Grid 
+		      	celled
+		      	onMouseMove={this.onMouseMove}
+		      	style={{height:height, margin: '0px'}}
+		      >		         	
 			   	<Grid.Row  style={{zIndex: 1000}}>
 						<Grid.Column width={2} style={{paddingRight: '0px'}}>
 							<Link to={`/`}>

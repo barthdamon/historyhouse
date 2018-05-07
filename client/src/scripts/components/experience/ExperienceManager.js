@@ -25,17 +25,11 @@ class ExperienceManager extends Component {
 
 	constructor(props) {
 		super(props);
-		this.state={
-			bControlsVisible: false,
-			currentCount: 0
-		};
-
 		this.onUpdate = this.props.onUpdate.bind(this);
 		this.onDurationAcquired = this.props.onDurationAcquired.bind(this);
 		this.onFinished = this.props.onFinished.bind(this);
 		this.getAvailableChoices.bind(this);
 		this.getAvailableMediaOption.bind(this);
-		this.onMouseMove = this.onMouseMove.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -61,10 +55,10 @@ class ExperienceManager extends Component {
 	getAvailableMediaOption(inAvailableMediaOptions)
 	{
 		// UNCOMMENT FOR IRL
-		// if (this.props.bIsExperiencePaused)
-		// {
-		// 	return <div></div>
-		// }
+		if (this.props.bIsExperiencePaused)
+		{
+			return <div></div>
+		}
 
 		// Right now only one option display available... Too much having multiple media options...
 		if (inAvailableMediaOptions.length > 0)
@@ -87,10 +81,10 @@ class ExperienceManager extends Component {
 	getAvailableChoices(inAvailableChoices)
 	{
 		// UNCOMMENT FOR IRL
-		// if (this.props.selectedMediaOption || this.props.bIsExperiencePaused)
-	 //   {
-	 //   	return <div></div>
-	 //   }
+		if (this.props.selectedMediaOption || this.props.bIsExperiencePaused)
+	   {
+	   	return <div></div>
+	   }
 
 	   let numberOfChoices = inAvailableChoices.length;
 		var choices = inAvailableChoices.map(choice => {
@@ -119,37 +113,6 @@ class ExperienceManager extends Component {
 	   		</Grid.Row>
 	   	</Grid>
 	   );
-	}
-
-	onMouseMove(event)
-	{
-		console.log("ON MOUSE MOVE!");
-		if (!this.state.bControlsVisible)
-		{
-			this.setState({
-				bControlsVisible: true
-			});
-		}
-
-		clearInterval(this.intervalId);
-		this.intervalId = setInterval(this.timer.bind(this), 1000);
-		this.setState({
-			currentCount: 0
-		});
-	}
-
-	timer() {
-		this.setState({
-			currentCount: this.state.currentCount + 1
-		});
-
-		if (this.state.currentCount >= 2)
-		{
-			clearInterval(this.intervalId);
-			this.setState({
-				bControlsVisible: false
-			})
-		}
 	}
 
 	// Need a choice handler and a media option handler....
@@ -188,7 +151,6 @@ class ExperienceManager extends Component {
 			>
 				<div 
 					className={playerCSS}
-					onMouseMove={this.onMouseMove}
 				>
 					<MediaDisplay 
 						selectedMediaOption={this.props.selectedMediaOption} 
@@ -247,7 +209,7 @@ class ExperienceManager extends Component {
 					    	</Grid.Column>
 					   </Grid.Row>
 					</Grid>
-					<ExperienceControls controlsVisible={this.state.bControlsVisible}/>
+					<ExperienceControls/>
 				</div>
 			</div>
 	   );
