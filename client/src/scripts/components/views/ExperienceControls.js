@@ -5,6 +5,7 @@ import { bindActionCreators } from 'redux';
 import actions from '../../redux/actions';
 import { Grid, Label, Button, Icon, Transition } from 'semantic-ui-react';
 import { Slider } from 'react-semantic-ui-range'
+import { Link } from 'react-router-dom';
 import ProgressBar from './ProgressBar';
 
 class ExperienceControls extends Component {
@@ -73,13 +74,18 @@ class ExperienceControls extends Component {
 		      <Grid celled style={{height:this.props.windowDimensions.playerHeight * .2, margin: '0px'}}>
 			   	<Grid.Row  style={{zIndex: 1000}}>
 						<Grid.Column width={2} style={{paddingRight: '0px'}}>
+							<Link to={`/`}>
+								Remake History
+							</Link>
+						</Grid.Column>	
+						<Grid.Column width={2} style={{paddingRight: '0px'}}>
 				    		<Button 
 				    			onClick={this.showDecisionTree} 
 				    			// style={{marginLeft: '0px'}} 
 				    			icon={'sitemap'}
 				    		/>
 						</Grid.Column>			   	
-				      <Grid.Column width={5}>
+				      <Grid.Column width={3}>
 						</Grid.Column>
 						<Grid.Column width={2} size={'large'} style={{textAlign: 'center'}}>
 				    		<Button
