@@ -4,7 +4,8 @@
   "description": "app for rewriting history",
   "main": "index.js",
   "scripts": {
-    "start": "concurrently \"npm run dev\" \"npm run client\"",
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "devstart": "concurrently \"npm run dev\" \"npm run client\"",
     "prodSeed": "node ./seed/seed.js",
     "seed": "NODE_ENV=development node ./seed/seed.js",
     "prodSeed": "node ./seed/seed.js",
