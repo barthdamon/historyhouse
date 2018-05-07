@@ -100,7 +100,8 @@ class ExperienceControls extends Component {
 // 
 // controls animate up when your mouse moves. Go away after the mouse stops moving after a few seconds.
 // on the top there is a back button when the video is paused that has "Cuban Missile Crises" and a back button
-	let height = this.props.windowDimensions.playerHeight * .2;
+	let heightMultiplier = this.props.windowDimensions.playerWidth > 700 ? .3 : .2;
+	let height = this.props.windowDimensions.playerHeight * heightMultiplier;
 	let width = this.props.windowDimensions.playerWidth;
 
 	if (!this.state.bControlsVisible)
