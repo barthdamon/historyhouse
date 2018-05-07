@@ -35,6 +35,10 @@ class DecisionTree extends Component {
     this.getStage = this.getStage.bind(this);
     this.getTreeMenu = this.getTreeMenu.bind(this);
     this.onSliderChange = this.onSliderChange.bind(this);
+
+    this.State = {
+      "treeScale": 1
+    }
   }
 
   componentWillMount()
@@ -180,8 +184,11 @@ class DecisionTree extends Component {
       return this.getNodesForBranch(config);
     });
 
+    let scaleString = "scale(" + this.State.treeScale + ")";
+
+    const style = {transform: scaleString, overflow: 'visible'};
     return (
-      <Stage width={this.props.width} height={this.props.height} overflow='visible'>
+      <Stage className={'treeWindow'} style={style} width={this.props.width} height={this.props.height} overflow='visible'>
         <Layer>
           <Group>
             <Circle
@@ -224,6 +231,7 @@ class DecisionTree extends Component {
   onSliderChange(value)
   {
     console.log(value);
+    this.setState({treeScale: value});
   }
 
   render() {
@@ -238,9 +246,9 @@ class DecisionTree extends Component {
 
     return (
       <div style={diagramStyles}>
-        <Grid>
+        <Grid style={{position: 'absolute'}}>
           <Grid.Row>
-            <Button style= {{marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
+            <Button style= {{zIndex: 1000000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
               Close
             </Button>
           </Grid.Row>
