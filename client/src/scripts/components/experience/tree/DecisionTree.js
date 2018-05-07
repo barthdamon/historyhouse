@@ -35,6 +35,7 @@ class DecisionTree extends Component {
     this.getStage = this.getStage.bind(this);
     this.getTreeMenu = this.getTreeMenu.bind(this);
     this.onSliderChange = this.onSliderChange.bind(this);
+    this.onBranchMouseOver = this.onBranchMouseOver.bind(this);
 
     this.State = {
       "treeScale": 1
@@ -110,6 +111,13 @@ class DecisionTree extends Component {
     return bContainsBranch;
   }
 
+
+  onBranchMouseOver()
+  {
+    console.log("mouse over");
+  }
+
+
   getEndNodeForBranch(inBranchGraphConfig)
   {
     if (inBranchGraphConfig.branch.choice_identifiers.length > 0)
@@ -149,6 +157,7 @@ class DecisionTree extends Component {
     }
   }
 
+
   getNodesForBranch(inBranchGraphConfig)
   {
     console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
@@ -167,8 +176,9 @@ class DecisionTree extends Component {
               console.log("branch selected");
               this.props.onBranchSelected(inBranchGraphConfig.branch);
             }}
-            onMouseOver={()=> {console.log("mouse over");}}
-            onMouseLeave={()=> {console.log("mouse leave");}}
+            onMouseMove={()=> {}}
+            onMouseOver={()=> {}}
+            onMouseLeave={this.onBranchMouseOver}
           />
         </Group>
         <Group>
