@@ -61,6 +61,7 @@ class WindowReporter extends Component {
 
 function mapStateToProps(state) {
    return {
+    bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
    };
 }
 

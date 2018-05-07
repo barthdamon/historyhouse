@@ -36,11 +36,13 @@ let reducer = (state = {}, action) => {
 		case 'EXPERIENCE_SELECTED':
 			return Object.assign({}, state, {
 	      	selectedExperienceIdentifier: action.selectedExperienceIdentifier,
+	      	bLoadingViewShowing: true
    		});
 			break;
 	   case 'DISPLAY_EXPERIENCES':
 	      return Object.assign({}, state, {
-		      availableExperiences: action.experiences
+		      availableExperiences: action.experiences,
+		      bLoadingViewShowing: false
       	})
 		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
@@ -86,7 +88,8 @@ let reducer = (state = {}, action) => {
 				primaryVideoProgressPercentage: progress,
 	      	primaryVideoElapsed: elapsed,
 	      	currentAvailableChoices: availableChoices,
-	      	currentAvailableMediaOptions: availableMediaOptions
+	      	currentAvailableMediaOptions: availableMediaOptions,
+	      	bLoadingViewShowing: false
       	})
 			break;
 		case 'PRIMARY_VIDEO_FINISH':

@@ -55,6 +55,7 @@ class LoadingView extends Component {
 function mapStateToProps(state) {
    return { 
      	windowDimensions: state.reducer.windowDimensions,
+     	bLoadingViewShowing: state.reducer.bLoadingViewShowing
    };
 }
 

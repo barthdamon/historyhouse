@@ -21,8 +21,6 @@ and interfaces with choices, media, ect to pull together a complete experience
 class ExperienceManager extends Component {
 
 	static propTypes = {
-		playerWidth: PropTypes.number.isRequired,
-		playerHeight: PropTypes.number.isRequired
   	};
 
 	constructor(props) {
@@ -78,7 +76,7 @@ class ExperienceManager extends Component {
 					selectedMediaOption={this.props.selectedMediaOption}
 	  				timeElapsed={this.props.primaryVideoElapsed}
 	  				primaryDuration={this.props.primaryVideoDuration}
-	  				optionHeight={this.props.playerHeight * .3}
+	  				optionHeight={this.props.windowDimensions.playerHeight * .3}
 	  				onMediaOptionSelected={this.onMediaOptionSelected.bind(this)}
 	  				// onModalFinished={this.props.mediaDisplayFinished.bind(this)}
 	  			/>
@@ -106,7 +104,7 @@ class ExperienceManager extends Component {
 	     			<Choice 
 		     			timeElapsed={this.props.primaryVideoElapsed} 
 		     			primaryDuration={this.props.primaryVideoDuration}
-		     			choiceHeight= {this.props.playerHeight * .3} 
+		     			choiceHeight= {this.props.windowDimensions.playerHeight * .3} 
 		     			choice={choice} 
 		     			choiceSelected={this.choiceSelected.bind(this)}
 	     			/>
@@ -176,12 +174,12 @@ class ExperienceManager extends Component {
 		// 	overlayVisibility = 'visible';
 		// }
 
-		var spacer = this.props.playerWidth < 991 ? 0.4 : 0.5;
-		if (this.props.playerWidth < 500)
+		var spacer = this.props.windowDimensions.playerWidth < 991 ? 0.4 : 0.5;
+		if (this.props.windowDimensions.playerWidth < 500)
 		{
 			spacer = 0.3;
 		}
-		spacer *= this.props.playerHeight;
+		spacer *= this.props.windowDimensions.playerHeight;
 
 		return (
 			<div 
@@ -195,8 +193,8 @@ class ExperienceManager extends Component {
 					<MediaDisplay 
 						selectedMediaOption={this.props.selectedMediaOption} 
 						onModalFinished={this.props.mediaDisplayFinished}
-						playerHeight={this.props.playerHeight}
-						playerWidth={this.props.playerWidth}
+						playerHeight={this.props.windowDimensions.playerHeight}
+						playerWidth={this.props.windowDimensions.playerWidth}
 					/>
 					<div style={playerDivStyle}>
 						<RMHPlayer          
@@ -205,8 +203,8 @@ class ExperienceManager extends Component {
 							{
 							   this.primaryPlayer = player;
 							}}}
-							playerHeight={this.props.playerHeight}
-							playerWidth={this.props.playerWidth}
+							playerHeight={this.props.windowDimensions.playerHeight}
+							playerWidth={this.props.windowDimensions.playerWidth}
 							currentBranch={this.props.currentBranch}
 							onUpdate={this.onUpdate}
 							onDuration={this.onDurationAcquired}
@@ -221,20 +219,20 @@ class ExperienceManager extends Component {
 						style={{
 							margin: '0px', 
 							zIndex: 5, 
-							height: this.props.playerHeight, 
+							height: this.props.windowDimensions.playerHeight, 
 							position: 'absolute', 
 							backgroundColor: 'gray',
 							visibility: overlayVisibility
 						}}>
-						<Grid.Column width={16} style={{height: this.props.playerHeight}}>
+						<Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight}}>
 						</Grid.Column>
 					</Grid>
 					<Grid celled style={{height: spacer, margin: '0px'}}>
-						<Grid.Column width={16} style={{height: this.props.playerHeight * .5}}>
+						<Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight * .5}}>
 						</Grid.Column>
 					</Grid>
 					<Grid celled>
-				   	<Grid.Row style={{height:this.props.playerHeight * .3 , margin: '0px'}}>
+				   	<Grid.Row style={{height:this.props.windowDimensions.playerHeight * .3 , margin: '0px'}}>
 					    	<Grid.Column width={4}>
 					    	</Grid.Column>
 					    	<Grid.Column width={8} style={optionColumnStyle}>
@@ -249,7 +247,7 @@ class ExperienceManager extends Component {
 					    	</Grid.Column>
 					   </Grid.Row>
 					</Grid>
-					<ExperienceControls playerHeight= {this.props.playerHeight} controlsVisible={this.state.bControlsVisible}/>
+					<ExperienceControls controlsVisible={this.state.bControlsVisible}/>
 				</div>
 			</div>
 	   );
@@ -258,6 +256,7 @@ class ExperienceManager extends Component {
 
 function mapStateToProps(state) {
    return { 
+   	windowDimensions: state.reducer.windowDimensions,
      	experience: state.reducer.selectedExperience,
    	experienceData: state.reducer.selectedExperienceData,
    	rootExperienceBranch: state.reducer.rootExperienceBranch,

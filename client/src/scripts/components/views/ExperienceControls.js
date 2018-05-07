@@ -10,10 +10,7 @@ import ProgressBar from './ProgressBar';
 class ExperienceControls extends Component {
 
   static propTypes = {
-   controlsVisible: PropTypes.bool.isRequired,
-   playerHeight: PropTypes.number.isRequired
-    // mediaOptionSelected: PropTypes.func.isRequired,
-    // onModalFinished: PropTypes.func.isRequired
+   controlsVisible: PropTypes.bool.isRequired
   };
 
 	constructor(props) {
@@ -73,7 +70,7 @@ class ExperienceControls extends Component {
 			duration={3}>
          {
          	this.props.controlsVisible &&
-		      <Grid celled style={{height:this.props.playerHeight * .2, margin: '0px'}}>
+		      <Grid celled style={{height:this.props.windowDimensions.playerHeight * .2, margin: '0px'}}>
 			   	<Grid.Row  style={{zIndex: 1000}}>
 						<Grid.Column width={2} style={{paddingRight: '0px'}}>
 				    		<Button 
@@ -112,6 +109,7 @@ class ExperienceControls extends Component {
 
 function mapStateToProps(state) {
    return { 
+   	windowDimensions: state.reducer.windowDimensions,
      	primaryVideoProgressPercentage: state.reducer.primaryVideoProgressPercentage,
      	primaryVideoElapsed: state.reducer.primaryVideoElapsed,
      	currentBranch: state.reducer.currentBranch,

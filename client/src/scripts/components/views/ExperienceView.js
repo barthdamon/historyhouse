@@ -18,44 +18,7 @@ class ExperienceView extends Component {
 		super(props);
 		this.RenderForStage = this.RenderForStage.bind(this);
     this.getExperienceView = this.getExperienceView.bind(this);
-    this.updateDimensions = this.updateDimensions.bind(this);
-
-    this.state = {
-      playerWidth: 0,
-      playerHeight: 0,
-      windowWidth: 0,
-      windowHeight: 0
-    }
 	}
-
-
-  componentDidUpdate(prevProps, prevState, snapshot)
-  {
-    if (prevProps.bIsExperienceFullscreen && !this.props.bIsExperienceFullscreen)
-    {
-      this.updateDimensions();
-    }
-
-  }
-
-  updateDimensions() {
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-
-    //let widthMultiplier = this.props.bIsExperienceFullscreen ? 1 : width < 991 ? 1 : 0.872;
-    let playerWidth = width;
-
-    // maintaining 16x9 if not fullscreen
-    let playerHeight = this.props.bIsExperienceFullscreen ? height : playerWidth * .5625;
-
-    console.log("WINDOW WIDTH: " + width);
-    this.setState({
-      playerWidth: playerWidth, 
-      playerHeight: playerHeight, 
-      windowWidth: width, 
-      windowHeight: height
-    });
-  }
 
   componentWillMount()
   {
@@ -65,17 +28,6 @@ class ExperienceView extends Component {
     // {
     //   this.props.experienceSelected(identifier);
     // }
-    this.updateDimensions();
-  }
-
-  componentDidMount() 
-  {
-    window.addEventListener("resize", this.updateDimensions);
-  }
-
-  componentWillUnmount()
-  {
-    window.removeEventListener("resize", this.updateDimensions);
   }
 
   getExperienceView()
@@ -96,7 +48,7 @@ class ExperienceView extends Component {
     {
       return (
         <div>
-          <ExperienceManager playerHeight={this.state.playerHeight} playerWidth={this.state.playerWidth}/>
+          <ExperienceManager/>
         </div>
       );
     }
@@ -114,12 +66,12 @@ class ExperienceView extends Component {
               padding: '0px',
               margin: '0px', 
               zIndex: 2000, 
-              height: this.state.playerHeight, 
+              height: this.props.windowDimensions.playerHeight, 
               position: 'absolute',
               visibility: decisionTreeVisibility
             }}>
-            <Grid.Column width={16} style={{height: this.state.playerHeight, padding: '0px'}}>
-              <DecisionTree height={this.state.windowHeight} width={this.state.windowWidth}/>
+            <Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight, padding: '0px'}}>
+              <DecisionTree height={this.props.windowDimensions.windowHeight} width={this.props.windowDimensions.windowWidth}/>
             </Grid.Column>
           </Grid>
           {this.getExperienceView()}
@@ -162,6 +114,7 @@ class ExperienceView extends Component {
 
 function mapStateToProps(state) {
    return { 
+    windowDimensions: state.reducer.windowDimensions,
     selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
     selectedExperience: state.reducer.selectedExperience,
     rootExperienceBranch: state.reducer.rootExperienceBranch,

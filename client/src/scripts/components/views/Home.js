@@ -34,19 +34,7 @@ class Home extends Component {
     }
     else
     {
-      // show loading screen if available experieinces doesn't exist yet...
-      return (
-        <div className="ui centered grid">
-          <div className="column centered" style={{marginTop: '150px'}}>
-            <Dimmer active inverted>
-              <Loader
-                inline={true}
-              >
-              </Loader>
-            </Dimmer>
-          </div>
-        </div>
-      );
+      return (<div></div>);
     }
   }
 
