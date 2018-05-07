@@ -54,7 +54,8 @@ let reducer = (state = {}, action) => {
 		// Player Controls
 		case 'TOGGLE_EXPERIENCE_FULLSCREEN':
 			return Object.assign({}, state, {
-	      	bIsExperienceFullscreen: action.bIsExperienceFullscreen
+	      	bIsExperienceFullscreen: action.bIsExperienceFullscreen,
+	      	bLoadingViewShowing: false
       	})
 			break;		
 		case 'TOGGLE_EXPERIENCE_PAUSED':

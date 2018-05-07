@@ -4,6 +4,10 @@ import { connect } from 'react-redux';
 
 import Konva from "konva";
 import { Stage, Layer, Rect, Line, Circle, Text, Group } from "react-konva";
+import { Button, Menu, Grid, Header } from "semantic-ui-react";
+import Slider, { Range } from 'rc-slider';
+
+import 'rc-slider/assets/index.css';
 
 import actions from '../../../redux/actions';
 import getNextDataForBranch from '../../../redux/reducers/branchData';
@@ -29,6 +33,8 @@ class DecisionTree extends Component {
     this.getEndNodeForBranch = this.getEndNodeForBranch.bind(this);
     this.branchConfigsContainsBranch = this.branchConfigsContainsBranch.bind(this);
     this.getStage = this.getStage.bind(this);
+    this.getTreeMenu = this.getTreeMenu.bind(this);
+    this.onSliderChange = this.onSliderChange.bind(this);
   }
 
   componentWillMount()
@@ -197,6 +203,29 @@ class DecisionTree extends Component {
     );
   }
 
+  getTreeMenu()
+  {
+    let sliderHeight = this.props.height / 2;
+    const style = { position: 'absolute', zIndex: 1000000, float: 'left', width: 20, height: sliderHeight, marginLeft: 25 };
+    return (
+      <div style={style}>
+        <Header 
+          as='h3'
+          textAlign='center'
+          color='blue'
+        >
+          Zoom
+        </Header>
+        <Slider vertical min={1} step={1} onChange={this.onSliderChange} defaultValue={20} style={{marginLeft: 15 }} />
+      </div>
+    );
+  }
+
+  onSliderChange(value)
+  {
+    console.log(value);
+  }
+
   render() {
     var diagramStyles = {
       width: '100%',
@@ -208,8 +237,17 @@ class DecisionTree extends Component {
 // THEN SHOW THE SAME LINE ON THE BOTTOM OF THE SCREEN with a choice node there too!
 
     return (
-
       <div style={diagramStyles}>
+        <Grid>
+          <Grid.Row>
+            <Button style= {{marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
+              Close
+            </Button>
+          </Grid.Row>
+          <Grid.Row>
+            {this.getTreeMenu()}
+          </Grid.Row>
+        </Grid>
         <DecisionTreeWindow
           height={this.props.height} 
           width={this.props.width}
@@ -243,6 +281,7 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
   return {
+    closeDecisionTree: () => {dispatch(actions.toggleDecisionTree(false))},
     onBranchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
     onResultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
   };

@@ -142,6 +142,7 @@ class ExperienceManager extends Component {
 		{
 			spacer = 0.3;
 		}
+
 		spacer *= this.props.windowDimensions.playerHeight;
 
 		return (
