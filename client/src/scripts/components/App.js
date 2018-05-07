@@ -9,6 +9,8 @@ import actions from '../redux/actions';
 import Home from './views/Home.js';
 import ExperienceView from './views/ExperienceView.js';
 import Timeline from './experience/result/Timeline.js';
+import LoadingView from './views/LoadingView.js';
+import WindowReporter from './WindowReporter.js';
 
 
 class App extends Component {
@@ -19,6 +21,8 @@ class App extends Component {
   render() {
     return (
       <div>
+        <WindowReporter/>
+        <LoadingView/>
         <Route exact path="/" component={Home}/>
         <Route path="/view" component={ExperienceView}/>
         <Route path="/timeline" component={Timeline}/>

@@ -133,7 +133,8 @@ class PlayerWindow extends Component {
         config={{
           vimeo: {
             playerVars: { 
-              showinfo: 1 
+              showinfo: 0,
+              background: true
             }
           }
         }}

@@ -145,6 +145,12 @@ let reducer = (state = {}, action) => {
        	})
        	break;
 
+       case 'WINDOW_SIZE_CHANGE':
+			return Object.assign({}, state, {
+				windowDimensions: action.windowDimensions
+       	})
+       	break;
+
 		default:
 			return state;
 			break;

@@ -3,6 +3,16 @@ import fetch from 'cross-fetch';
 
 let actions = {
 
+	//GENERAL
+	setWindowDimensions: inDimensions => {
+		return dispatch => {
+			dispatch({
+				type: 'WINDOW_SIZE_CHANGE',
+				windowDimensions: inDimensions
+			});
+		}
+	},
+
 	// EXPERIENCE CONTROLS:
 	toggleExperienceFullScreen: isFull => {
 		return dispatch => {
