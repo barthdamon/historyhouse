@@ -296,7 +296,7 @@ class DecisionTree extends Component {
   getTreeMenu()
   {
     let sliderHeight = this.props.height / 2;
-    const style = { position: 'absolute', zIndex: 1000000, float: 'left', width: 20, height: sliderHeight, marginLeft: 25 };
+    const style = { position: 'absolute', zIndex: 1000, float: 'left', width: 20, height: sliderHeight, marginLeft: 25 };
     return (
       <div style={style}>
         <Header 
@@ -320,7 +320,7 @@ class DecisionTree extends Component {
 
   onPreviewDataSelected()
   {
-    if (this.props.selectedPreviewData.branch_identifier)
+    if (this.state.selectedPreviewData.branch_identifier)
     {
       this.props.onBranchSelected(this.props.selectedPreviewData);
     }
@@ -336,39 +336,57 @@ class DecisionTree extends Component {
     {
       return (<div></div>);
     }
+
+    let selectText = this.state.selectedPreviewData.branch_identifier != null ? "Play" : "View";
+
+    let imageStyle = {width: 'auto', height: this.props.height / 2};
+
     return (
-      <Grid style={{position: 'absolute'}}>
-        <Grid.Row>
-          <Image src={this.state.selectedPreviewData.preview_image}/>
-        </Grid.Row>
-        <Grid.Row>
-          <Header 
-            as='h2'
-            textAlign='center'
-            color='black'
-          >
-            {this.state.selectedPreviewData.title}
-          </Header>
-        </Grid.Row>
-        <Grid.Row>
-          <Header 
-            as='h4'
-            textAlign='center'
-            color='black'
-          >
-            {this.state.selectedPreviewData.preview_description}
-          </Header>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column>
-            <Button onClick={this.onPreviewDataSelected}>Play</Button>
+      <div>
+        <Grid celled style={{position: 'absolute'}}>
+          <Grid.Column width={4}>
+            <Grid>
+              <Grid.Row>
+                <Button style= {{zIndex: 10002, marginTop: '25px', marginLeft: '25px'}} onClick={()=> {this.setState({selectedPreviewData: null})}}>Back</Button>
+              </Grid.Row>
+            </Grid>
           </Grid.Column>
-          <Grid.Column>
-            <Button onClick={()=> {this.setState({selectedPreviewData: null})}}>Close</Button>
+          <Grid.Column width={12}>
           </Grid.Column>
-        </Grid.Row>
-      </Grid>
-                  
+        </Grid>
+        <Grid centered celled='internally' style={{zIndex: 10001, position: 'absolute', width: this.props.width, height: this.props.height *.75, backgroundColor: 'white'}}>
+          <Grid.Row>
+            <Image style={imageStyle} src={this.state.selectedPreviewData.preview_image}/>
+          </Grid.Row>
+          <Grid.Row>
+            <Header 
+              as='h2'
+              textAlign='center'
+              color='black'
+            >
+              {this.state.selectedPreviewData.title}
+            </Header>
+          </Grid.Row>
+          <Grid.Row>
+            <Header 
+              as='h4'
+              textAlign='center'
+              color='black'
+            >
+              {this.state.selectedPreviewData.preview_description}
+            </Header>
+          </Grid.Row>
+          <Grid.Row>
+            <Grid.Column width={7}>
+            </Grid.Column>
+            <Grid.Column width={2}>
+              <Button onClick={this.onPreviewDataSelected}>{selectText}</Button>
+            </Grid.Column>
+            <Grid.Column width={7}>
+            </Grid.Column>
+          </Grid.Row>
+        </Grid>
+      </div>
     );
   }
 
@@ -389,11 +407,12 @@ class DecisionTree extends Component {
 
     return (
       <div style={diagramStyles}>
+        {this.getPreviewContainer()}
         <Grid celled style={{position: 'absolute'}}>
           <Grid.Column width={4}>
             <Grid>
               <Grid.Row>
-                <Button style= {{zIndex: 1000000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
+                <Button style= {{zIndex: 1000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
                   Close
                 </Button>
               </Grid.Row>
@@ -403,7 +422,6 @@ class DecisionTree extends Component {
             </Grid>
           </Grid.Column>
           <Grid.Column width={12}>
-            {this.getPreviewContainer()}
           </Grid.Column>
         </Grid>
         <DecisionTreeWindow
