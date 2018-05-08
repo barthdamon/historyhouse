@@ -69,7 +69,9 @@ class DecisionTree extends Component {
     let branchIdentifier = inBranch.branch_identifier;
     console.log("Getting branch graph data for : ", branchIdentifier);
     var newBranchGraphConfig = {branch: inBranch, branchIdentifier: branchIdentifier};
-    let branchLength = inBranch.branch_length * TREE_SPACING_UNIT_LENGTH;
+
+    let scale = this.state.treeScale;
+    let branchLength = inBranch.branch_length * TREE_SPACING_UNIT_LENGTH * scale;
     // TODO: history...
 
     // if -1 straight ahead, if 0 45 degrees up, if 1 45 degrees down...
@@ -81,9 +83,9 @@ class DecisionTree extends Component {
     newBranchGraphConfig.branchDisplay = {
       // points are display in an array with x,y sequentially for each point...
       points: [inStartPoint.x, inStartPoint.y, endPoint.x, endPoint.y],
-      lineWidth: inBranch.branch_length * BRANCH_WIDTH_MULTIPLIER,
-      resultNodeWidth: inBranch.branch_length * CHOICE_NODE_RADIUS_MULTIPLIER,
-      timelineNodeWidth: inBranch.branch_length * TIMELINE_NODE_WIDTH_MULTIPLIER
+      lineWidth: inBranch.branch_length * BRANCH_WIDTH_MULTIPLIER * scale,
+      resultNodeWidth: inBranch.branch_length * CHOICE_NODE_RADIUS_MULTIPLIER * scale,
+      timelineNodeWidth: inBranch.branch_length * TIMELINE_NODE_WIDTH_MULTIPLIER * scale
     };
 
     //var graphConfigs = this.state.branchGraphConfigs;
@@ -256,7 +258,8 @@ class DecisionTree extends Component {
 
     const style = {overflow: 'visible'};
     const transformString = 'scale(' + this.state.treeScale + ')';
-    const scalarStyle = {transform: transformString, width: '100%', height:'100%'};
+    //transform: transformString,
+    const scalarStyle = { width: '100%', height:'100%'};
     //console.log("SETTING SCALAR STYLE: " + transformString);
     return (
       <div className={'treeScalar'} style={scalarStyle}>
@@ -267,7 +270,7 @@ class DecisionTree extends Component {
               x={100}
               y={300}
               fill={'blue'}
-              radius={30}
+              radius={30 * this.state.treeScale}
               onClick={() => {
                 console.log("start clicked");
                 this.props.onBranchSelected(this.props.rootExperienceBranch);
