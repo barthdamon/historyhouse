@@ -11,7 +11,8 @@ class DecisionTreeWindow extends Component {
     children: PropTypes.object.isRequired,
     startingOffset: PropTypes.object,
     width: PropTypes.number.isRequired,
-    height: PropTypes.number.isRequired
+    height: PropTypes.number.isRequired,
+    zoom: PropTypes.number.isRequired
   };
 
   constructor(props) {
@@ -19,7 +20,6 @@ class DecisionTreeWindow extends Component {
     this.state = {
       offsetX: this.props.startingOffset.x,
       offsetY: this.props.startingOffset.y,
-      zoom: 1,
       lastDragX: 0,
       lastDragY: 0,
       dragging: false

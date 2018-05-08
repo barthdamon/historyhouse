@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import ReactDOM from 'react-dom';
 import { connect } from 'react-redux';
 
 import Konva from "konva";
@@ -37,8 +38,8 @@ class DecisionTree extends Component {
     this.onSliderChange = this.onSliderChange.bind(this);
     this.onBranchMouseOver = this.onBranchMouseOver.bind(this);
 
-    this.State = {
-      "treeScale": 1
+    this.state = {
+      "treeScale": 0.5
     }
   }
 
@@ -194,10 +195,12 @@ class DecisionTree extends Component {
       return this.getNodesForBranch(config);
     });
 
-    let scaleString = "scale(" + this.State.treeScale + ")";
-
-    const style = {transform: scaleString, overflow: 'visible'};
+    const style = {overflow: 'visible'};
+    const transformString = 'scale(' + this.state.treeScale + ')';
+    const scalarStyle = {transform: transformString, width: '100%', height:'100%'};
+    console.log("SETTING SCALAR STYLE: " + transformString);
     return (
+      <div ref={'treeScalarDiv'} className={'treeScalar'} style={scalarStyle}>
       <Stage className={'treeWindow'} style={style} width={this.props.width} height={this.props.height} overflow='visible'>
         <Layer>
           <Group>
@@ -217,6 +220,7 @@ class DecisionTree extends Component {
           </Group>
         </Layer>
       </Stage>
+      </div>
     );
   }
 
@@ -233,15 +237,16 @@ class DecisionTree extends Component {
         >
           Zoom
         </Header>
-        <Slider vertical min={1} step={1} onChange={this.onSliderChange} defaultValue={20} style={{marginLeft: 15 }} />
+        <Slider vertical min={1} step={1} onChange={this.onSliderChange} defaultValue={100} style={{marginLeft: 15 }} />
       </div>
     );
   }
 
   onSliderChange(value)
   {
-    console.log(value);
-    this.setState({treeScale: value});
+    const newValue = value / 100;
+    console.log(newValue);
+    this.setState({treeScale: newValue});
   }
 
   render() {
@@ -267,6 +272,7 @@ class DecisionTree extends Component {
           </Grid.Row>
         </Grid>
         <DecisionTreeWindow
+          zoom={this.state.treeScale}
           height={this.props.height} 
           width={this.props.width}
           startingOffset={{x: 0, y: 0}}
