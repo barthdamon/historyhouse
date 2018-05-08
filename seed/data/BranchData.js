@@ -7,6 +7,8 @@ let branches = [
 	{
 		branch_identifier: "branch-one",
 		title: "Branch One",
+		preview_description: "The choice is yours: to be or not to be...",
+		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
 		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
@@ -19,6 +21,8 @@ let branches = [
 	{
 		branch_identifier: "branch-two",
 		title: "Branch Two",
+		preview_description: "The choice is yours: to be or not to be...",
+		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
@@ -30,6 +34,8 @@ let branches = [
 	{
 		branch_identifier: "branch-three",
 		title: "Branch Three",
+		preview_description: "The choice is yours: to be or not to be...",
+		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",

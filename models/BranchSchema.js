@@ -15,6 +15,8 @@ var db = require('./../config/db.js');
 var branchSchema = mongoose.Schema({
 	branch_identifier: String,
 	title: String,
+	preview_description: String,
+	preview_image: String,
 	branch_length: Number,
 	experience_identifier: String,
 	description: String,

@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 
 import Konva from "konva";
 import { Stage, Layer, Rect, Line, Circle, Text, Group } from "react-konva";
-import { Button, Menu, Grid, Header } from "semantic-ui-react";
+import { Button, Menu, Grid, Header, Image } from "semantic-ui-react";
 import Slider, { Range } from 'rc-slider';
 
 import 'rc-slider/assets/index.css';
@@ -39,10 +39,14 @@ class DecisionTree extends Component {
     this.onToolTipMouseOver = this.onToolTipMouseOver.bind(this);
     this.onToolTipMouseLeave = this.onToolTipMouseLeave.bind(this);
     this.getToolTipDisplay = this.getToolTipDisplay.bind(this);
+    this.getPreviewContainer = this.getPreviewContainer.bind(this);
+    this.onPreviewItemClicked = this.onPreviewItemClicked.bind(this);
+    this.onPreviewDataSelected = this.onPreviewDataSelected.bind(this);
 
     this.state = {
       "treeScale": 1,
-      "toolTips" : []
+      "toolTips" : [],
+      "selectedPreviewData": null
     }
   }
 
@@ -179,10 +183,7 @@ class DecisionTree extends Component {
           width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
           height={inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2}
           fill={'yellow'}
-          onClick={() => {
-            console.log("result selected");
-            this.props.onResultSelected(result, inBranchGraphConfig.branch);
-          }}
+          onClick={() => {this.onPreviewItemClicked(result)}}
         />
       );
     }
@@ -217,10 +218,7 @@ class DecisionTree extends Component {
             lineCap={'round'}
             lineJoin={'round'}
             tension={1}
-            onClick={() => {
-              console.log("branch selected");
-              this.props.onBranchSelected(inBranchGraphConfig.branch);
-            }}
+            onClick={() => {this.onPreviewItemClicked(inBranchGraphConfig.branch)}}
             onMouseOver={(ref) => {this.onToolTipMouseOver(branchIdentifier, title, toolTipPoint, branchColor)}}
             onMouseLeave={(ref) => {this.onToolTipMouseLeave(branchIdentifier)}}
           />
@@ -232,6 +230,12 @@ class DecisionTree extends Component {
     );
   }
 
+  onPreviewItemClicked(inPreviewData)
+  {
+    // show preview data
+    this.setState({selectedPreviewData: inPreviewData});
+  }
+
   getToolTipDisplay(inToolTip)
   {
     return (
@@ -239,8 +243,8 @@ class DecisionTree extends Component {
         key={inToolTip.identifier} 
         x={inToolTip.centerPoint[0]}
         y={inToolTip.centerPoint[1]}
-        fontSize={30}
-        fill={inToolTip.color}
+        fontSize={24}
+        fill={'white'}
         text={inToolTip.title}
       />
     );
@@ -314,6 +318,60 @@ class DecisionTree extends Component {
     this.setState({treeScale: newValue});
   }
 
+  onPreviewDataSelected()
+  {
+    if (this.props.selectedPreviewData.branch_identifier)
+    {
+      this.props.onBranchSelected(this.props.selectedPreviewData);
+    }
+    else
+    {
+      this.props.onResultSelected(this.props.selectedPreviewData);
+    }
+  }
+
+  getPreviewContainer()
+  {
+    if (!this.state.selectedPreviewData)
+    {
+      return (<div></div>);
+    }
+    return (
+      <Grid style={{position: 'absolute'}}>
+        <Grid.Row>
+          <Image src={this.state.selectedPreviewData.preview_image}/>
+        </Grid.Row>
+        <Grid.Row>
+          <Header 
+            as='h2'
+            textAlign='center'
+            color='black'
+          >
+            {this.state.selectedPreviewData.title}
+          </Header>
+        </Grid.Row>
+        <Grid.Row>
+          <Header 
+            as='h4'
+            textAlign='center'
+            color='black'
+          >
+            {this.state.selectedPreviewData.preview_description}
+          </Header>
+        </Grid.Row>
+        <Grid.Row>
+          <Grid.Column>
+            <Button onClick={this.onPreviewDataSelected}>Play</Button>
+          </Grid.Column>
+          <Grid.Column>
+            <Button onClick={()=> {this.setState({selectedPreviewData: null})}}>Close</Button>
+          </Grid.Column>
+        </Grid.Row>
+      </Grid>
+                  
+    );
+  }
+
   render() {
     var diagramStyles = {
       width: '100%',
@@ -331,15 +389,22 @@ class DecisionTree extends Component {
 
     return (
       <div style={diagramStyles}>
-        <Grid style={{position: 'absolute'}}>
-          <Grid.Row>
-            <Button style= {{zIndex: 1000000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
-              Close
-            </Button>
-          </Grid.Row>
-          <Grid.Row>
-            {this.getTreeMenu()}
-          </Grid.Row>
+        <Grid celled style={{position: 'absolute'}}>
+          <Grid.Column width={4}>
+            <Grid>
+              <Grid.Row>
+                <Button style= {{zIndex: 1000000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
+                  Close
+                </Button>
+              </Grid.Row>
+              <Grid.Row>
+                {this.getTreeMenu()}
+              </Grid.Row>
+            </Grid>
+          </Grid.Column>
+          <Grid.Column width={12}>
+            {this.getPreviewContainer()}
+          </Grid.Column>
         </Grid>
         <DecisionTreeWindow
           zoom={this.state.treeScale}
