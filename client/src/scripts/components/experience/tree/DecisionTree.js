@@ -36,8 +36,8 @@ class DecisionTree extends Component {
     this.getStage = this.getStage.bind(this);
     this.getTreeMenu = this.getTreeMenu.bind(this);
     this.onSliderChange = this.onSliderChange.bind(this);
-    this.onBranchMouseOver = this.onBranchMouseOver.bind(this);
-    this.onBranchMouseLeave = this.onBranchMouseLeave.bind(this);
+    this.onToolTipMouseOver = this.onToolTipMouseOver.bind(this);
+    this.onToolTipMouseLeave = this.onToolTipMouseLeave.bind(this);
     this.getToolTipDisplay = this.getToolTipDisplay.bind(this);
 
     this.state = {
@@ -115,13 +115,13 @@ class DecisionTree extends Component {
     return bContainsBranch;
   }
 
-  onBranchMouseLeave(e, branch)
+  onToolTipMouseLeave(inIdentifier)
   {
     console.log("mouse leave");
     let toolTips = this.state.toolTips;
     var indicesToRemove = [];
     toolTips.forEach((toolTip, index) => {
-      if (toolTip.branch.branch_identifier == branch.branch_identifier)
+      if (toolTip.identifier == inIdentifier)
       {
         indicesToRemove.push(index);
       }
@@ -134,16 +134,16 @@ class DecisionTree extends Component {
     this.setState({toolTips: toolTips});
   }
 
-
-  onBranchMouseOver(e, branch)
+  onToolTipMouseOver(inIdentifier, inTitle, inCenterPoint, inColor)
   {
     // console.log(JSON.stringify(e));'
-    let branchId = e.target.attrs.id;
-    let branchPoints = e.target.attrs.points;
+    // let branchId = e.target.attrs.id;
+    // let branchPoints = e.target.attrs.points;
     let newToolTip = {
-      branchId: branchId,
-      branchPoints: branchPoints,
-      branch: branch
+      identifier: inIdentifier,
+      centerPoint: inCenterPoint,
+      color: inColor,
+      title: inTitle
     }
 
     let toolTips = this.state.toolTips;
@@ -197,10 +197,16 @@ class DecisionTree extends Component {
   {
     console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
     let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
+    let branchIdentifier = inBranchGraphConfig.branch.branch_identifier;
+    let toolTipX = (inBranchGraphConfig.branchDisplay.points[0] + inBranchGraphConfig.branchDisplay.points[2]) / 2;
+    let toolTipY = (inBranchGraphConfig.branchDisplay.points[1] + inBranchGraphConfig.branchDisplay.points[3]) / 2;
+    let toolTipPoint = [toolTipX, toolTipY];
+    let title = inBranchGraphConfig.branch.title;
+
     return (
       <Group key={inBranchGraphConfig.branch.branch_identifier}>
         <Group
-          onMouseOver={(ref) => {this.onBranchMouseOver(ref, inBranchGraphConfig.branch)}}>
+          >
           <Line
             // id={inBranchGraphConfig.branch.branch_identifier}
             points={inBranchGraphConfig.branchDisplay.points}
@@ -213,9 +219,8 @@ class DecisionTree extends Component {
               console.log("branch selected");
               this.props.onBranchSelected(inBranchGraphConfig.branch);
             }}
-            onMouseMove={()=> {}}
-            //onMouseOver={this.onBranchMouseOver}
-            onMouseLeave={(ref) => {this.onBranchMouseLeave(ref, inBranchGraphConfig.branch)}}
+            onMouseOver={(ref) => {this.onToolTipMouseOver(branchIdentifier, title, toolTipPoint, branchColor)}}
+            onMouseLeave={(ref) => {this.onToolTipMouseLeave(branchIdentifier)}}
           />
         </Group>
         <Group>
@@ -227,16 +232,14 @@ class DecisionTree extends Component {
 
   getToolTipDisplay(inToolTip)
   {
-    let toolTipX = (inToolTip.branchPoints[0] + inToolTip.branchPoints[2]) / 2;
-    let toolTipY = (inToolTip.branchPoints[1] + inToolTip.branchPoints[3]) / 2;
     return (
       <Text
-        key={inToolTip.branch.branch_identifier} 
-        x={toolTipX}
-        y={toolTipY}
+        key={inToolTip.identifier} 
+        x={inToolTip.centerPoint[0]}
+        y={inToolTip.centerPoint[1]}
         fontSize={30}
-        fill={'white'}
-        text={inToolTip.branch.title}
+        fill={inToolTip.color}
+        text={inToolTip.title}
       />
     );
   }
