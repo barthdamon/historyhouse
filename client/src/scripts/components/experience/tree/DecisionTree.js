@@ -37,9 +37,12 @@ class DecisionTree extends Component {
     this.getTreeMenu = this.getTreeMenu.bind(this);
     this.onSliderChange = this.onSliderChange.bind(this);
     this.onBranchMouseOver = this.onBranchMouseOver.bind(this);
+    this.onBranchMouseLeave = this.onBranchMouseLeave.bind(this);
+    this.getToolTipDisplay = this.getToolTipDisplay.bind(this);
 
     this.state = {
-      "treeScale": 0.5
+      "treeScale": 1,
+      "toolTips" : []
     }
   }
 
@@ -112,10 +115,41 @@ class DecisionTree extends Component {
     return bContainsBranch;
   }
 
-
-  onBranchMouseOver()
+  onBranchMouseLeave(e, branch)
   {
-    console.log("mouse over");
+    console.log("mouse leave");
+    let toolTips = this.state.toolTips;
+    var indicesToRemove = [];
+    toolTips.forEach((toolTip, index) => {
+      if (toolTip.branch.branch_identifier == branch.branch_identifier)
+      {
+        indicesToRemove.push(index);
+      }
+    });
+
+    indicesToRemove.forEach(index => {
+      toolTips.splice(index, 1);
+    });
+
+    this.setState({toolTips: toolTips});
+  }
+
+
+  onBranchMouseOver(e, branch)
+  {
+    // console.log(JSON.stringify(e));'
+    let branchId = e.target.attrs.id;
+    let branchPoints = e.target.attrs.points;
+    let newToolTip = {
+      branchId: branchId,
+      branchPoints: branchPoints,
+      branch: branch
+    }
+
+    let toolTips = this.state.toolTips;
+    toolTips.push(newToolTip);
+
+    this.setState({toolTips: toolTips});
   }
 
 
@@ -165,8 +199,10 @@ class DecisionTree extends Component {
     let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
     return (
       <Group key={inBranchGraphConfig.branch.branch_identifier}>
-        <Group>
+        <Group
+          onMouseOver={(ref) => {this.onBranchMouseOver(ref, inBranchGraphConfig.branch)}}>
           <Line
+            // id={inBranchGraphConfig.branch.branch_identifier}
             points={inBranchGraphConfig.branchDisplay.points}
             stroke={branchColor}
             strokeWidth={inBranchGraphConfig.branchDisplay.lineWidth}
@@ -178,8 +214,8 @@ class DecisionTree extends Component {
               this.props.onBranchSelected(inBranchGraphConfig.branch);
             }}
             onMouseMove={()=> {}}
-            onMouseOver={()=> {}}
-            onMouseLeave={this.onBranchMouseOver}
+            //onMouseOver={this.onBranchMouseOver}
+            onMouseLeave={(ref) => {this.onBranchMouseLeave(ref, inBranchGraphConfig.branch)}}
           />
         </Group>
         <Group>
@@ -189,18 +225,38 @@ class DecisionTree extends Component {
     );
   }
 
+  getToolTipDisplay(inToolTip)
+  {
+    let toolTipX = (inToolTip.branchPoints[0] + inToolTip.branchPoints[2]) / 2;
+    let toolTipY = (inToolTip.branchPoints[1] + inToolTip.branchPoints[3]) / 2;
+    return (
+      <Text
+        key={inToolTip.branch.branch_identifier} 
+        x={toolTipX}
+        y={toolTipY}
+        fontSize={30}
+        fill={'white'}
+        text={inToolTip.branch.title}
+      />
+    );
+  }
+
   getStage()
   {
     let branchNodes = this.branchGraphConfigs.map(config => {
       return this.getNodesForBranch(config);
     });
 
+    let toolTips = this.state.toolTips.map(toolTip => {
+      return this.getToolTipDisplay(toolTip);
+    })
+
     const style = {overflow: 'visible'};
     const transformString = 'scale(' + this.state.treeScale + ')';
     const scalarStyle = {transform: transformString, width: '100%', height:'100%'};
-    console.log("SETTING SCALAR STYLE: " + transformString);
+    //console.log("SETTING SCALAR STYLE: " + transformString);
     return (
-      <div ref={'treeScalarDiv'} className={'treeScalar'} style={scalarStyle}>
+      <div className={'treeScalar'} style={scalarStyle}>
       <Stage className={'treeWindow'} style={style} width={this.props.width} height={this.props.height} overflow='visible'>
         <Layer>
           <Group>
@@ -217,6 +273,9 @@ class DecisionTree extends Component {
           </Group>
           <Group>
             {branchNodes}
+          </Group>
+          <Group>
+            {toolTips}
           </Group>
         </Layer>
       </Stage>
@@ -245,7 +304,7 @@ class DecisionTree extends Component {
   onSliderChange(value)
   {
     const newValue = value / 100;
-    console.log(newValue);
+    //console.log(newValue);
     this.setState({treeScale: newValue});
   }
 
@@ -253,6 +312,11 @@ class DecisionTree extends Component {
     var diagramStyles = {
       width: '100%',
       height: '100%'
+    }
+
+    if (!this.props.bDecisionTreeActive)
+    {
+      return (<div></div>);
     }
 
 // Scale this guy to the current branch x scale, then let users scroll around on their own and scale
@@ -289,6 +353,7 @@ function mapStateToProps(state) {
     rootExperienceBranch: state.reducer.rootExperienceBranch,
     experienceData: state.reducer.selectedExperienceData,
     currentBranch: state.reducer.currentBranch,
+    bDecisionTreeActive: state.reducer.bDecisionTreeActive,
 //    userHistory: PropTypes.object,
 
     selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
