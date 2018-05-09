@@ -18,8 +18,8 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(cors);
 
-if (process.env.NODE_ENV != 'development') {
-  app.use(express.static(__dirname + 'client/build'));
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static('client/build'));
 }
 
 //Mark: Socket
