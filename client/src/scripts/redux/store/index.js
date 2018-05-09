@@ -7,7 +7,7 @@ import ReduxQuerySync from 'redux-query-sync'
 let finalCreateStore = compose(
 	applyMiddleware(
 		thunkMiddleware,
-		logger
+//		logger
 	),
 	window.devToolsExtension ? window.devToolsExtension() : f => f
 )(createStore);
