@@ -6,6 +6,24 @@ import getAvailableOptions from './getOptions';
 
 let reducer = (state = {}, action) => {
 	switch (action.type) {
+		case 'RESET_SELECTED_EXPERIENCE':
+		    return Object.assign({}, state, {
+      		primaryVideoProgressPercentage: 0,
+      		primaryVideoElapsed: 0,
+      		bIsExperiencePaused: false,
+      		bDecisionTreeActive: false,
+      		result: null,
+      		currentAvailableChoices: [],
+				currentAvailableMediaOptions: [],
+	      	selectedExperience: null,
+	      	selectedExperienceData: null,
+	      	rootExperienceBranch: null,
+	      	currentBranch: null,
+	      	currentChoices: [],
+	      	currentMediaOptions: [],
+	      	nextPotentialBranches: []
+   		})
+		   break;
 		case 'EXPERIENCE_LOADED':
 
 			let experience = action.selectedExperience;

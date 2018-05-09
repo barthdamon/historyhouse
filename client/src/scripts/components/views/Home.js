@@ -19,6 +19,7 @@ class Home extends Component {
 
 	componentDidMount() {
 		this.props.getExperiences();
+    this.props.resetSelectedExperience();
   }
 
   getHomeView()
@@ -60,7 +61,8 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
   return {
-    getExperiences: () => {dispatch(actions.getExperiences())}
+    getExperiences: () => {dispatch(actions.getExperiences())},
+    resetSelectedExperience: () => {dispatch(actions.resetSelectedExperience())}
   };
 }
 

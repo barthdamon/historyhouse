@@ -177,6 +177,15 @@ let actions = {
 	},
 
 // LOADING EXPERIENCES
+	resetSelectedExperience: () => {
+		return dispatch => {
+			dispatch({
+				type: 'RESET_SELECTED_EXPERIENCE'
+			});
+		}
+	},
+
+
 	loadExperience: (inSelectedExperienceIdentifier) => {
 		return dispatch => {
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner

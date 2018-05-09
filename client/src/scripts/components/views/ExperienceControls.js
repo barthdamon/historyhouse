@@ -107,7 +107,7 @@ class ExperienceControls extends Component {
 	if (!this.state.bControlsVisible)
 	{
 		return (
-			<div style={{width:width, height:height, zIndex: 1000}} onMouseMove={this.onMouseMove}>
+			<div style={{width:width, height:height, zIndex: 1000}} onMouseMove={this.onMouseMove} onClick={this.onMouseMove}>
 				<Grid celled style={{width: width, height: height, margin: '0px', zIndex: 1000}}>
 					<Grid.Column width={16} style={{height: height, zIndex: 1000}}>
 					</Grid.Column>
