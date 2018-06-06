@@ -43,11 +43,11 @@ class PlayerWindow extends Component {
     }
     // end black death hack
 
-    if (this.player && this.player.getInternalPlayer())
-    {
-      console.log("FORCE PLAY");
-      this.player.getInternalPlayer().play();
-    }
+    // if (this.player && this.player.getInternalPlayer())
+    // {
+    //   console.log("FORCE PLAY");
+    //   this.player.getInternalPlayer().play();
+    // }
   }
 
   componentDidUpdate(prevProps, prevState, snapshot)
@@ -89,7 +89,7 @@ class PlayerWindow extends Component {
       //   this.player.getInternalPlayer().setCurrentTime(41);
       // }
       this.props.onPrimaryProgress(p.playedSeconds);
-      if (this.player.getInternalPlayer())
+      if (this.player.getInternalPlayer() && this.getShouldPlay())
       {
         this.player.getInternalPlayer().play();
       }
