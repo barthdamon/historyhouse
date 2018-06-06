@@ -14,12 +14,14 @@ class Timeline extends Component {
 
 	constructor(props) {
 		super(props);
-//		this.getResultHeader = this.getResultHeader.bind(this);
+		this.url = "https://s3-us-west-1.amazonaws.com/historyhouse/audio/Maria-theresia-von-paradis-sicilienne.mp3";
+    	this.audio = new Audio(this.url);
 	}
 
 	componentDidMount() {
 		//console.log(this.props.result);
 		window.loadTimeline(this.props.result);
+		this.audio.play();
   	}
 
   	// getResultHeader() {
