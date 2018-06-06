@@ -24,6 +24,10 @@ class Timeline extends Component {
 		this.audio.play();
   	}
 
+  	componentWillUnmount() {
+  		this.audio.pause();
+  	}
+
   	// getResultHeader() {
   	// 	if (this.props.result.title.b_is_reality)
   	// 	{
