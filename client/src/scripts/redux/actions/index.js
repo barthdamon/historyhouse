@@ -121,12 +121,15 @@ let actions = {
 		}
 	},
 
-	resultSelected: (inResult, inBranch) => {
+	resultSelected: (inResult) => {
 		return (dispatch, getState) => {
 			dispatch(actions.toggleDecisionTree(false));
 			let experienceIdentifier = getState().reducer.selectedExperience.experience_identifier;
+			let branchIdentifier = getState().reducer.currentBranch.branch_identifier;
+			// loop through all the branches and find out which one was the one that got there...?
+
 			dispatch(
-				actions.experienceResultAcquired(experienceIdentifier, inBranch.branch_identifier, inResult.result_identifier)
+				actions.experienceResultAcquired(experienceIdentifier, branchIdentifier, inResult.result_identifier)
 			);
 		}
 	},

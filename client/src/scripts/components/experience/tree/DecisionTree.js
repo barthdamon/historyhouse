@@ -233,6 +233,7 @@ class DecisionTree extends Component {
   onPreviewItemClicked(inPreviewData)
   {
     // show preview data
+    //console.log("Setting preview data: " + JSON.stringify(inPreviewData));
     this.setState({selectedPreviewData: inPreviewData});
   }
 
@@ -322,11 +323,11 @@ class DecisionTree extends Component {
   {
     if (this.state.selectedPreviewData.branch_identifier)
     {
-      this.props.onBranchSelected(this.props.selectedPreviewData);
+      this.props.onBranchSelected(this.state.selectedPreviewData);
     }
     else
     {
-      this.props.onResultSelected(this.props.selectedPreviewData);
+      this.props.onResultSelected(this.state.selectedPreviewData);
     }
   }
 
@@ -461,7 +462,7 @@ function mapDispatchToProps(dispatch) {
   return {
     closeDecisionTree: () => {dispatch(actions.toggleDecisionTree(false))},
     onBranchSelected: (branch) => {dispatch(actions.branchSelected(branch))},
-    onResultSelected: (result, branch) => {dispatch(actions.resultSelected(result, branch))},
+    onResultSelected: (result) => {dispatch(actions.resultSelected(result))},
   };
 }
 
