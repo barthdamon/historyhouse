@@ -26,6 +26,11 @@ class ExperienceControls extends Component {
 		};
 	}
 
+	componentWillUnmount()
+	{
+		clearInterval(this.intervalId);
+	}
+
 	togglePaused()
 	{
 		console.log("Toggling experience paused");

@@ -18,6 +18,11 @@ import BackgroundPlayer from './BackgroundPlayer';
   - Loading videos in background make primary video too slow to stream...
 */
 
+const defaultBranchData = {
+  "branch_identifier" : "placeholder_branch",
+  "video_url" : "https://vimeo.com/87110435"
+};
+
 class RMHPlayer extends Component {
 
   static propTypes = {
@@ -57,13 +62,18 @@ class RMHPlayer extends Component {
 
   getPlayerWindow(inPlayerIndex, inWindowBranches)
   {
-    const branch = inWindowBranches[inPlayerIndex];
-    var isPrimaryPlayer = inWindowBranches[inPlayerIndex].branch_identifier == this.props.currentBranch.branch_identifier;
-    if (isPrimaryPlayer)
+    var branch = inWindowBranches[inPlayerIndex];
+    if (inWindowBranches[inPlayerIndex] === void 0)
     {
-      console.log("Player "+ inPlayerIndex + "is primary!");
-      console.log("New primary player for: " + branch.branch_identifier);
+      branch = defaultBranchData;
     }
+
+    const isPrimaryPlayer = branch.branch_identifier == this.props.currentBranch.branch_identifier;
+    // if (isPrimaryPlayer)
+    // {
+    //   console.log("Player "+ inPlayerIndex + "is primary!");
+    //   console.log("New primary player for: " + branch.branch_identifier);
+    // }
     //console.log("Making player window for: " + branch.branch_identifier);
     return (
       <PlayerWindow
@@ -157,10 +167,7 @@ class RMHPlayer extends Component {
     //   }
     // }
 
-    let defaultBranchData = {
-      "branch_identifier" : "placeholder_branch",
-      "video_url" : "https://vimeo.com/87110435"
-    };
+
     var windowBranches = [defaultBranchData,defaultBranchData,defaultBranchData];
 
 
