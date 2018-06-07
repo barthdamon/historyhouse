@@ -11,7 +11,7 @@ import getNextDataForBranch from '../reducers/branchData';
 let finalCreateStore = compose(
 	applyMiddleware(
 		thunkMiddleware,
-//		logger
+		logger
 	),
 	window.devToolsExtension ? window.devToolsExtension() : f => f
 )(createStore);

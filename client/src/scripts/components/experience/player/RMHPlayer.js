@@ -42,23 +42,43 @@ class RMHPlayer extends Component {
     this.players = [{}, {}, {}];
     this.getBranchesForEachWindow = this.getBranchesForEachWindow.bind(this);
     this.getBackgroundPlayerSource = this.getBackgroundPlayerSource.bind(this);
+
+    // this.state = {
+    //   "playingLoadedBranch": false
+    // }
+  }
+
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+
+
+    // this.setState({"playingLoadedBranch": playingLoadedBranch});
   }
 
   getPlayerWindow(inPlayerIndex, inWindowBranches)
   {
+    const branch = inWindowBranches[inPlayerIndex];
+    var isPrimaryPlayer = inWindowBranches[inPlayerIndex].branch_identifier == this.props.currentBranch.branch_identifier;
+    if (isPrimaryPlayer)
+    {
+      console.log("Player "+ inPlayerIndex + "is primary!");
+      console.log("New primary player for: " + branch.branch_identifier);
+    }
+    console.log("Making player window for: " + branch.branch_identifier);
     return (
       <PlayerWindow
         key = {inPlayerIndex}
         ref = {player => {
           if (player)
           {
+            console.log("Storing ref in player " + inPlayerIndex + " for " + branch.branch_identifier);
             this.players[inPlayerIndex] = player;
           }
         }}
         playerHeight={this.props.playerHeight}
         playerWidth={this.props.playerWidth}
-        branchIdentifier={inWindowBranches[inPlayerIndex].branch_identifier}
-        src={inWindowBranches[inPlayerIndex].video_url} 
+        branchIdentifier={branch.branch_identifier}
+        src={branch.video_url} 
         loop={false} 
         playerDelegate={this}
         onPrimaryProgress={this.props.onUpdate.bind(this)}
@@ -66,7 +86,7 @@ class RMHPlayer extends Component {
         onPrimaryFinished={this.props.onFinished.bind(this)}
         bBackgroundPlayerActive={this.props.selectedMediaOption != null}
         bIsExperiencePaused={this.props.bIsExperiencePaused}
-        bIsPrimaryPlayer={inWindowBranches[inPlayerIndex].branch_identifier == this.props.currentBranch.branch_identifier}
+        bIsPrimaryPlayer={isPrimaryPlayer}
       />
     )
   }
@@ -128,31 +148,43 @@ class RMHPlayer extends Component {
 
   getBranchesForEachWindow()
   {
-    // index is the # of the window out of the three... Assumes their index in player references will stay the same...
-    if (!this.players[0].props)
-    {
-      // no players spawned yet, set to whatever we want them to be...
-      var defaultBranches = [this.props.currentBranch];
-      Array.prototype.push.apply(defaultBranches, this.props.nextPotentialBranches);
-      return defaultBranches;
-    }
 
     var playerReferences = this.players;
+    for (const [index, player] of playerReferences.entries()) {
+      if (player.props)
+      {
+        console.log("Have player reference: " + player.props.branchIdentifier);
+      }
+    }
+
     let defaultBranchData = {
       "branch_identifier" : "placeholder_branch",
       "video_url" : "https://vimeo.com/87110435"
     };
     var windowBranches = [defaultBranchData,defaultBranchData,defaultBranchData];
 
-    // go through all branches and if the current branch or next branch
 
+    // index is the # of the window out of the three... Assumes their index in player references will stay the same...
+    if (!this.players[0].props)
+    {
+      // no players spawned yet, set to whatever we want them to be...
+      var defaultBranches = [this.props.currentBranch];
+      Array.prototype.push.apply(defaultBranches, this.props.nextPotentialBranches);
+      defaultBranches.forEach(branch => {
+        console.log("DEFAULT BRANCH: " + branch.branch_identifier);
+      })
+      return defaultBranches;
+    }
+
+    // go through all branches and if the current branch or next branch
     var bHaveCurrentBranch = false;
     for (const [index, player] of playerReferences.entries()) {
+      console.log("Determining preloaded branch: " + player.props.branchIdentifier);
       if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
       {
         windowBranches[index] = this.props.currentBranch;
         bHaveCurrentBranch = true;
-        console.log("Using preset branch: " + this.props.currentBranch.branchIdentifier);
+        console.log("Using preloaded: " + this.props.currentBranch.branch_identifier);
         break;
       }
     }
@@ -160,23 +192,24 @@ class RMHPlayer extends Component {
     if (!bHaveCurrentBranch)
     {
       console.log("Doesn't have current branch, setting window branch: " + this.props.currentBranch);
-      var restartBranches = [this.props.currentBranch];
-      Array.prototype.push.apply(restartBranches, this.props.nextPotentialBranches);
-      while (restartBranches.Length <= 3)
-      {
-        restartBranches.push(defaultBranchData);
-      }
-
+      var restartBranches = windowBranches;
+      restartBranches[0] = this.props.currentBranch;
+      var playerIndex = 1;
+      this.props.nextPotentialBranches.forEach(branch=> {
+        restartBranches[playerIndex] = branch;
+        ++playerIndex;
+      });
       return restartBranches;
     }
 
-    // now we need a branch for the other window slots
+    var takenPlayerIndexes = [];
     this.props.nextPotentialBranches.forEach(branch => {
       // Assumes there will be enough empty players for the additional branches (only ever two)
       for (const [index, player] of playerReferences.entries()) {
-        if (player.props.branchIdentifier != this.props.currentBranch.branch_identifier)
+        if (player.props.branchIdentifier != this.props.currentBranch.branch_identifier && !takenPlayerIndexes.includes(index))
         {
-          console.log("Setting other branch: " + branch.branchIdentifier);
+          takenPlayerIndexes.push(index);
+          console.log("Setting other branch: " + branch.branch_identifier + " on index: " + index);
           windowBranches[index] = branch;
           break;
         }

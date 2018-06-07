@@ -1,6 +1,6 @@
 let getNextDataForBranch = (currentBranch, experienceData) => {
-	var currentMediaOptions = [];
 
+	var currentMediaOptions = [];
 	var currentChoices = [];
 	var nextPotentialBranches = [];
 
@@ -32,12 +32,13 @@ let getNextDataForBranch = (currentBranch, experienceData) => {
 		}
 	});
 
+	//console.log("PUSHING NEXT BRANCHES for " + currentBranch.branch_identifier);
 	currentChoices.forEach(choice => {
 	let nextBranch = experienceData.branches[choice.selected_branch_identifier];
 		if (nextBranch)
 		{
 			nextPotentialBranches.push(nextBranch);
-			//console.log("PUSHING NEXT BRANCH");
+			//console.log("A NEXT BRANCH: " + nextBranch.branch_identifier);
 		}
 		else
 		{

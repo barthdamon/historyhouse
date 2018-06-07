@@ -34,27 +34,31 @@ class PlayerWindow extends Component {
 
   componentDidMount()
   {
-    // HACK to prevent black death!
+    //HACK to prevent black death!
     if (this.skippedSourceUpdate)
     {
       this.skippedSourceUpdate = false;
       this.sourceToShow = this.props.src;
       this.forceUpdate();
     }
-    // end black death hack
+    else
+    {
+      this.sourceToShow = this.props.src;
+    }
+    //end black death hack
 
-    // if (this.player && this.player.getInternalPlayer())
-    // {
-    //   console.log("FORCE PLAY");
-    //   this.player.getInternalPlayer().play();
-    // }
+    if (this.props.bIsPrimaryPlayer)
+    {
+      console.log("Primary player playing: " + this.props.src);
+    }
   }
+
+
 
   componentDidUpdate(prevProps, prevState, snapshot)
   {
     if (prevProps.bBackgroundPlayerActive 
         || this.props.bBackgroundPlayerActive 
-        || prevProps.bIsExperiencePaused 
         || this.props.bIsExperiencePaused
         || prevProps.playerWidth !== this.props.playerWidth
         )
@@ -155,7 +159,7 @@ class PlayerWindow extends Component {
         controls={false}
         width={widthString}
         height={heightString}
-        url={this.sourceToShow}
+        url={this.props.src}
         playing={this.getShouldPlay()}
         loop={this.props.loop}
         playbackRate={1}
