@@ -29,22 +29,22 @@ class PlayerWindow extends Component {
 
   componentWillMount()
   {
-    this.sourceToShow = this.props.src;
+    //this.previousSource = null;
   }
 
   componentDidMount()
   {
     //HACK to prevent black death!
-    if (this.skippedSourceUpdate)
-    {
-      this.skippedSourceUpdate = false;
-      this.sourceToShow = this.props.src;
-      this.forceUpdate();
-    }
-    else
-    {
-      this.sourceToShow = this.props.src;
-    }
+    // if (this.previousSource)
+    // {
+    //   this.previousSource = null;
+    //   this.sourceToShow = this.props.src;
+    //   this.forceUpdate();
+    // }
+    // else
+    // {
+    //   this.sourceToShow = this.props.src;
+    // }
     //end black death hack
 
     if (this.props.bIsPrimaryPlayer)
@@ -53,51 +53,30 @@ class PlayerWindow extends Component {
     }
   }
 
-
-
-  componentDidUpdate(prevProps, prevState, snapshot)
-  {
-    if (prevProps.bBackgroundPlayerActive 
-        || this.props.bBackgroundPlayerActive 
-        || this.props.bIsExperiencePaused
-        || prevProps.playerWidth !== this.props.playerWidth
-        )
+  shouldComponentUpdate(nextProps, nextState) {
+    // Black death hack
+    if (this.props.bIsPrimaryPlayer && !nextProps.bIsPrimaryPlayer)
     {
-      return;
+      return false;
     }
+    // End black death hack
 
-    // HACK to prevent black death!
-    if (prevProps.bIsPrimaryPlayer && !this.props.bIsPrimaryPlayer)
-    {
-      this.skippedSourceUpdate = true;
-    }
-    else
-    {
-      this.sourceToShow = this.props.src;
-    }
-    // end black death hack
-
-    if (this.props.bIsPrimaryPlayer && !prevProps.bIsPrimaryPlayer && this.player.getInternalPlayer())
-    {
-      console.log("New Primary Player: " + this.props.branchIdentifier);
-      this.player.getInternalPlayer().setCurrentTime(0);
-    }
+    return true;
   }
 
   onProgress(p)
   {
     if (this.props.bIsPrimaryPlayer)
     {
-      // if (p.playedSeconds < 40)
-      // {
-      //   console.log("speeidng things up!");
-      //   this.player.getInternalPlayer().setCurrentTime(41);
-      // }
       this.props.onPrimaryProgress(p.playedSeconds);
       if (this.player.getInternalPlayer() && this.getShouldPlay())
       {
         this.player.getInternalPlayer().play();
       }
+    }
+    else
+    {
+      this.player.getInternalPlayer().setCurrentTime(0);
     }
   }
 
@@ -142,6 +121,8 @@ class PlayerWindow extends Component {
 
     let widthString = this.props.playerWidth + 'px';
     let heightString = this.props.playerHeight + 'px';
+
+    //let source = this.props.src
 
     return (
       <div className='player-wrapper' style={playerStyle}>
