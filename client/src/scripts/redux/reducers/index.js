@@ -32,8 +32,8 @@ let reducer = (state = {}, action) => {
 			let currentBranch = experienceData.branches[experience.starting_branch_identifier];
 			let nextDataForBranch = getNextDataForBranch(currentBranch, experienceData);
 
-			console.log("next data for banch: " + nextDataForBranch);
-			console.log("next choices for banch: " + nextDataForBranch.currentChoices);
+			//console.log("next data for banch: " + nextDataForBranch);
+			//console.log("next choices for banch: " + nextDataForBranch.currentChoices);
       	return Object.assign({}, state, {
       		primaryVideoProgressPercentage: 0,
       		primaryVideoElapsed: 0,
@@ -92,17 +92,17 @@ let reducer = (state = {}, action) => {
 			let elapsed = action.primaryVideoElapsed;
 
 			var progress = 0;
-			console.log("Primary duration: " + state.primaryVideoDuration);
+			//console.log("Primary duration: " + state.primaryVideoDuration);
 			if (state.primaryVideoDuration)
 			{
 				progress = elapsed / state.primaryVideoDuration;
 			}
-			console.log("Primary video progress: " + progress);
+			//console.log("Primary video progress: " + progress);
 
 			let availableChoices = getAvailableOptions(state.currentChoices, elapsed);
 			let availableMediaOptions = getAvailableOptions(state.currentMediaOptions, elapsed);
 
-			console.log("available media options: " + availableMediaOptions);
+			//console.log("available media options: " + availableMediaOptions);
 			return Object.assign({}, state, {
 				primaryVideoProgressPercentage: progress,
 	      	primaryVideoElapsed: elapsed,
@@ -127,7 +127,7 @@ let reducer = (state = {}, action) => {
 			break;
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
-
+			console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
 			return Object.assign({}, state, {
 				currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],

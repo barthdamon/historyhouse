@@ -18,7 +18,7 @@ let getNextDataForBranch = (currentBranch, experienceData) => {
 	});
 
 
-	console.log("Current branch: " + currentBranch.branch_identifier);
+	//console.log("Getting next data for branch: " + currentBranch.branch_identifier);
 	currentBranch.choice_identifiers.forEach(choiceIdentifier => {
 		let choice = experienceData.choices[choiceIdentifier];
 		if (choice)

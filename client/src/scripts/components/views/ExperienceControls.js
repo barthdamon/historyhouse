@@ -44,7 +44,7 @@ class ExperienceControls extends Component {
 
 	onMouseMove(event)
 	{
-		console.log("ON MOUSE MOVE!");
+		//console.log("ON MOUSE MOVE!");
 		if (!this.state.bControlsVisible)
 		{
 			this.setState({

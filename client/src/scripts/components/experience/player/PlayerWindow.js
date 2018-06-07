@@ -75,6 +75,7 @@ class PlayerWindow extends Component {
 
     if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
+      console.log("New Primary Player: " + this.props.branchIdentifier);
       this.player.getInternalPlayer().setCurrentTime(0);
     }
   }
@@ -163,14 +164,14 @@ class PlayerWindow extends Component {
         volume={1}
        // muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
         muted={true}
-        onReady={() => console.log('onReady')}
-        onStart={() => console.log('onStart')}
-        onPlay={() => console.log('onPlay')}
-        onPause={() => console.log('onPause')}
-        onBuffer={() => console.log('onBuffer')}
-        onSeek={e => console.log('onSeek', e)}
+        // onReady={() => console.log('onReady')}
+        // onStart={() => console.log('onStart')}
+        // onPlay={() => console.log('onPlay')}
+        // onPause={() => console.log('onPause')}
+        // onBuffer={() => console.log('onBuffer')}
+        // onSeek={e => console.log('onSeek', e)}
         onEnded={this.onFinished.bind(this)}
-        onError={e => console.log('onError', e)}
+ //       onError={e => console.log('onError', e)}
         onProgress={this.onProgress.bind(this)}
         onDuration={this.onDuration.bind(this)}
         />

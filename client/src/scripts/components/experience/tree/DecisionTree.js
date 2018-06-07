@@ -71,7 +71,7 @@ class DecisionTree extends Component {
   getBranchGraphData(inBranch, inStartPoint, nextBranchIndex, inBranchConfigs)
   {
     let branchIdentifier = inBranch.branch_identifier;
-    console.log("Getting branch graph data for : ", branchIdentifier);
+    //console.log("Getting branch graph data for : ", branchIdentifier);
     var newBranchGraphConfig = {branch: inBranch, branchIdentifier: branchIdentifier};
 
     let scale = this.state.treeScale;
@@ -123,7 +123,7 @@ class DecisionTree extends Component {
 
   onToolTipMouseLeave(inIdentifier)
   {
-    console.log("mouse leave");
+    //console.log("mouse leave");
     let toolTips = this.state.toolTips;
     var indicesToRemove = [];
     toolTips.forEach((toolTip, index) => {
@@ -198,7 +198,7 @@ class DecisionTree extends Component {
 
   getNodesForBranch(inBranchGraphConfig)
   {
-    console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
+    //console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
     let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
     let branchIdentifier = inBranchGraphConfig.branch.branch_identifier;
     let toolTipX = (inBranchGraphConfig.branchDisplay.points[0] + inBranchGraphConfig.branchDisplay.points[2]) / 2;
@@ -277,7 +277,7 @@ class DecisionTree extends Component {
               fill={'blue'}
               radius={30 * this.state.treeScale}
               onClick={() => {
-                console.log("start clicked");
+                //console.log("start clicked");
                 this.props.onBranchSelected(this.props.rootExperienceBranch);
               }}
             />

@@ -97,7 +97,7 @@ class RMHPlayer extends Component {
               if (player)
               {
                 this.backgroundPlayer = player;
-                console.log("New background player: " + player);
+                //console.log("New background player: " + player);
               }
             }}
             src={this.getBackgroundPlayerSource()} 
@@ -142,12 +142,19 @@ class RMHPlayer extends Component {
       "video_url" : "https://vimeo.com/87110435"
     };
     var windowBranches = [defaultBranchData,defaultBranchData,defaultBranchData];
+    var bHaveCurrentBranch = false;
     for (const [index, player] of playerReferences.entries()) {
       if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
       {
         windowBranches[index] = this.props.currentBranch;
+        bHaveCurrentBranch = true;
         break;
       }
+    }
+
+    if (!bHaveCurrentBranch)
+    {
+      windowBranches[0] = this.props.currentBranch;
     }
 
     // now we need a branch for the other window slots

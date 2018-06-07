@@ -6,43 +6,42 @@ let app = express();
 let branches = [
 	{
 		branch_identifier: "branch-one",
-		title: "Branch One",
-		preview_description: "The choice is yours: to be or not to be...",
-		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
+		title: "Missiles Found",
+		preview_description: "The Joint Chiefs explain why the United States has to act.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/cabinet.jpg",
 		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
 		video_url: "https://vimeo.com/191444383?background=1",
-		media_option_identifiers: ["test-media-option-1","test-media-option-2"],
-		choice_identifiers: ["choice-one", "choice-two", "choice-three"],
-		default_choice_identifier: "choice-one",
-		lingering_video_loop_url: "url",
+		media_option_identifiers: ["icbm-missile-photos"],
+		choice_identifiers: ["choice-one", "choice-two"],
+		default_choice_identifier: "choice-two"
 	},
 	{
 		branch_identifier: "branch-two",
-		title: "Branch Two",
-		preview_description: "The choice is yours: to be or not to be...",
-		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
+		title: "Blockade",
+		preview_description: "A blockade is the best way to escalate while staying firm on Cuba.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/blockade.jpg",
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
-		video_url: "https://vimeo.com/6370469?background=1",
-		media_option_identifiers: ["test-media-option-2"],
+		video_url: "https://vimeo.com/191444383?background=1",
+		media_option_identifiers: [],
 		choice_identifiers: [],
-		branch_result_identifier: "to-be"
+		branch_result_identifier: "status-quo"
 	},
 	{
 		branch_identifier: "branch-three",
-		title: "Branch Three",
-		preview_description: "The choice is yours: to be or not to be...",
-		preview_image: "https://theintercept.com/wp-uploads/sites/1/2017/08/cuban-missile-crisis-north-korea-3-1502825868.jpg",
+		title: "Strike!",
+		preview_description: "The United States will not tolerate offensive missiles on Cuban soil.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/strike.jpg",
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
-		video_url: "https://vimeo.com/112866269?background=1",
+		video_url: "https://vimeo.com/191444383?background=1",
 		media_option_identifiers: [],
 		choice_identifiers: [],
-		branch_result_identifier: "not-to-be"
+		branch_result_identifier: "allout-strike"
 	},
 ];
 

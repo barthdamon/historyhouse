@@ -155,7 +155,7 @@ let actions = {
 // DISPLAYING EXPERIENCES
 	getExperiences: () => {
 		return dispatch => {
-			console.log("GETTING EXPERIENCES!");
+			//console.log("GETTING EXPERIENCES!");
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
 			return fetch('/experiences', {
 				method: 'GET',
@@ -165,7 +165,7 @@ let actions = {
 				if(response.status == 200)
 				{
 					const json = JSON.parse(response._bodyInit);
-					console.log("EXPERIENCES RETURNED!");
+					//console.log("EXPERIENCES RETURNED!");
 					dispatch({
 						type: 'DISPLAY_EXPERIENCES',
 						experiences: json.experiences
@@ -219,7 +219,7 @@ let actions = {
 				}
 				else
 				{
-					console.log("HTTPREQUEST FAIL");
+					//console.log("HTTPREQUEST FAIL");
 					//dispatch(setErrorLoadingTimelineState(response.json));
 				}
 			})
@@ -253,7 +253,7 @@ let actions = {
 				}
 				else
 				{
-					console.log("HTTPREQUEST FAIL");
+					//console.log("HTTPREQUEST FAIL");
 					//dispatch(setErrorLoadingTimelineState(response.json));
 				}
 			})

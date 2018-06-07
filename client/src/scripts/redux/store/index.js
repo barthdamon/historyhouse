@@ -38,7 +38,7 @@ export default function configureStore(initialState = {}) {
 		{
 			let currentBranch = state.selectedExperienceData.branches[state.selectedExperience.starting_branch_identifier];
 			let nextDataForBranch = getNextDataForBranch(currentBranch, state.selectedExperienceData);
-			console.log("SAVING STATE");
+			//console.log("SAVING STATE");
 			saveState({
 				primaryVideoProgressPercentage: 0,
       		primaryVideoElapsed: 0,

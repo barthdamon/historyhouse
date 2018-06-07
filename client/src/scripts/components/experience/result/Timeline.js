@@ -18,10 +18,16 @@ class Timeline extends Component {
     	this.audio = new Audio(this.url);
 	}
 
-	componentDidMount() {
+	componentDidMount() 
+	{
 		//console.log(this.props.result);
 		window.loadTimeline(this.props.result);
-		this.audio.play();
+		//this.audio.play();
+  	}
+
+  	componentDidUpdate()
+  	{
+		window.loadTimeline(this.props.result);
   	}
 
   	componentWillUnmount() {
