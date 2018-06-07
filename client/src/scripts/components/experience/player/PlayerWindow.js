@@ -27,38 +27,12 @@ class PlayerWindow extends Component {
     this.getShouldPlay.bind(this);
   }
 
-  componentWillMount()
-  {
-    //this.previousSource = null;
-  }
-
-  componentDidMount()
-  {
-    //HACK to prevent black death!
-    // if (this.previousSource)
-    // {
-    //   this.previousSource = null;
-    //   this.sourceToShow = this.props.src;
-    //   this.forceUpdate();
-    // }
-    // else
-    // {
-    //   this.sourceToShow = this.props.src;
-    // }
-    //end black death hack
-
-    if (this.props.bIsPrimaryPlayer)
-    {
-      console.log("Primary player playing: " + this.props.src);
-    }
-  }
-
   shouldComponentUpdate(nextProps, nextState) {
     // Black death hack
-    if (this.props.bIsPrimaryPlayer && !nextProps.bIsPrimaryPlayer)
-    {
-      return false;
-    }
+    // if (this.props.bIsPrimaryPlayer && !nextProps.bIsPrimaryPlayer)
+    // {
+    //   return false;
+    // }
     // End black death hack
 
     return true;
@@ -167,20 +141,5 @@ class PlayerWindow extends Component {
   }
 
 }
-
-      /*  <div className='player-wrapper' style={playerStyle}>
-          <iframe 
-            ref={this.ref}
-            src={this.props.src}
-            width="500" 
-            height="281" 
-            frameborder="0" 
-            webkitallowfullscreen={true} 
-            mozallowfullscreen={true} 
-            allowfullscreen={true}
-          />
-        </div> */
-
-
 
 export default connect()(PlayerWindow)
