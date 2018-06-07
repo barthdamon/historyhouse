@@ -163,9 +163,11 @@ let reducer = (state = {}, action) => {
 			break;
 
 		case 'TOGGLE_DECISION_TREE':
+			const bShowLoading = state.result == null && !action.bDecisionTreeActive;
 			return Object.assign({}, state, {
 				bDecisionTreeActive: action.bDecisionTreeActive,
-				bIsExperiencePaused: action.bDecisionTreeActive
+				bIsExperiencePaused: action.bDecisionTreeActive,
+				bLoadingViewShowing: bShowLoading
        	})
        	break;
 

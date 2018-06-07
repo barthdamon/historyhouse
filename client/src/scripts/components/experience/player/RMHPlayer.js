@@ -64,7 +64,7 @@ class RMHPlayer extends Component {
       console.log("Player "+ inPlayerIndex + "is primary!");
       console.log("New primary player for: " + branch.branch_identifier);
     }
-    console.log("Making player window for: " + branch.branch_identifier);
+    //console.log("Making player window for: " + branch.branch_identifier);
     return (
       <PlayerWindow
         key = {inPlayerIndex}
@@ -150,12 +150,12 @@ class RMHPlayer extends Component {
   {
 
     var playerReferences = this.players;
-    for (const [index, player] of playerReferences.entries()) {
-      if (player.props)
-      {
-        console.log("Have player reference: " + player.props.branchIdentifier);
-      }
-    }
+    // for (const [index, player] of playerReferences.entries()) {
+    //   if (player.props)
+    //   {
+    //     console.log("Have player reference: " + player.props.branchIdentifier);
+    //   }
+    // }
 
     let defaultBranchData = {
       "branch_identifier" : "placeholder_branch",
@@ -170,28 +170,28 @@ class RMHPlayer extends Component {
       // no players spawned yet, set to whatever we want them to be...
       var defaultBranches = [this.props.currentBranch];
       Array.prototype.push.apply(defaultBranches, this.props.nextPotentialBranches);
-      defaultBranches.forEach(branch => {
-        console.log("DEFAULT BRANCH: " + branch.branch_identifier);
-      })
+      // defaultBranches.forEach(branch => {
+      //   console.log("DEFAULT BRANCH: " + branch.branch_identifier);
+      // })
       return defaultBranches;
     }
 
     // go through all branches and if the current branch or next branch
     var bHaveCurrentBranch = false;
     for (const [index, player] of playerReferences.entries()) {
-      console.log("Determining preloaded branch: " + player.props.branchIdentifier);
+      //console.log("Determining preloaded branch: " + player.props.branchIdentifier);
       if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
       {
         windowBranches[index] = this.props.currentBranch;
         bHaveCurrentBranch = true;
-        console.log("Using preloaded: " + this.props.currentBranch.branch_identifier);
+        //console.log("Using preloaded: " + this.props.currentBranch.branch_identifier);
         break;
       }
     }
 
     if (!bHaveCurrentBranch)
     {
-      console.log("Doesn't have current branch, setting window branch: " + this.props.currentBranch);
+      //console.log("Doesn't have current branch, setting window branch: " + this.props.currentBranch);
       var restartBranches = windowBranches;
       restartBranches[0] = this.props.currentBranch;
       var playerIndex = 1;
@@ -209,7 +209,7 @@ class RMHPlayer extends Component {
         if (player.props.branchIdentifier != this.props.currentBranch.branch_identifier && !takenPlayerIndexes.includes(index))
         {
           takenPlayerIndexes.push(index);
-          console.log("Setting other branch: " + branch.branch_identifier + " on index: " + index);
+          //console.log("Setting other branch: " + branch.branch_identifier + " on index: " + index);
           windowBranches[index] = branch;
           break;
         }

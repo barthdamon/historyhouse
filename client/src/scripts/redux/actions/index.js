@@ -47,7 +47,7 @@ let actions = {
 		return dispatch => {
 			dispatch({
 				type: 'TOGGLE_DECISION_TREE',
-				bDecisionTreeActive: inActive
+				bDecisionTreeActive: inActive,
 			});
 		}
 	},
