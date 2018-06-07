@@ -25,6 +25,7 @@ let actions = {
 
 	restartExperience: () => {
 		return (dispatch, getState) => {
+			//console.log("Restart experience");
 			dispatch({
 				type: 'EXPERIENCE_LOADED',
 				selectedExperience: getState().reducer.selectedExperience,

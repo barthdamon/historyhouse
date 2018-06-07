@@ -25,7 +25,7 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Second test branch",
-		video_url: "https://vimeo.com/191444383?background=1",
+		video_url: "https://vimeo.com/272406014?background=1",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "status-quo"
@@ -38,7 +38,7 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "Third test branch",
-		video_url: "https://vimeo.com/191444383?background=1",
+		video_url: "https://vimeo.com/273190377?background=1",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "allout-strike"

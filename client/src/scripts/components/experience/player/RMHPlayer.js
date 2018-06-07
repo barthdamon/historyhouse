@@ -30,6 +30,7 @@ class RMHPlayer extends Component {
     playerHeight: PropTypes.number.isRequired,
     playerWidth: PropTypes.number.isRequired,
     bIsExperiencePaused: PropTypes.bool.isRequired,
+    bIsRootBranch: PropTypes.bool.isRequired,
 
     // Media Options:
     currentMediaOptions: PropTypes.array,
@@ -142,19 +143,31 @@ class RMHPlayer extends Component {
       "video_url" : "https://vimeo.com/87110435"
     };
     var windowBranches = [defaultBranchData,defaultBranchData,defaultBranchData];
+
+    // go through all branches and if the current branch or next branch
+
     var bHaveCurrentBranch = false;
     for (const [index, player] of playerReferences.entries()) {
       if (player.props.branchIdentifier == this.props.currentBranch.branch_identifier)
       {
         windowBranches[index] = this.props.currentBranch;
         bHaveCurrentBranch = true;
+        console.log("Using preset branch: " + this.props.currentBranch.branchIdentifier);
         break;
       }
     }
 
     if (!bHaveCurrentBranch)
     {
-      windowBranches[0] = this.props.currentBranch;
+      console.log("Doesn't have current branch, setting window branch: " + this.props.currentBranch);
+      var restartBranches = [this.props.currentBranch];
+      Array.prototype.push.apply(restartBranches, this.props.nextPotentialBranches);
+      while (restartBranches.Length <= 3)
+      {
+        restartBranches.push(defaultBranchData);
+      }
+
+      return restartBranches;
     }
 
     // now we need a branch for the other window slots
@@ -163,6 +176,7 @@ class RMHPlayer extends Component {
       for (const [index, player] of playerReferences.entries()) {
         if (player.props.branchIdentifier != this.props.currentBranch.branch_identifier)
         {
+          console.log("Setting other branch: " + branch.branchIdentifier);
           windowBranches[index] = branch;
           break;
         }

@@ -80,10 +80,10 @@ function mapStateToProps(state) {
 
 
 function mapDispatchToProps(dispatch) {
-  return {
+	return {
 		showDecisiontree: () => {dispatch(actions.toggleDecisionTree(true))},
 		restartExperience: () => {dispatch(actions.restartExperience())}
-  };
+	};
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(Timeline)

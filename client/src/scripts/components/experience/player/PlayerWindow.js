@@ -73,7 +73,7 @@ class PlayerWindow extends Component {
     }
     // end black death hack
 
-    if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
+    if (this.props.bIsPrimaryPlayer && !prevProps.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
       console.log("New Primary Player: " + this.props.branchIdentifier);
       this.player.getInternalPlayer().setCurrentTime(0);

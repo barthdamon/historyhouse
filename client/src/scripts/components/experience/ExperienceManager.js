@@ -175,6 +175,7 @@ class ExperienceManager extends Component {
 							bIsExperiencePaused={this.props.bIsExperiencePaused}
 							nextPotentialBranches={this.props.nextPotentialBranches}
 							selectedMediaOption={this.props.selectedMediaOption}
+							bIsRootBranch={this.props.currentBranch.branch_identifier == this.props.experience.starting_branch_identifier}
 						/>
 					</div>
 					<Grid 
