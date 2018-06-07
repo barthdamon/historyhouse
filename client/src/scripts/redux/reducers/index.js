@@ -25,7 +25,7 @@ let reducer = (state = {}, action) => {
    		})
 		   break;
 		case 'EXPERIENCE_LOADED':
-
+			console.log("EXPERIENCE LOADING");
 			let experience = action.selectedExperience;
 			let experienceData = action.selectedExperienceData;
 
@@ -127,12 +127,13 @@ let reducer = (state = {}, action) => {
 			break;
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
-			console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
+			//console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
 			return Object.assign({}, state, {
 				currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	currentBranch: action.selectedBranch,
 	      	currentChoices: nextBranchData.currentChoices,
+	      	currentMediaOptions: nextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: nextBranchData.nextPotentialBranches,
 	      	result: null
       	})
@@ -146,6 +147,7 @@ let reducer = (state = {}, action) => {
 				currentAvailableMediaOptions: [],
 	      	currentBranch: newBranch,
 	      	currentChoices: choiceNextBranchData.currentChoices,
+	      	currentMediaOptions: nextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: choiceNextBranchData.nextPotentialBranches
       	})
 			break;

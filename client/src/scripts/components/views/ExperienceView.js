@@ -100,7 +100,7 @@ class ExperienceView extends Component {
 		return (
       <Fullscreen
         enabled={this.props.bIsExperienceFullscreen}
-        onChange={isFull => this.props.onFullScreenChange(isFull)}
+        //onChange={isFull => this.props.onFullScreenChange(isFull)}
       >
         <div className="full-screenable-node">
           <this.RenderForStage />
@@ -131,7 +131,7 @@ function mapStateToProps(state) {
 function mapDispatchToProps(dispatch) {
   return {
     experienceSelected: (identifier) => {dispatch(actions.loadExperience(identifier))},
-    onFullScreenChange: (isFull) => {dispatch(actions.loadExperience(isFull))}
+    //onFullScreenChange: (isFull) => {dispatch(actions.loadExperience(isFull))}
   };
 }
 

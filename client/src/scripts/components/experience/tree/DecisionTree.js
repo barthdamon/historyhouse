@@ -60,6 +60,14 @@ class DecisionTree extends Component {
     this.updateBranchData();
   }
 
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+    if (!prevProps.bDecisionTreeActive && this.props.bDecisionTreeActive)
+    {
+      this.setState({"selectedPreviewData": null});
+    }
+  }
+
   updateBranchData()
   {
     this.branchGraphConfigs = [];
