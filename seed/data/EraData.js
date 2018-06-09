@@ -63,7 +63,7 @@ let eras = [
 	      year:         "2011"
 	   },
 	   end_date: {
-	      year:         "2018"
+	      year:         "2019"
 	   },
 	   text: {
 	      headline: "Syrian Civil War"

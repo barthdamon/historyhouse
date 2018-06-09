@@ -35,6 +35,7 @@ let events = [
       },
       text: {
         headline: "I Have A Dream...",
+        text: ""
       }
     },
     {
@@ -162,6 +163,7 @@ let events = [
       },
       text: {
         headline: "Senator Robert F. Kennedy Announces Candidacy for President",
+        text: ""
       }
     },
     {
@@ -200,7 +202,7 @@ let events = [
       event_identifier: "moon-landing",
       title: "Moon Landing.",
       media: {
-        url: "https://www.youtube.com/watch?v=ZEOGJJ7UKFM",
+        url: "https://www.youtube.com/watch?v=RMINSD7MmT4",
       },
       start_date: {
         month: "7",
@@ -273,6 +275,7 @@ let events = [
       },
       text: {
         headline: "Nixon Resigns In Face of Impeachment",
+        text: ""
       }
     },
     {
@@ -304,6 +307,7 @@ let events = [
       },
       text: {
         headline: "USA Boycotts Olympics In Moscow",
+        text: ""
       }
     },
     {
@@ -319,6 +323,7 @@ let events = [
       },
       text: {
         headline: "Soviet Union Boycotts Olympics Hosted Los Angeles",
+        text: ""
       }
     },
     {
@@ -478,6 +483,7 @@ let events = [
       },
       text: {
         headline: "9/11",
+        text: ""
       }
     }, 
     {
@@ -541,6 +547,7 @@ let events = [
       },
       text: {
         headline: "Barrack Obama Elected",
+        text: ""
       }
     },
     {
@@ -572,6 +579,7 @@ let events = [
       },
       text: {
         headline: "Donald Trump Elected",
+        text: ""
       }
     },
     {
@@ -602,7 +610,8 @@ let events = [
         year: "2018"
       },
       text: {
-        headline: "President Trump Pulls out of Iran Deal"
+        headline: "President Trump Pulls out of Iran Deal",
+        text: ""
       }
     },
 ];
