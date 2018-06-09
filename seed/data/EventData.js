@@ -276,7 +276,7 @@ let events = [
       }
     },
     {
-      event_identifier: "watergate",
+      event_identifier: "ussr-afghanistan",
       title: "USSR Invades Afghanistan",
       media: {
         url: "https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/afghanInvasion.jpg",
@@ -307,7 +307,7 @@ let events = [
       }
     },
     {
-      event_identifier: "usa-boycott",
+      event_identifier: "ussr-boycott",
       title: "USSR Boycotts Olympics in USA",
       media: {
         url: "https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/sovietBoycott.jpg",
@@ -386,7 +386,7 @@ let events = [
       }
     },
     {
-      event_identifier: "iran-contra",
+      event_identifier: "tienamen-square",
       title: "Tienamen Square",
       media: {
         url: "https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/tianamenSquare.jpg",
@@ -446,7 +446,7 @@ let events = [
       },
       text: {
         headline: "Cuba Legalizes The US Dollar",
-        text: "Abandoned by the USSR, economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize the economy, and increase tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. If daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the "achievements of the revolution," are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force; dollar legalization undermines social equality; the centralized economy has yet to deliver basic necessities to most citizens. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers. Dissidents languish in jail."
+        text: "Abandoned by the USSR, economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize the economy, and increase tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. If daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the 'achievements of the revolution,' are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force; dollar legalization undermines social equality; the centralized economy has yet to deliver basic necessities to most citizens. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers. Dissidents languish in jail."
       }
     },
    {
@@ -462,11 +462,11 @@ let events = [
       },
       text: {
         headline: "Pope John Paul II Visits Cuba",
-        text: "Clinging to Marxist ideals, in an economy clinging to life, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch, from the darkest years of the "special period," when the world predicted that his country and his government would collapse, just as did that of the Soviet Union. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The world according to Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
+        text: "Clinging to Marxist ideals, in an economy clinging to life, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch, from the darkest years of the 'special period,' when the world predicted that his country and his government would collapse, just as did that of the Soviet Union. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The world according to Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
       }
     },
    {
-      event_identifier: "pope-visits-cuba",
+      event_identifier: "9-11",
       title: "9/11",
       media: {
         url: "https://www.youtube.com/watch?v=1lKZqqSI9-s",
@@ -560,7 +560,7 @@ let events = [
       }
     },
     {
-      event_identifier: "iran-deal",
+      event_identifier: "trump-elected",
       title: "Trump Elected",
       media: {
         url: "https://www.youtube.com/watch?v=0SLfCkXDAf8",
