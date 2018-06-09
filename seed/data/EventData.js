@@ -371,7 +371,7 @@ let events = [
       },
       text: {
         headline: "“Perestroika, Glasnost”",
-        text: "“perestroika” (“restructuring”) and “glasnost” (“openness”). The Soviet Union’s economy is struggling; its citizens chafing under their relatively poor standard of living and lack of freedom. Gorbachev has taken a new approach toward addressing these problems: a reform program that embodies two overarching concepts. Perestroika, his restructuring concept, starts with an overhaul of the top members of the Communist Party. It also focuses on economic issues, replacing the centralized government planning that had been a hallmark of the Soviet system with a greater reliance on market forces. The accompanying concept of glasnost seeks to ease the strict social controls imposed by the government by giving greater freedom to the media and religious groups and allowing citizens to express divergent views."
+        text: "“Perestroika” (“restructuring”) and “Glasnost” (“openness”). The Soviet Union’s economy is struggling; its citizens chafing under their relatively poor standard of living and lack of freedom. Gorbachev has taken a new approach toward addressing these problems: a reform program that embodies two overarching concepts. Perestroika, his restructuring concept, starts with an overhaul of the top members of the Communist Party. It also focuses on economic issues, replacing the centralized government planning that had been a hallmark of the Soviet system with a greater reliance on market forces. The accompanying concept of glasnost seeks to ease the strict social controls imposed by the government by giving greater freedom to the media and religious groups and allowing citizens to express divergent views."
       }
     },
     {
