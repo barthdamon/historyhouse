@@ -6,7 +6,7 @@ let app = express();
 let events = [
     {
       event_identifier: "kru-withdraws",
-      title: "Khruschev Withdraws From Cuba",
+      title: "Khrushchev Withdraws From Cuba",
       media: {
         url: "https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/khruschevWithdrawsNews.jpg",
         caption: "News",
@@ -18,7 +18,7 @@ let events = [
         year: "1962"
       },
       text: {
-        headline: "Khruschev Announces Withdrawal of Missiles From Cuba",
+        headline: "Khrushchev Announces Withdrawal of Missiles From Cuba",
         text: " "
       }
     },
@@ -72,7 +72,7 @@ let events = [
     },
     {
       event_identifier: "khruschev-retires",
-      title: "Khruschev 'Retires'",
+      title: "Khrushchev 'Retires'",
       media: {
         url: "https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/kru-castro.jpg",
       },
@@ -82,7 +82,7 @@ let events = [
         year: "1964"
       },
       text: {
-        headline: "Khruschev 'Retires'",
+        headline: "Khrushchev 'Retires'",
         text: "Moscow, Friday, Oct. 16--Premier Khrushchev has been deprived of political power in the Soviet Union. He was replaced by Leonid I. Brezhnev, 57 years old, as First Secretary of the Communist party and by Aleksei N. Kosygin, 60, as Premier. Mr. Khrushchev, who is 70, even lost his seat in the Presidium of the Central Committee of the party, the third most important position he held in the leadership. This indicated that he had fallen into disgrace."
       }
     },    
