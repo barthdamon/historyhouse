@@ -19,7 +19,7 @@ let events = [
       },
       text: {
         headline: "Khruschev Announces Withdrawal of Missiles From Cuba",
-        text: ""
+        text: " "
       }
     },
     {
@@ -35,7 +35,7 @@ let events = [
       },
       text: {
         headline: "I Have A Dream...",
-        text: ""
+        text: " "
       }
     },
     {
@@ -163,7 +163,7 @@ let events = [
       },
       text: {
         headline: "Senator Robert F. Kennedy Announces Candidacy for President",
-        text: ""
+        text: " "
       }
     },
     {
@@ -275,7 +275,7 @@ let events = [
       },
       text: {
         headline: "Nixon Resigns In Face of Impeachment",
-        text: ""
+        text: " "
       }
     },
     {
@@ -307,7 +307,7 @@ let events = [
       },
       text: {
         headline: "USA Boycotts Olympics In Moscow",
-        text: ""
+        text: " "
       }
     },
     {
@@ -322,8 +322,8 @@ let events = [
         year: "1984"
       },
       text: {
-        headline: "Soviet Union Boycotts Olympics Hosted Los Angeles",
-        text: ""
+        headline: "Soviet Union Boycotts Olympics Hosted In Los Angeles",
+        text: " "
       }
     },
     {
@@ -483,7 +483,7 @@ let events = [
       },
       text: {
         headline: "9/11",
-        text: ""
+        text: " "
       }
     }, 
     {
@@ -547,14 +547,14 @@ let events = [
       },
       text: {
         headline: "Barrack Obama Elected",
-        text: ""
+        text: " "
       }
     },
     {
       event_identifier: "iran-deal",
       title: "Iran Nuclear Deal",
       media: {
-        url: "https://www.youtube.com/watch?v=TR-sn2vzmFQ",
+        url: "https://www.youtube.com/watch?v=YXKKiVIg-II",
       },
       start_date: {
         month: "4",
@@ -562,7 +562,7 @@ let events = [
         year: "2015"
       },
       text: {
-        headline: "Barrack Obama Elected",
+        headline: "Iran Nuclear Deal",
         text: "Iran Nuclear Deal put into motion. According to this framework, Iran would redesign, convert, and reduce its nuclear facilities and accept the Additional Protocol (with provisional application) in order to lift all nuclear-related economic sanctions, freeing up tens of billions of dollars in oil revenue and frozen assets. Barrack Omaba speaks out defending the deal, saying it continues a successful legacy of 'strong, principled diplomacy' put forth by former President John F. Kennedy in 1963."
       }
     },
@@ -579,7 +579,7 @@ let events = [
       },
       text: {
         headline: "Donald Trump Elected",
-        text: ""
+        text: " "
       }
     },
     {
@@ -594,7 +594,7 @@ let events = [
         year: "2018"
       },
       text: {
-        headline: "Donald Trump Elected",
+        headline: "Raul Castro Steps Down",
         text: "The Castro Dynasty comes to an End."
       }
     },
@@ -611,7 +611,7 @@ let events = [
       },
       text: {
         headline: "President Trump Pulls out of Iran Deal",
-        text: ""
+        text: " "
       }
     },
 ];
