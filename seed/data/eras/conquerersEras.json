@@ -1,0 +1,17 @@
+{
+	"eras": [
+		{
+			"era_identifier": "vietnam-war",
+			"title": "Vietnam War ",
+		   "start_date": {
+		      "year":         "1955"
+		   },
+		   "end_date": {
+		      "year":         "1975"
+		   },
+		   "text": {
+		      "headline": "Vietnam War"
+		   }
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{  
+   "events":[  
+      {  
+         "event_identifier":"warezone-one",
+         "title":"DEATH AND DESTRUCTION",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/khruschevWithdrawsNews.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"28",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Khrushchev Announces Withdrawal of Missiles From Cuba",
+            "text":" "
+         }
+      }
+   ]
+}
