@@ -38,15 +38,26 @@ class PlayerWindow extends Component {
     return true;
   }
 
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+    if (!this.getShouldPlay())
+    {
+      if (this.player.getInternalPlayer())
+      {
+        this.player.getInternalPlayer().pause();
+      }
+    }
+  }
+
   onProgress(p)
   {
     if (this.props.bIsPrimaryPlayer)
     {
-      this.props.onPrimaryProgress(p.playedSeconds);
-      if (this.player.getInternalPlayer() && this.getShouldPlay())
+      if (!this.getShouldPlay())
       {
-        this.player.getInternalPlayer().play();
+        this.player.getInternalPlayer().pause();
       }
+      this.props.onPrimaryProgress(p.playedSeconds);
     }
     else
     {
@@ -59,10 +70,6 @@ class PlayerWindow extends Component {
     if (this.props.bIsPrimaryPlayer)
     {
       this.props.onPrimaryDuration(inDuration);
-      if (this.player.getInternalPlayer() && this.getShouldPlay())
-      {
-        this.player.getInternalPlayer().play();
-      }
     }
   }
 
@@ -82,23 +89,6 @@ class PlayerWindow extends Component {
       console.log("Should Play" + shouldPlay);
     }
     return shouldPlay;
-  }
-
-  onPlayerStopped()
-  {
-    // if (this.props.bIsPrimaryPlayer)
-    // {
-    //   console.log("PRIMARY STOPPED");
-    //   if (this.getShouldPlay())
-    //   {
-    //     this.player.getInternalPlayer().setCurrentTime(0);
-    //     this.player.getInternalPlayer().play();
-    //     console.log("TELLING PRIMARY TO PLAY AGAIN");
-    //     // this.player.play();
-    //     // this.player.playing = true;
-    //     // this.forceUpdate();
-    //   }
-    // }
   }
 
   ref = player => {
@@ -132,7 +122,7 @@ class PlayerWindow extends Component {
         ref={this.ref}
         vimeoConfig={{
           playerOptions: {
-            autoplay: 1,
+            autoplay: 0,
             autopause: 0,
             background: 1,
             muted: 0
@@ -146,7 +136,7 @@ class PlayerWindow extends Component {
         playing={this.getShouldPlay()}
         loop={this.props.loop}
         playbackRate={1}
-        progressInterval={500}
+        //progressInterval={500}
         //plays inline = false means it will try to go fullscreen...
         playsinline={true}
         volume={1}
@@ -154,7 +144,7 @@ class PlayerWindow extends Component {
         onReady={() => console.log('onReady')}
         onStart={() => console.log('onStart')}
         onPlay={() => console.log('onPlay')}
-        onPause={this.onPlayerStopped.bind(this)}
+        onPause={() => console.log('PAUSED')}
         onBuffer={() => console.log('onBuffer')}
         // onSeek={this.onPlayerSeek.bind(this)}
         onEnded={this.onFinished.bind(this)}

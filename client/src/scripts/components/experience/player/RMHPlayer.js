@@ -124,13 +124,6 @@ class RMHPlayer extends Component {
         </div>
         <div>
           <BackgroundPlayer
-            ref = {player => {
-              if (player)
-              {
-                this.backgroundPlayer = player;
-                //console.log("New background player: " + player);
-              }
-            }}
             src={this.getBackgroundPlayerSource()} 
             loop={true}
             playerDelegate={this}

@@ -9,7 +9,7 @@ let mediaOptions = [
 		title: "Photos",
 		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/irbmPhotos.jpg",
-		background_url: "https://vimeo.com/166240148?background=1",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
 		media_type: "pdf",
 		time_to_present: 15,
 		available_timeframe: 5
@@ -19,7 +19,7 @@ let mediaOptions = [
 		title: "Range",
 		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/missileRangeMap.jpg",
-		background_url: "https://vimeo.com/166240148?background=1",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
 		media_type: "pdf",
 		time_to_present: 48,
 		available_timeframe: 5

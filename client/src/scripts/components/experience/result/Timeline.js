@@ -14,40 +14,44 @@ class Timeline extends Component {
 
 	constructor(props) {
 		super(props);
-		this.url = "https://s3-us-west-1.amazonaws.com/historyhouse/audio/Maria-theresia-von-paradis-sicilienne.mp3";
-    	this.audio = new Audio(this.url);
+		this.tryPlayMusic = this.tryPlayMusic.bind(this);
 	}
+
+	componentWillUnmount() {
+		if (this.audio)
+		{
+			this.audio.pause();
+		}
+	}
+
+   tryPlayMusic()
+   {
+		if (this.props.result && this.props.result.title.background_music_url)
+		{
+			if (this.audio)
+			{
+				this.audio.pause();
+			}
+			// console.log("Playing background music: " + this.props.background_music_url);
+			this.audio = new Audio(this.props.result.title.background_music_url);
+			//this.audio.loop = true;
+			this.audio.play();
+		}
+   }
 
 	componentDidMount() 
 	{
 		//console.log(this.props.result);
 		window.loadTimeline(this.props.result);
+		this.tryPlayMusic();
 		//this.audio.play();
   	}
 
   	componentDidUpdate()
   	{
 		window.loadTimeline(this.props.result);
+		this.tryPlayMusic();
   	}
-
-  	componentWillUnmount() {
-  		this.audio.pause();
-  	}
-
-  	// getResultHeader() {
-  	// 	if (this.props.result.title.b_is_reality)
-  	// 	{
-  	// 		return (
-  	// 			<h1>You Remember History...</h1>
-  	// 		);
-  	// 	}
-  	// 	else
-  	// 	{
-  	// 		return (
-  	// 			<h1>You Remade History...</h1>
-  	// 		);
-  	// 	}
-  	// }
 
 	render() {
 		return (

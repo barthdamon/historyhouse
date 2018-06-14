@@ -10,7 +10,7 @@ let reducer = (state = {}, action) => {
 		    return Object.assign({}, state, {
       		primaryVideoProgressPercentage: 0,
       		primaryVideoElapsed: 0,
-      		bIsExperiencePaused: false,
+      		bIsExperiencePaused: true,
       		bDecisionTreeActive: false,
       		result: null,
       		currentAvailableChoices: [],
@@ -37,7 +37,7 @@ let reducer = (state = {}, action) => {
       	return Object.assign({}, state, {
       		primaryVideoProgressPercentage: 0,
       		primaryVideoElapsed: 0,
-      		bIsExperiencePaused: false,
+      		bIsExperiencePaused: true,
       		bDecisionTreeActive: false,
       		result: null,
       		currentAvailableChoices: [],

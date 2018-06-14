@@ -17,6 +17,7 @@ var resultSchema = mongoose.Schema({
 	title: String,
 	text: Object,
 	experience_identifier: String,
+	background_music_url: String,
 	event_identifiers: [String],
 	era_identifiers: [String],
 	b_is_reality: Boolean

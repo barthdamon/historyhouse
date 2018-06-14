@@ -129,6 +129,8 @@ class ExperienceControls extends Component {
          	this.state.bControlsVisible &&
 				<Grid 
 		      	celled
+		      	centered
+		      	verticalAlign='middle'
 		      	onMouseMove={this.onMouseMove}
 		      	style={{height:height, margin: '0px'}}
 		      >		         	

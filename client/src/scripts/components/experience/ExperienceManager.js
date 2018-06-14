@@ -189,6 +189,7 @@ class ExperienceManager extends Component {
 							visibility: overlayVisibility
 						}}>
 						<Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight}}>
+							
 						</Grid.Column>
 					</Grid>
 					<Grid celled style={{height: spacer, margin: '0px'}}>

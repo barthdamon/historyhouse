@@ -3,9 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import actions from '../../../redux/actions';
 
-import ReactPlayer from 'react-player';
-
-class PlayerWindow extends Component {
+class BackgroundPlayer extends Component {
 
   static propTypes = {
     src: PropTypes.string.isRequired,
@@ -18,54 +16,37 @@ class PlayerWindow extends Component {
     super(props);
   }
 
-  componentDidUpdate(prevProps, prevState, snapshot)
-  {
-    if (this.props.bBackgroundPlayerActive && this.player.getInternalPlayer())
+  componentWillUnmount() {
+    if (this.audio)
     {
-      this.player.getInternalPlayer().setCurrentTime(0);
+      this.audio.pause();
     }
   }
 
-  ref = player => {
-    this.player = player
+  componentDidUpdate(prevProps, prevState, snapshot)
+  {
+    if (this.props.bBackgroundPlayerActive)
+    {
+      this.audio = new Audio(this.props.src);
+      this.audio.loop = true;
+      this.audio.play();
+    }
+    else
+    {
+      if (this.audio)
+      {
+        this.audio.pause();
+      }
+    }
   }
 
   render() {
-    var playerStyle = {
-      position: 'absolute',
-      visibility: 'hidden'
-    };
-
     return (
       <div>
-        <div className='player-wrapper' style={playerStyle}>
-          <ReactPlayer
-          ref={this.ref}
-          config={{
-            vimeo: {
-              playerVars: { 
-                showinfo: 1 
-              }
-            }
-          }}
-          className='react-background-player'
-          controls={false}
-          width='0px'
-          height='0px'
-          url={this.props.src}
-          playing={true}
-          loop={this.props.loop}
-          playbackRate={1}
-          playsinline={true}
-          volume={1}
-          muted={!this.props.bBackgroundPlayerActive}
-          />
-        </div>
       </div>
     );
   }
 
 }
 
-
-export default connect()(PlayerWindow)
+export default connect()(BackgroundPlayer)
