@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import actions from '../../../redux/actions';
 
-import ReactPlayer from 'react-player';
+import ReactPlayer from 'react-player/lib/players/Vimeo';
 
 class PlayerWindow extends Component {
 
@@ -77,12 +77,36 @@ class PlayerWindow extends Component {
   getShouldPlay()
   {
     const shouldPlay = !this.props.bIsExperiencePaused && !this.props.bBackgroundPlayerActive;
-    //console.log("Should Play" + shouldPlay);
+    if (this.props.bIsPrimaryPlayer)
+    {
+      console.log("Should Play" + shouldPlay);
+    }
     return shouldPlay;
+  }
+
+  onPlayerStopped()
+  {
+    // if (this.props.bIsPrimaryPlayer)
+    // {
+    //   console.log("PRIMARY STOPPED");
+    //   if (this.getShouldPlay())
+    //   {
+    //     this.player.getInternalPlayer().setCurrentTime(0);
+    //     this.player.getInternalPlayer().play();
+    //     console.log("TELLING PRIMARY TO PLAY AGAIN");
+    //     // this.player.play();
+    //     // this.player.playing = true;
+    //     // this.forceUpdate();
+    //   }
+    // }
   }
 
   ref = player => {
     this.player = player;
+  }
+
+  containerRef = container => {
+    this.containerRef = container;
   }
 
 // black death occurs when source changes before players swap...
@@ -108,7 +132,10 @@ class PlayerWindow extends Component {
         ref={this.ref}
         vimeoConfig={{
           playerOptions: {
-            autoplay: true
+            autoplay: 1,
+            autopause: 0,
+            background: 1,
+            muted: 0
           }
         }}
         className='react-player'
@@ -119,16 +146,17 @@ class PlayerWindow extends Component {
         playing={this.getShouldPlay()}
         loop={this.props.loop}
         playbackRate={1}
+        progressInterval={500}
         //plays inline = false means it will try to go fullscreen...
-        //playsinline={!this.props.bIsPrimaryPlayer}
+        playsinline={true}
         volume={1}
         muted={(!this.props.bIsPrimaryPlayer || !this.getShouldPlay())}
-        // onReady={() => console.log('onReady')}
-        // onStart={() => console.log('onStart')}
-        // onPlay={() => console.log('onPlay')}
-        // onPause={() => console.log('onPause')}
-        // onBuffer={() => console.log('onBuffer')}
-        // onSeek={e => console.log('onSeek', e)}
+        onReady={() => console.log('onReady')}
+        onStart={() => console.log('onStart')}
+        onPlay={() => console.log('onPlay')}
+        onPause={this.onPlayerStopped.bind(this)}
+        onBuffer={() => console.log('onBuffer')}
+        // onSeek={this.onPlayerSeek.bind(this)}
         onEnded={this.onFinished.bind(this)}
  //       onError={e => console.log('onError', e)}
         onProgress={this.onProgress.bind(this)}

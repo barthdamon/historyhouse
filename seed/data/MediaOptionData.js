@@ -11,7 +11,7 @@ let mediaOptions = [
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/irbmPhotos.jpg",
 		background_url: "https://vimeo.com/166240148?background=1",
 		media_type: "pdf",
-		time_to_present: 22,
+		time_to_present: 15,
 		available_timeframe: 5
 	},
 	{
@@ -21,7 +21,7 @@ let mediaOptions = [
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/missileRangeMap.jpg",
 		background_url: "https://vimeo.com/166240148?background=1",
 		media_type: "pdf",
-		time_to_present: 60,
+		time_to_present: 48,
 		available_timeframe: 5
 	}
 ];

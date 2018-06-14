@@ -28,7 +28,7 @@ let results = [
 	       "text":     "use force to get results..."
 	   },
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["warzone-one"],
+		event_identifiers: ["cq-one"],
 		era_identifiers: ["cq-vietnam-war", "cq-cuban-invasion","cq-berlin-escalation","cq-unpec-reorganization","cq-second-civil-war","cq-american-desolation"],
 		b_is_reality: false
 	}

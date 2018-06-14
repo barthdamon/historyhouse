@@ -12,7 +12,7 @@ let branches = [
 		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "First test branch",
-		video_url: "https://player.vimeo.com/video/274913681?background=1",
+		video_url: "https://player.vimeo.com/video/274913681?background=1&muted=0",
 		media_option_identifiers: ["icbm-missile-photos","missile-target-range"],
 		choice_identifiers: ["choice-one", "choice-two"],
 		default_choice_identifier: "choice-one"
@@ -25,7 +25,7 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "blockade",
-		video_url: "https://player.vimeo.com/video/274789981?background=1",
+		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "status-quo"
@@ -38,7 +38,7 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "strikes",
-		video_url: "https://player.vimeo.com/video/274789116?background=1",
+		video_url: "https://player.vimeo.com/video/274789116?background=1&muted=0",
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "allout-strike"
