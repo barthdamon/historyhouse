@@ -28,8 +28,8 @@ let results = [
 	       "text":     "use force to get results..."
 	   },
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["first-event", "second-event"],
-		era_identifiers: ["first-era", "second-era"],
+		event_identifiers: ["warzone-one"],
+		era_identifiers: ["cq-vietnam-war", "cq-cuban-invasion","cq-berlin-escalation","cq-unpec-reorganization","cq-second-civil-war","cq-american-desolation"],
 		b_is_reality: false
 	}
 ];

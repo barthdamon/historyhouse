@@ -8,14 +8,14 @@ let choices = [
 		choice_identifier: "choice-one",
 		title: "Blockade",
 		selected_branch_identifier: "branch-two",
-		time_to_present: 10,
+		time_to_present: 455,
 		available_timeframe: -1,
 	},
 	{
 		choice_identifier: "choice-two",
 		title: "Strike",
 		selected_branch_identifier: "branch-three",
-		time_to_present: 10,
+		time_to_present: 455,
 		available_timeframe: -1,
 	},
 ];

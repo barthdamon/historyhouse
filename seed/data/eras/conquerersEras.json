@@ -1,16 +1,81 @@
 {
 	"eras": [
 		{
-			"era_identifier": "vietnam-war",
-			"title": "Vietnam War ",
+			"era_identifier": "cq-vietnam-war",
+			"title": "Vietnam War",
 		   "start_date": {
 		      "year":         "1955"
 		   },
 		   "end_date": {
-		      "year":         "1975"
+		      "year":         "1970"
 		   },
 		   "text": {
 		      "headline": "Vietnam War"
+		   }
+		},
+		{
+			"era_identifier": "cq-cuban-invasion",
+			"title": "Cuban Invasion",
+		   "start_date": {
+		      "year":         "1962"
+		   },
+		   "end_date": {
+		      "year":         "1966"
+		   },
+		   "text": {
+		      "headline": "Cuban Invasion"
+		   }
+		},
+		{
+			"era_identifier": "cq-berlin-escalation",
+			"title": "Berlin Escalation",
+		   "start_date": {
+		      "year":         "1968"
+		   },
+		   "end_date": {
+		      "year":         "1970"
+		   },
+		   "text": {
+		      "headline": "Berlin Escalation"
+		   }
+		},
+		{
+			"era_identifier": "cq-unpec-reorganization",
+			"title": "UNPEC Reorganization",
+		   "start_date": {
+		      "year":         "1974"
+		   },
+		   "end_date": {
+		      "year":         "1980"
+		   },
+		   "text": {
+		      "headline": "UNPEC Reorganization"
+		   }
+		},
+		{
+			"era_identifier": "cq-second-civil-war",
+			"title": "Second US Civil War",
+		   "start_date": {
+		      "year":         "1990"
+		   },
+		   "end_date": {
+		      "year":         "1994"
+		   },
+		   "text": {
+		      "headline": "Second US Civil War"
+		   }
+		},
+		{
+			"era_identifier": "cq-american-desolation",
+			"title": "American Desloation",
+		   "start_date": {
+		      "year":         "1995"
+		   },
+		   "end_date": {
+		      "year":         "2017"
+		   },
+		   "text": {
+		      "headline": "American Desolation"
 		   }
 		}
 	]

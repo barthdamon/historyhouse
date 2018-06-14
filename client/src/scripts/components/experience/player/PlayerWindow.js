@@ -59,6 +59,10 @@ class PlayerWindow extends Component {
     if (this.props.bIsPrimaryPlayer)
     {
       this.props.onPrimaryDuration(inDuration);
+      if (this.player.getInternalPlayer() && this.getShouldPlay())
+      {
+        this.player.getInternalPlayer().play();
+      }
     }
   }
 
@@ -102,12 +106,9 @@ class PlayerWindow extends Component {
       <div className='player-wrapper' style={playerStyle}>
         <ReactPlayer
         ref={this.ref}
-        config={{
-          vimeo: {
-            playerVars: { 
-              showinfo: 0,
-              background: true
-            }
+        vimeoConfig={{
+          playerOptions: {
+            autoplay: true
           }
         }}
         className='react-player'
@@ -121,8 +122,7 @@ class PlayerWindow extends Component {
         //plays inline = false means it will try to go fullscreen...
         //playsinline={!this.props.bIsPrimaryPlayer}
         volume={1}
-       // muted={(!this.props.bIsPrimaryPlayer || this.props.bBackgroundPlayerActive)}
-        muted={true}
+        muted={(!this.props.bIsPrimaryPlayer || !this.getShouldPlay())}
         // onReady={() => console.log('onReady')}
         // onStart={() => console.log('onStart')}
         // onPlay={() => console.log('onPlay')}

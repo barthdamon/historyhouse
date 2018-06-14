@@ -91,6 +91,9 @@ let reducer = (state = {}, action) => {
 		case 'PRIMARY_VIDEO_UPDATE':
 			// Most important function in the reducer.
 			let elapsed = action.primaryVideoElapsed;
+			if (elapsed <= 0) {
+				//return state;
+			}
 
 			var progress = 0;
 			//console.log("Primary duration: " + state.primaryVideoDuration);
