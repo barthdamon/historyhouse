@@ -139,6 +139,7 @@ let reducer = (state = {}, action) => {
 	      	currentChoices: nextBranchData.currentChoices,
 	      	currentMediaOptions: nextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: nextBranchData.nextPotentialBranches,
+	      	bIsExperiencePaused: true,
 	      	result: null
       	})
 			break;
@@ -170,8 +171,8 @@ let reducer = (state = {}, action) => {
 			const bShowLoading = state.result == null && !action.bDecisionTreeActive;
 			return Object.assign({}, state, {
 				bDecisionTreeActive: action.bDecisionTreeActive,
-				bIsExperiencePaused: action.bDecisionTreeActive,
-				bLoadingViewShowing: bShowLoading
+				bIsExperiencePaused: true,
+				// bLoadingViewShowing: bShowLoading
        	})
        	break;
 

@@ -45,7 +45,13 @@ class PlayerWindow extends Component {
       if (this.player.getInternalPlayer())
       {
         this.player.getInternalPlayer().pause();
+        console.log("Component update but shouldnt play, pausing");
       }
+    }
+    else if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
+    {
+      this.player.getInternalPlayer().play();
+      console.log("Trying to play paused player");
     }
   }
 
@@ -56,6 +62,7 @@ class PlayerWindow extends Component {
       if (!this.getShouldPlay())
       {
         this.player.getInternalPlayer().pause();
+        console.log("PROGRESS but shouldnt play, pausing");
       }
       this.props.onPrimaryProgress(p.playedSeconds);
     }
@@ -78,6 +85,15 @@ class PlayerWindow extends Component {
     if (this.props.bIsPrimaryPlayer)
     {
       this.props.onPrimaryFinished();
+    }
+  }
+
+  onPaused()
+  {
+    console.log('PAUSED');
+    if (this.props.bIsPrimaryPlayer && this.getShouldPlay())
+    {
+      //this.player.getInternalPlayer().play();
     }
   }
 
@@ -144,7 +160,7 @@ class PlayerWindow extends Component {
         onReady={() => console.log('onReady')}
         onStart={() => console.log('onStart')}
         onPlay={() => console.log('onPlay')}
-        onPause={() => console.log('PAUSED')}
+        onPause={this.onPaused.bind(this)}
         onBuffer={() => console.log('onBuffer')}
         // onSeek={this.onPlayerSeek.bind(this)}
         onEnded={this.onFinished.bind(this)}

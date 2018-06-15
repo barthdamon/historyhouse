@@ -28,7 +28,7 @@ let results = [
 	       "headline": "Conquerors",
 	       "text":     "use force to get results..."
 	   },
-	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time.mp3",
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["cq-one"],
 		era_identifiers: ["cq-vietnam-war", "cq-cuban-invasion","cq-berlin-escalation","cq-unpec-reorganization","cq-second-civil-war","cq-american-desolation"],

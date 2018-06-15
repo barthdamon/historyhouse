@@ -21,7 +21,7 @@ class ExperienceControls extends Component {
 		this.showDecisionTree = this.showDecisionTree.bind(this);
 		this.onMouseMove = this.onMouseMove.bind(this);
 		this.state={
-			bControlsVisible: false,
+			bControlsVisible: true,
 			currentCount: 0
 		};
 	}

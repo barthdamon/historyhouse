@@ -6,7 +6,7 @@ import actions from '../../redux/actions';
 
 import RMHPlayer from './player/RMHPlayer';
 
-import { Grid, Label, Progress, Button, Icon, Menu } from 'semantic-ui-react';
+import { Grid, Label, Progress, Button, Icon, Menu, Image } from 'semantic-ui-react';
 
 import Choice from './Choice';
 import MediaOption from './MediaOption';
@@ -179,7 +179,7 @@ class ExperienceManager extends Component {
 						/>
 					</div>
 					<Grid 
-						celled 
+						celled='internally'
 						style={{
 							margin: '0px', 
 							zIndex: 5, 
@@ -189,7 +189,9 @@ class ExperienceManager extends Component {
 							visibility: overlayVisibility
 						}}>
 						<Grid.Column width={16} style={{height: this.props.windowDimensions.playerHeight}}>
-							
+							<Grid.Row centered>
+								<Image src={this.props.currentBranch.preview_image} style={{height: this.props.windowDimensions.playerHeight * .75}} centered />
+							</Grid.Row>
 						</Grid.Column>
 					</Grid>
 					<Grid celled style={{height: spacer, margin: '0px'}}>
