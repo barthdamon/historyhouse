@@ -20,23 +20,23 @@ class ExperienceSelection extends Component {
 
 	render() {
 		return (
-			<Grid.Row style={{height:'400px', width:'auto'}}>
+			<Grid.Row style={{height:'300px', width:'auto'}}>
 				<Grid.Column width={2}>
 				</Grid.Column>
 				<Grid.Column width={12} style={{cursor:'pointer'}}>
 					<Link to={`/view`} onClick={this.onClick}>
-						<Image 
-							src={this.props.experience.preview_image}
-							centered
-							fluid
-							style={{height:'100%', width:'auto'}}
-						/>
-	                <Header 
+						<Header 
 	                  as='h1'
 	                  textAlign='center'
 	                >
 							{this.props.experience.title}
 						</Header>
+						<Image 
+							src={this.props.experience.preview_image}
+							centered
+							fluid
+							// style={{height:'100%', width:'auto'}}
+						/>
 					</Link>
 				</Grid.Column>
 				<Grid.Column width={2}>

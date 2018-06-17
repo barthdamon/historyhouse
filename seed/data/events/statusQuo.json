@@ -1,5 +1,22 @@
 {  
-   "events":[  
+   "events":[ 
+      {  
+         "event_identifier":"us-blockades",
+         "title":"United States Announces Blockade of Cuba",
+         "media":{  
+            "url":"https://www.youtube.com/watch?v=ZLxgeINIBEM",
+            "caption":"President Kennedy addresses the nation."
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"22",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"United States Announces Blockade of Cuba",
+            "text":" "
+         }
+      }, 
       {  
          "event_identifier":"kru-withdraws",
          "title":"Khrushchev Withdraws From Cuba",

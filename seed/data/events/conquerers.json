@@ -1,20 +1,695 @@
 {  
    "events":[  
       {  
-         "event_identifier":"cq-one",
-         "title":"DEATH AND DESTRUCTION",
+         "event_identifier":"cq-airstrikes",
+         "title":"United States Air Force Strikes Cuba!",
          "media":{  
-            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/khruschevWithdrawsNews.jpg"
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/khruschevWithdrawsNews.jpg",
+            "caption":"President Kennedy addresses the nation."
          },
          "start_date":{  
-            "month":"11",
-            "day":"28",
+            "month":"10",
+            "day":"20",
             "year":"1962"
          },
          "text":{  
-            "headline":"Khrushchev Announces Withdrawal of Missiles From Cuba",
-            "text":" "
+            "headline":"United States Air Force Strikes Cuba!",
+            "text":"White House officials say air Strikes on Soviet missile sites in Cuba are successful, and that the threat has been eliminated."
          }
-      }
+      },
+      {  
+         "event_identifier":"cq-florida-airfields",
+         "title":"Cuban Air Force Hits Florida Airfields",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/airfields_burning.jpg",
+            "caption":"Patrick Air Force Base."
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"21",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Cuban Air Force Hits Florida Airfields",
+            "text":"United States Airforce bases have been strafed by Cuban Mig fighters supplied to the Cubans by the Soviet Union. The planes runways were overloaded in preparation for a response in Cuba, making for an easy target."
+         }
+      },
+      {  
+         "event_identifier":"cq-cuba-invaded",
+         "title":"US Troops Invade Cuba",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cuba_assault.jpg"
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"27",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"US Troops Invade Cuba",
+            "text":"JFK claims Cuban assault on US soil a declaration of war against the United States. Khruschev condemns US aggression against the liberty of the Cuban people at the UN. But the UN votes to legally approve the invasion as a peacekeeping mission for the Western Hemisphere, leaving the USSR no other choice but to withdraw Soviet military specialists from the island."
+         }
+      },
+      {  
+         "event_identifier":"cq-us-takes-havanna",
+         "title":"Havanna Falls to United States",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/castro_imprisoned.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"2",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Havanna Falls to United States",
+            "text":"Fidel Castro meets US troops on the steps to the capital building, saying he will never abandon his country. He has been taken into captivity at Guantanamo Bay for corruption, collaborating with the Soviet Union against the will of the Cuban People. Many members of Cuban leadership, and Castros inner circle are still missing. General LeMay of the Air Force claims the Soviet missile threat has been eliminated. President Kennedy assures Cuban people the military will remain only to prevent further Soviet aggression."
+         }
+      },
+      {  
+         "event_identifier":"cq-guantanamo-assaulted",
+         "title":"Guantanamo Bay Assaulted",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/guantanamo_attacked.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"15",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Guantanamo Bay Assaulted",
+            "text":"US Marines stationed in Havanna delayed on demolished highway on their way to reinforce Guantanamo. Guerilla fighters led by Che Guerva - loyal to the 26th of July Movement, claim over radio networks they are rescuing their leader, Fidel Castro."
+         }
+      },
+      {  
+         "event_identifier":"cq-castro-killed",
+         "title":"Fidel Castro Killed in Fighting",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/che_captured.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"16",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Fidel Castro Killed in Fighting",
+            "text":"Fidel Castro was killed in the fighting at Guantanamo Bay late last night. The Cuban guerillas were then surrounded by US reinforcements from Havanna early this morning.  Reports indicate many rebels have either surrendered or been taken into custody - including a prominent member of Castro’s inner circle, Ernesto Che Guevera. Authorities say Fidel Castro’s brother, Raul, is still missing."
+         }
+      },
+      {  
+         "event_identifier":"cq-rfk-mayor",
+         "title":"Robert Kennedy Appointed Interim Mayor of Cuba",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/bobby_press.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"1",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Robert Kennedy Appointed Interim Mayor of Cuba",
+            "text":"President Kennedy appoints his brother, Attorney General Robert F. Kennedy as the interim mayor of Cuba. Despite being told their revolutionary leader betrayed them to the Soviet offensive agenda, riots are spreading across Havanna and other parts of the island. Kennedy is taking charge during a turbulent time, with no experience to draw upon. Several members of Congress have questioned President Kennedy’s choice for the Cuban Mayor appointment. Meanwhile US forces are still on the hunt for missing members of Fidel Castro’s cabinet, including his brother Raul Castro."
+         }
+      },
+      {  
+         "event_identifier":"cq-cuban-reforms",
+         "title":"Cuban Reforms",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/bobby_speech.jpg"
+         },
+         "start_date":{  
+            "month":"3",
+            "day":"24",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Cuban Reforms",
+            "text":"Social reforms - including free public education and healthcare, are approved by Cuban elected officials, including interim Mayor Robert Kennedy. This new legislation is the result of a large scale collaboration between Cuban officials, and the United States. In particular, the approval was made possible by a collaboration between Robert Kennedy and Che Guerva, who, despite his disdain for democracy, assisted in planning and rallying Cuban officials around the new reforms over the past several months. Robert Kennedy says that Guerva was “crucial in consolidating our efforts towards the required infrastructure for the new education and healthcare programs.” Guerva has been given parole from Guantanamo, and now sits as a Director for the new Cuban Social Bureau in Havanna."
+         }
+      },
+      {  
+         "event_identifier":"cq-cuba-congress-state",
+         "title":"Congress Sues for Cuban Incorporation",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/bobby_mingling.jpg"
+         },
+         "start_date":{  
+            "month":"4",
+            "day":"15",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Congress Sues for Cuban Incorporation",
+            "text":" Congress announced it is pushing to incorporate Cuba as the 51st State in the United States, which prompted more protests thorughout Havanna. Bobby Kennedy publicly disagreed with Congress in a speech outside the Cuban capital building on Friday, saying: “I am here to restore the liberty of the Cuban people, free from any other authority. To help re-eestablish a society filled with potential.”"
+         }
+      },
+      {  
+         "event_identifier":"cq-jfkvietnam-assurances",
+         "title":"JFK Responds to Vietnam Protestors",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/vietnam_protests.jpg"
+         },
+         "start_date":{  
+            "month":"5",
+            "day":"7",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"JFK Responds to Vietnam Protestors",
+            "text":"In front of a massive crowd of protestors at the National Mall, President Kennedy, from the steps of the Lincoln Memorial, announces the United States will be pulling out of Vietnam within the next year."
+         }
+      },
+      {  
+         "event_identifier":"cq-rfk-kidnapped",
+         "title":"Robert Kennedy’s Motorcade Missing",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/jfk_cuba.jpg",
+            "caption": "President Kennedy meeting with Cuban police."
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"3",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Robert Kennedy’s Motorcade Missing",
+            "text":"Security officials believe the mayor was kidnapped while on his way to meet with representatives from the United Fruit Company, in South Eastern Cuba, on Cuban economic reforms pertaining to American businesses. No sign of his motorcade, or security detail have been found. President Kennedy arrived in Cuba after hearing the news, and is now working with the Cuban government, and American Intelligence to help find his missing brother."
+         }
+      },
+      {  
+         "event_identifier":"cq-rfk-murdered",
+         "title":"Robert Kennedy Murdered",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/rfk_assasination.jpg"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"6",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Robert Kennedy Murdered",
+            "text":"Authories are saying those responsible are members of the July 26th Movement. The revolutionary group founded by the former Cuban leader, Fidel Castro’s. They believe Fidel’s brother, Raul Castro, missing since the attacks on Guantanamo, is in charge of the what is now deemed terror organization. Cuban radio channels, even the major networks, were taken over by talk of guerillas claiming revenge for the death of Fidel Castro. Prominent Cubans, such as Ernesto Che Guevera, who grew close with Robert Kennedy during the Cuban reforms, expressed his grief at the death of the Interim Mayor. Guerva, once a high-up member of Fidel Castros cabinet, says that he doesn’t believe the July 26th movement was involved. Despite Robert Kennedy granting him parole from Guantanamo, Guerva has been taken into captivity by US authorities for questioning. Meanwhile many Cubans are demonstrating in memory in the memory of the decesased member of President John F. Kennedy’s family."
+         }
+      },
+      {  
+         "event_identifier":"cq-vietnam-escalates",
+         "title":"Vietnam Escalates",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/jfk-sad.jpg"
+         },
+         "start_date":{  
+            "month":"8",
+            "day":"5",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"Vietnam Escalates",
+            "text":"President Kennedy, despite previous promises to the American people, commits another 150,000 troops to Vietnam under pressure from the Pentagon to combat the Soviet threat. It’s been two months since the president’s brother was murdered. Angry protestors flood Washington Monument once again…"
+         }
+      },
+      {  
+         "event_identifier":"cq-berlin-buildup",
+         "title":"USSR Berlin Buildup",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/berlinBuildup.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"7",
+            "year":"1970"
+         },
+         "text":{  
+            "headline":"USSR Berlin Buildup",
+            "text":"Soviet forces are massing on the Eastern side of the Berlin Wall. West German Chancellor Konrad Adenauer asks for additional military support from the UN. The Kremlin has released no statements on it’s increased military presence."
+         }
+      },
+      {  
+         "event_identifier":"cq-lemay-president",
+         "title":"Curtis LeMay Elected President",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/lemay.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"7",
+            "year":"1972"
+         },
+         "text":{  
+            "headline":"Curtis LeMay Elected President",
+            "text":"General LeMay, former Chief of Staff of the Air Force in the Kennedy administration, and Vice Preisdential candidate under George Wallce in the 1968 election, was elected Presdient of the United States in a landslide victory against liberal anti-war president, Geroge McGovern. In his campaign victory speech LeMay remarked, “If you are going to use military force, then you ought to use overwhelming military force. Deliberately use too much; you’ll save lives, not only yours but your enemy’s too.”"
+         }
+      },
+      {  
+         "event_identifier":"cq-angola-bombings",
+         "title":"Angola Bombings",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/refugees.jpg"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"9",
+            "year":"1975"
+         },
+         "text":{  
+            "headline":"Angola Bombings",
+            "text":"The Angolan city of Luanda was firebombed by the United States Air Force throughout the day yesterday. A statement from the Pentagon reveals a communist extremist group, the MPLA, was the target of the strikes. The Kremlin has decried the strikes, announcing that approximately 5,000 of their troops in Luanda killed. Supporters of the MPLA militant group that was the target of the strikes, Soviet leadership is also demanding UN intervention, saying tens of thousands of civilians were killed or made refugees. Communist leadership is saying the strikes should be considered as a war crime by the United States. The Pentagon is denying the high civilian death toll, saying the Soviets are counting MPLA militants as civilian casualties."
+         }
+      },
+      {  
+         "event_identifier":"cq-un-reparations",
+         "title":"UN Votes Against Reparations",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/un-meeting.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"9",
+            "year":"1975"
+         },
+         "text":{  
+            "headline":"UN Votes Against Reparations",
+            "text":"The UN voted to deny the Soviet Union’s proposed war crime reparations against the United States for the Luanda bombings at a hearing this morning. The represetatives agreed the strikes in Angola were focused on military targets, and that the United States could not be held accountable for the minority of civilian deaths."
+         }
+      },
+      {  
+         "event_identifier":"cq-ussr-westberlin",
+         "title":"USSR Takes West Berlin",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/sovietBerlinAssault.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"4",
+            "year":"1976"
+         },
+         "text":{  
+            "headline":"USSR Takes West Berlin",
+            "text":"Soviet tanks smash through the Berlin Wall. Quickly conquering the undermanned UN defenses. The Kremlin claims the assault is a preemtive measure against what they believe to be a pending NATO invasion of East Germany. President LeMay, on the campaign trail for reelection, has returned to the white house to meet with the Joint Chiefs of Staff."
+         }
+      },
+      {  
+         "event_identifier":"cq-ussr-nuked",
+         "title":"United States Fires on The Soviet Union",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/mushroomCloud.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"6",
+            "year":"1976"
+         },
+         "text":{  
+            "headline":"United States Fires on The Soviet Union",
+            "text":"BREAKING NEWS: NATO missiles and airstrikes, in a widespread strike, launched on hundreds of military targets early this morning. The Pentagon says initial strikes crippled Soviet striking capability. Leningrad is only major city hit with nuclear warheads. Officials say it was too dangerous a military target to be left untouched. US Forces are at DEFCON 1, ready with defensive military action should the Soviet Union choose to respond. The United Nations is scrambling to diffuse tensions, while President LeMay has made no public announcements since the strike."
+         }
+      },
+      {  
+         "event_identifier":"cq-ussr-retaliates",
+         "title":"USSR Retaliates",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/laDestroyed.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"7",
+            "year":"1976"
+         },
+         "text":{  
+            "headline":"USSR Retaliates",
+            "text":"Los Angeles was hit with a nuclear missle fired from a Soviet submarine off the Western Coast of the United States. The Soviet Union has also successfully launched several nuclear missiles at military targets in Turkey, as well as civilian targets across Europe. Defense systems shot down missiles on their way to London and Amsterdam, but Paris has been completely destroyed. Patrolling US air force bombers over Russia quickly destroyed the underground Soviet missile sites after they revealed themselves to launch, destroying many before they could deliver their payloads. The US Navy has sunk the nuclear submarine that fired on Los Angeles, as well as several others along with West and East Coast that attempted to launch missiles onto US soil. The Pentagon has announced it believes the Soviet nuclear threat to now be completely eradicated."
+         }
+      },
+      {  
+         "event_identifier":"cq-ussr-surrenders",
+         "title":"USSR Surrenders",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/ussrsurrenders.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"9",
+            "year":"1976"
+         },
+         "text":{  
+            "headline":"USSR Surrenders",
+            "text":"Khruschev, in control of the Soviet Union for over 23 years, surrendered unconditionally to NATO yesterday evening as US air and ground forces closed in on the Moscow, while bombarding the Kremlin. President LeMay addressed the nation this morning, saying “To the millions who lost their lives to the Communist threat against world peace, your sacrifice will be forever remembered.”"
+         }
+      },
+      {  
+         "event_identifier":"cq-aom-established",
+         "title":"AOM Established",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/opec_logo.png"
+         },
+         "start_date":{  
+            "month":"5",
+            "day":"14",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"AOM Established",
+            "text":"United States troops have taken control of Eastern oil fields amid fears of remaining communist  resurgence causing a threat to the world economy. Together with the rest of NATO, the Oval Office has announced the creation of AOM, Allied Oil Management, an organization dedicated to managing the world’s most precious commodity, oil. Islamic groups, supposedly linked to communism, are rising up against the new organization in guerilla strikes across the middle east."
+         }
+      },
+     {  
+         "event_identifier":"cq-firestorm-revolts",
+         "title":"Cuban Firestorm Revolts",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cubaBurns.png"
+         },
+         "start_date":{  
+            "month":"12",
+            "day":"24",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"Cuban Firestorm Revolts",
+            "text":"Cuba reacts against US authorities in widespread revolts, demanding freedom. The United States Embassy is burned to the ground, and installed leadership is forced to leave the island. President LeMay orders new-aged technological firebombing across the island to quell the revolts, resulting in massive firestorms across the island. Gale force winds whip across the island from the SouthEast… Emergency services on Cuba are crippled by the airstrikes, leaving no emergency services to stop the fires from rapidly encompassing the entire island. Thousands flee the horrible conflagration via improvised boats, only to be redirected to “safe zones” on neighboring islands by US Coast Guard to wait out the blaze. Che Guerva and the rest of the guerillas disappear in the disaster."
+         }
+      },
+     {  
+         "event_identifier":"cq-iscom-attack",
+         "title":"ISCOM Attack on New York City",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/empireState.jpg"
+         },
+         "start_date":{  
+            "month":"4",
+            "day":"1",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"ISCOM Attack on New York City",
+            "text":"Islamic Communists set off a bomb at the base of the Empire State Building. Several are arrested, dozens are injured. One member of ISCOM survived the attack, he is arrested by NYPD on the street yelling, “Down with the Empire!”"
+         }
+      },
+     {  
+         "event_identifier":"cq-lemay-reelection",
+         "title":"LeMay Elected for Third Term",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/lemay-old.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"4",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"LeMay Elected for Third Term",
+            "text":"President LeMay, arguing for executive power given the Islamic Communist uprisings and threat to American freedom in the Middle East, is elected for a third term. Many political leaders within the US government and NATO are shocked, arguing it is against the constitution. But the public votes to keep LeMay, a strong military leader, at the helm."
+         }
+      },
+     {  
+         "event_identifier":"cq-starwars-arrest",
+         "title":"“Star Wars” Moviemaker Arrested",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/deathstar.jpg"
+         },
+         "start_date":{  
+            "month":"2",
+            "day":"18",
+            "year":"1981"
+         },
+         "text":{  
+            "headline":"“Star Wars” Moviemaker Arrested",
+            "text":"In San Diego, the new movie capital of the USA with Los Angeles still under reconstruction, George Lucas, prodcuer of the new film “Star Wars Episode IV: A New Hope” was arrested by the CIA for ISCOM involvement. Authories say the film was a propoganda terror attack meant to portray the United States as an evil capitalistic empire dominating the rest of the world since the defeat of the Soviet Union."
+         }
+      },
+     {  
+         "event_identifier":"cq-starwars-arrest",
+         "title":"Return to Cuba",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cuba_reconstruction.jpg"
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"23",
+            "year":"1981"
+         },
+         "text":{  
+            "headline":"Return to Cuba",
+            "text":"Cuba, declared a wasteland and suffering from continued firestorms from US military technology for the past year since the Firestorm Revolts, is being resettled by native Cuban refugees, who have been living in military safe zones since the firestorms. Several groups of American activists are also going to the island to rebuild. Among those going to the island are several prominent artists and civil rights leaders. Martin Luther King, despite many of his colleagues going to Cuba, in a speech yesterday said that he has “not given up hope,” in reference to the Civil Rights bill he and other civil rights leaders are pushing to Congress to be voted on in September next year.  The settlers face difficult times ahead in rebuilding on Cuba. The entirety of the island’s infrastructure was destroyed, leaving behind miles of rubble and debris."
+         }
+      },
+     {  
+         "event_identifier":"cq-world-union-formed",
+         "title":"World Union Formed",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/worldUnion.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"5",
+            "year":"1982"
+         },
+         "text":{  
+            "headline":"World Union Formed",
+            "text":"Europe, China, and the Russian States have banded together to form a new organization, the World Union. Their goal they say, is to unify an increasingly globalized humanity under one cooporative banner. President LeMay publicly denounces the group as “a reincarnation of communism,” saying the United States would not join the alliance. Despite being faced with severe AOM oil sanctions, Several prominent US allies, including Great Britain and France have left NATO in favor of the new Union."
+         }
+      },
+     {  
+         "event_identifier":"cq-scorched-earth",
+         "title":"Scorched Earth Festival",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/burning_man.jpg"
+         },
+         "start_date":{  
+            "month":"8",
+            "day":"26",
+            "year":"1982"
+         },
+         "text":{  
+            "headline":"Scorched Earth Festival",
+            "text":"Cuban settlers host a new event, called Scorched Earth. Many prominent American artists, World Union leaders, and reformers go to the island for the festival, where an effigy of a man is burned in front of the thousands of attendees. The festival is hosted in the fire-scorched ruins of Havanna, which have not been reconstructed under direction of new Cuban leaders, who want to preserve the ruins as a memory of their history. Currency is not allowed at the festival, it functions with a barter system. Attendees live amongst the ruins. Music, dancers, and art flourish at the new event."
+         }
+      },
+     {  
+         "event_identifier":"cq-rights-votedown",
+         "title":"Civil Rights Bill Voted Down",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/congress.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"11",
+            "year":"1982"
+         },
+         "text":{  
+            "headline":"Civil Rights Bill Voted Down",
+            "text":"Congress voted against a landmark civil rights bill yesterday afternoon. The bill would have granted African Americans the right to vote, and would have outlaws discrimination based on race, color, sex, religion, or national origin. Congressional leaders say the bill limited corporations unfairly, and would take job opportunities from American citizens."
+         }
+      },
+     {  
+         "event_identifier":"cq-mlkarrested",
+         "title":"MLK arrested by Police",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/rioting.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"13",
+            "year":"1982"
+         },
+         "text":{  
+            "headline":"MLK arrested by Police",
+            "text":"Massive race riots erupt across the nation. Rioters taking control of government buildings, burning American flags, and assaulting police in organized, guerilla raids. Martin Luther King, taken into custody at the start of the rioting for inciting violence, made a statement from his cell urging civil rights leaders to stop the violence. Among the rioters are more than African Americans, included are many unemployed immigrants who would have been affected by the civil rights bill."
+         }
+      },
+     {  
+         "event_identifier":"cq-peoplesmovement",
+         "title":"People’s Movement",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/national_Guard.png"
+         },
+         "start_date":{  
+            "month":"12",
+            "day":"23",
+            "year":"1982"
+         },
+         "text":{  
+            "headline":"People’s Movement",
+            "text":"Rioters have organized into what they are calling the “Peoples Movement.” Many US National Guard units have defected to the new group, which journalists are now calling the start to what could be a second civil war. The Peoples Movement outnumbers the US Army, and has taken control of Newark, Chicago, and most of San Diego. President LeMay is denouncing the group as traitors to the American way of life. US Army units have fortified Washington DC, but are under assault from surging Peoples Movement fighters."
+         }
+      },
+     {  
+         "event_identifier":"cq-chemical-attacks",
+         "title":"Chemical Attacks Hit Rioters",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/gasMaskCombat.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"5",
+            "year":"1983"
+         },
+         "text":{  
+            "headline":"Chemical Attacks Hit Rioters",
+            "text":"The United States Air Force launched a series of deadly chemical attacks on ares controlled by the Peoples Movement early this morning. Officials say the weapons are new high grade chemical technology, called Chichxulub, designed to mentally disable their targets. President LeMay demanded the Peoples Movement surrender, claiming the damage they have done to the American people constitutes the use of chemical weapons on their positions of power."
+         }
+      },
+      {  
+         "event_identifier":"cq-virus-devastation",
+         "title":"Chicxulub Rabies Virus Devastates Nation",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/zombies.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"10",
+            "year":"1983"
+         },
+         "text":{  
+            "headline":"Chicxulub Rabies Virus Devastates Nation",
+            "text":"Chicxulub is out of control. Citizens of the United States are ordered to evacuate as human rapies-causing Chicxulub virus spreads across country. Those infected exhibit the symptoms of rabies, resulting in violent cannibalism, lashing out uncontrollably at those around them, spreading the virus orally through bites from the infected. The White house has been evacuated after Washington DC was swarmed by infected civilians. The world looks on in shock as the disease spreads across the entire United States in a matter of days. Evacuation efforts are abandoned as all of North America is quarantined by World Union Peacekeepers. Most of the United States military is affected by the disease. President LeMay, and the remaining US forces are escorted by Peacekeepers to a refugee camp for Americans in Iceland."
+         }
+      },
+      {  
+         "event_identifier":"cq-lemay-trial",
+         "title":"LeMay On Trial for Genocide",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/walkingDead.jpg"
+         },
+         "start_date":{  
+            "month":"3",
+            "day":"18",
+            "year":"1983"
+         },
+         "text":{  
+            "headline":"LeMay On Trial for Genocide",
+            "text":"Chicxulub has wiped out the all of North America. Inhabitants now swarm the continent in hordes, hunting down survivors and infecting them through the oral spread of the disease. Evacuations have been called off, for fear of the disease spreading off the North American Continent. The quarantine is so far effective via sea, and a massive World Union military fortification at the Panama Canal. President LeMay is taken to trial by the World Union for Genocide, in Brussels. There he pleads innocent, arguing the gas reacted in a way their military research hadn’t anticipated. He is found guilty of genocide and war crimes, and sentenced to life imprisonment along with many of his top military advisors."
+         }
+      },
+      {  
+         "event_identifier":"cq-che-emerges",
+         "title":"Che Guerva Emerges from Hiding",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cheGuerva.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"14",
+            "year":"1983"
+         },
+         "text":{  
+            "headline":"Che Guerva Emerges from Hiding",
+            "text":"Ernesto Che Guerva has emerged from hiding in Cuba. After escaping from Guantanamo during the firestorm revolts, he and his colleagues managed to survive the firestorms by hiding in an underground military fortress, in caves near Sierra de Guira. Cuban settlers have known of Che’s presence for some time, as he has been integral in rebuilding the island. Cuban settlers swore secrecy to Che’s existence. His presence was kept secret from US intelligence officials for fear of being blamed for the Cuban Revolts. Guerva is now recognized publicly as one of the primary leaders of Cuba. He is also known as the founder of the Scorched Earth Festival."
+         }
+      },
+      {  
+         "event_identifier":"cq-basic-rights",
+         "title":"Basic Human Rights Act",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/worldUnionRelief.jpg"
+         },
+         "start_date":{  
+            "month":"4",
+            "day":"20",
+            "year":"1992"
+         },
+         "text":{  
+            "headline":"Basic Human Rights Act",
+            "text":"Che Guerva, wearing shoes with no socks in the World Union Courts of Brussels, announces the vote has passed for the new Basic Human Rights Act. It is voted through unanimously. Healthcare, food, education, shelter, and now regarded as essential for every human being. A new effort is now underway to provide the entire world with these now recongnized human rights. The World Union is directing a historic relief effort towards Africa, a wartorn continent where there is still rampant poverty. Parts of Asia are also being allocated substantial aid."
+         }
+      },
+      {  
+         "event_identifier":"cq-hurricane-samantha",
+         "title":"Hurricane Samantha Hits Cuba",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/hurricaneKatrina.jpg"
+         },
+         "start_date":{  
+            "month":"8",
+            "day":"25",
+            "year":"2005"
+         },
+         "text":{  
+            "headline":"Hurricane Samantha Hits Cuba",
+            "text":"Massive Hurricane Samantha devastates Cuba with flooding and storm damage. Led by Guerva, the Cubans once again begin rebuilding from the debris. Relief efforts immediately, supported by World Union aid workers."
+         }
+      },
+      {  
+         "event_identifier":"cq-environmental-protection",
+         "title":"Environmental Protection Initiative",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/environmentProtection.jpg"
+         },
+         "start_date":{  
+            "month":"2",
+            "day":"17",
+            "year":"2006"
+         },
+         "text":{  
+            "headline":"Environmental Protection Initiative",
+            "text":"In the wake of Hurricane Samantha, and with global warming becoming an increased threat to the planet, the World Union has announced the Environmental Protection Initiative. With military spending at an all time low, huge amounts of public funds have been made available for environmental subsidies, research, and restoration."
+         }
+      },
+      {  
+         "event_identifier":"cq-oil-sub",
+         "title":"Oil Substitute Discovered",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/newFuel.jpg"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"18",
+            "year":"2010"
+         },
+         "text":{  
+            "headline":"Oil Substitute Discovered",
+            "text":"Scientists at the World Institute announced yesterday they have discovered a new renewable substance capable of replacing oil completely. It is created through an easily replicated organic process that anybody could do from home. Each unit of the new energey harnesses five times the amount of energy of oil. After billions of dollars in reasearch efforts made possible by the Environmental Protection Initiative, World Union leaders are extending the research to find new potential applications to benefit humanity."
+         }
+      },
+      {  
+         "event_identifier":"cq-africa-worldunion",
+         "title":"Africa Joins the World Union",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/africaWorldUnion.jpg"
+         },
+         "start_date":{  
+            "month":"5",
+            "day":"2",
+            "year":"2013"
+         },
+         "text":{  
+            "headline":"Africa Joins the World Union",
+            "text":"Africa, once a series of independent states vying for power and striken by poverty, has joined the World Union. Human Basic Rights funds have bolstered the African economy dramatically, providing education and healthcare for millions of impoverished citizens that are now added to the workforce. Policymakers are hailing Africa’s progress as one of the greatest human achievements of all time."
+         }
+      },
+      {  
+         "event_identifier":"cq-che-oasses",
+         "title":"Ernesto Che Guerva Passes Away",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cheCrowd.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"3",
+            "year":"2017"
+         },
+         "text":{  
+            "headline":"Ernesto Che Guerva Passes Away",
+            "text":"Hailed as one of the greatest advocates of human progress, Ernesto Che Guerva passed away peacefully in the Havanna ruins late last night. A leader of the people - he rebuilt Cuba twice in his lifetime, not only as an administrator, but with manual labor. His contributions to human rights and world peace will echo throughout history."
+         }
+      },
+      {  
+         "event_identifier":"cq-na-resettlement",
+         "title":"North American Resettlement Begins",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/usResettlement.png"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"20",
+            "year":"2018"
+         },
+         "text":{  
+            "headline":"North American Resettlement Begins",
+            "text":"World Union Surveillence teams have found infected populations to be almost entirely deceased. The continent is desolate, and in ruins. WU Peacekeepers are setting up resettlement bases outside New York City, and San Francisco. The effort is slow to prevent reinfection from taking place. Several groups of survivors have already been found and are being rehabilitated."
+         }
+      },
    ]
 }

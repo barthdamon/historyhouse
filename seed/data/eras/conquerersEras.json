@@ -14,68 +14,94 @@
 		   }
 		},
 		{
-			"era_identifier": "cq-cuban-invasion",
-			"title": "Cuban Invasion",
+			"era_identifier": "cq-cuban-war",
+			"title": "Cuban War",
 		   "start_date": {
 		      "year":         "1962"
 		   },
 		   "end_date": {
-		      "year":         "1966"
+		      "year":         "1963"
 		   },
 		   "text": {
-		      "headline": "Cuban Invasion"
+		      "headline": "Cuban War"
 		   }
 		},
 		{
 			"era_identifier": "cq-berlin-escalation",
 			"title": "Berlin Escalation",
 		   "start_date": {
-		      "year":         "1968"
+		      "year":         "1976"
 		   },
 		   "end_date": {
-		      "year":         "1970"
+		      "year":         "1977"
 		   },
 		   "text": {
 		      "headline": "Berlin Escalation"
 		   }
 		},
 		{
-			"era_identifier": "cq-unpec-reorganization",
-			"title": "UNPEC Reorganization",
+			"era_identifier": "cq-aom-invasion",
+			"title": "AOM Invasion",
 		   "start_date": {
-		      "year":         "1974"
+		      "year":         "1979"
 		   },
 		   "end_date": {
 		      "year":         "1980"
 		   },
 		   "text": {
-		      "headline": "UNPEC Reorganization"
+		      "headline": "AOM Invasion"
 		   }
 		},
 		{
-			"era_identifier": "cq-second-civil-war",
-			"title": "Second US Civil War",
+			"era_identifier": "cq-iscom",
+			"title": "Islamic Communist Resurgence",
 		   "start_date": {
-		      "year":         "1990"
+		      "year":         "1979"
 		   },
 		   "end_date": {
-		      "year":         "1994"
+		      "year":         "1983"
 		   },
 		   "text": {
-		      "headline": "Second US Civil War"
+		      "headline": "Islamic Communist Resurgence"
 		   }
 		},
 		{
-			"era_identifier": "cq-american-desolation",
-			"title": "American Desloation",
+			"era_identifier": "cq-firestorm-revolts",
+			"title": "Cuban Firestorm Revolts",
 		   "start_date": {
-		      "year":         "1995"
+		      "year":         "1980"
+		   },
+		   "end_date": {
+		      "year":         "1981"
+		   },
+		   "text": {
+		      "headline": "Cuban Firestorm Revolts"
+		   }
+		},
+		{
+			"era_identifier": "cq-rights-riots",
+			"title": "US Rights Riots",
+		   "start_date": {
+		      "year":         "1982"
+		   },
+		   "end_date": {
+		      "year":         "1983"
+		   },
+		   "text": {
+		      "headline": "US Rights Riots"
+		   }
+		},
+		{
+			"era_identifier": "cq-chicxulub-desolation",
+			"title": "Chicxulub Desloation",
+		   "start_date": {
+		      "year":         "1984"
 		   },
 		   "end_date": {
 		      "year":         "2017"
 		   },
 		   "text": {
-		      "headline": "American Desolation"
+		      "headline": "Chicxulub Desolation"
 		   }
 		}
 	]
