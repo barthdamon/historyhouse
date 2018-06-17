@@ -45,13 +45,13 @@ class PlayerWindow extends Component {
       if (this.player.getInternalPlayer())
       {
         this.player.getInternalPlayer().pause();
-        console.log("Component update but shouldnt play, pausing");
+        //console.log("Component update but shouldnt play, pausing");
       }
     }
     else if (this.props.bIsPrimaryPlayer && this.player.getInternalPlayer())
     {
       this.player.getInternalPlayer().play();
-      console.log("Trying to play paused player");
+      //console.log("Trying to play paused player");
     }
   }
 
@@ -59,12 +59,20 @@ class PlayerWindow extends Component {
   {
     if (this.props.bIsPrimaryPlayer)
     {
+      this.player.getInternalPlayer().loop = false;
       if (!this.getShouldPlay())
       {
         this.player.getInternalPlayer().pause();
-        console.log("PROGRESS but shouldnt play, pausing");
+        //console.log("PROGRESS but shouldnt play, pausing");
       }
       this.props.onPrimaryProgress(p.playedSeconds);
+
+      let remaining = this.player.getDuration() - p.playedSeconds;
+      console.log("Remaining: " + remaining);
+      if (remaining <= 1)
+      {
+        this.props.onPrimaryFinished();
+      }
     }
     else
     {
@@ -82,15 +90,17 @@ class PlayerWindow extends Component {
 
   onFinished()
   {
+    console.log("ON FINISHED");
     if (this.props.bIsPrimaryPlayer)
     {
+      console.log("CALLING ON FINISHED");
       this.props.onPrimaryFinished();
     }
   }
 
   onPaused()
   {
-    console.log('PAUSED');
+    //console.log('PAUSED');
     if (this.props.bIsPrimaryPlayer && this.getShouldPlay())
     {
       //this.player.getInternalPlayer().play();
@@ -102,17 +112,13 @@ class PlayerWindow extends Component {
     const shouldPlay = !this.props.bIsExperiencePaused && !this.props.bBackgroundPlayerActive;
     if (this.props.bIsPrimaryPlayer)
     {
-      console.log("Should Play" + shouldPlay);
+      //console.log("Should Play" + shouldPlay);
     }
     return shouldPlay;
   }
 
   ref = player => {
     this.player = player;
-  }
-
-  containerRef = container => {
-    this.containerRef = container;
   }
 
 // black death occurs when source changes before players swap...
@@ -141,7 +147,8 @@ class PlayerWindow extends Component {
             autoplay: 0,
             autopause: 0,
             background: 1,
-            muted: 0
+            muted: 0,
+            loop: 0
           }
         }}
         className='react-player'
@@ -150,7 +157,7 @@ class PlayerWindow extends Component {
         height={heightString}
         url={this.props.src}
         playing={this.getShouldPlay()}
-        loop={this.props.loop}
+        loop={false}
         playbackRate={1}
         //progressInterval={500}
         //plays inline = false means it will try to go fullscreen...
