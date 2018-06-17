@@ -4,7 +4,7 @@
          "event_identifier":"cq-airstrikes",
          "title":"United States Air Force Strikes Cuba!",
          "media":{  
-            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/khruschevWithdrawsNews.jpg",
+            "url":"https://player.vimeo.com/video/275304653",
             "caption":"President Kennedy addresses the nation."
          },
          "start_date":{  
@@ -348,27 +348,11 @@
          "start_date":{  
             "month":"5",
             "day":"14",
-            "year":"1980"
+            "year":"1979"
          },
          "text":{  
             "headline":"AOM Established",
             "text":"United States troops have taken control of Eastern oil fields amid fears of remaining communist  resurgence causing a threat to the world economy. Together with the rest of NATO, the Oval Office has announced the creation of AOM, Allied Oil Management, an organization dedicated to managing the world’s most precious commodity, oil. Islamic groups, supposedly linked to communism, are rising up against the new organization in guerilla strikes across the middle east."
-         }
-      },
-     {  
-         "event_identifier":"cq-firestorm-revolts",
-         "title":"Cuban Firestorm Revolts",
-         "media":{  
-            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cubaBurns.png"
-         },
-         "start_date":{  
-            "month":"12",
-            "day":"24",
-            "year":"1980"
-         },
-         "text":{  
-            "headline":"Cuban Firestorm Revolts",
-            "text":"Cuba reacts against US authorities in widespread revolts, demanding freedom. The United States Embassy is burned to the ground, and installed leadership is forced to leave the island. President LeMay orders new-aged technological firebombing across the island to quell the revolts, resulting in massive firestorms across the island. Gale force winds whip across the island from the SouthEast… Emergency services on Cuba are crippled by the airstrikes, leaving no emergency services to stop the fires from rapidly encompassing the entire island. Thousands flee the horrible conflagration via improvised boats, only to be redirected to “safe zones” on neighboring islands by US Coast Guard to wait out the blaze. Che Guerva and the rest of the guerillas disappear in the disaster."
          }
       },
      {  
@@ -401,6 +385,22 @@
          "text":{  
             "headline":"LeMay Elected for Third Term",
             "text":"President LeMay, arguing for executive power given the Islamic Communist uprisings and threat to American freedom in the Middle East, is elected for a third term. Many political leaders within the US government and NATO are shocked, arguing it is against the constitution. But the public votes to keep LeMay, a strong military leader, at the helm."
+         }
+      },
+      {  
+         "event_identifier":"cq-firestorm-revolts",
+         "title":"Cuban Firestorm Revolts",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cubaBurns.png"
+         },
+         "start_date":{  
+            "month":"12",
+            "day":"24",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"Cuban Firestorm Revolts",
+            "text":"Cuba reacts against US authorities in widespread revolts, demanding freedom. The United States Embassy is burned to the ground, and installed leadership is forced to leave the island. President LeMay orders new-aged technological firebombing across the island to quell the revolts, resulting in massive firestorms across the island. Gale force winds whip across the island from the SouthEast… Emergency services on Cuba are crippled by the airstrikes, leaving no emergency services to stop the fires from rapidly encompassing the entire island. Thousands flee the horrible conflagration via improvised boats, only to be redirected to “safe zones” on neighboring islands by US Coast Guard to wait out the blaze. Che Guerva and the rest of the guerillas disappear in the disaster."
          }
       },
      {  
@@ -690,6 +690,6 @@
             "headline":"North American Resettlement Begins",
             "text":"World Union Surveillence teams have found infected populations to be almost entirely deceased. The continent is desolate, and in ruins. WU Peacekeepers are setting up resettlement bases outside New York City, and San Francisco. The effort is slow to prevent reinfection from taking place. Several groups of survivors have already been found and are being rehabilitated."
          }
-      },
+      }
    ]
 }
