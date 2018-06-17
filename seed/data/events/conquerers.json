@@ -420,7 +420,7 @@
          }
       },
      {  
-         "event_identifier":"cq-starwars-arrest",
+         "event_identifier":"cq-returnto-cuba",
          "title":"Return to Cuba",
          "media":{  
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cuba_reconstruction.jpg"
@@ -660,7 +660,7 @@
          }
       },
       {  
-         "event_identifier":"cq-che-oasses",
+         "event_identifier":"cq-che-passes",
          "title":"Ernesto Che Guerva Passes Away",
          "media":{  
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/conquerers/cheCrowd.jpg"

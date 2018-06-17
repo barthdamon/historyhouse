@@ -30,8 +30,8 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["cq-one"],
-		era_identifiers: ["cq-vietnam-war", "cq-cuban-invasion","cq-berlin-escalation","cq-unpec-reorganization","cq-second-civil-war","cq-american-desolation"],
+		event_identifiers: ["cq-airstrikes", "cq-florida-airfields", "cq-cuba-invaded", "cq-us-takes-havanna", "cq-guantanamo-assaulted", "cq-castro-killed", "cq-rfk-mayor", "cq-cuban-reforms", "cq-cuba-congress-state", "cq-jfkvietnam-assurances", "cq-rfk-kidnapped", "cq-rfk-murdered", "cq-vietnam-escalates", "cq-berlin-buildup", "cq-lemay-president", "cq-angola-bombings", "cq-un-reparations", "cq-ussr-westberlin", "cq-ussr-nuked", "cq-ussr-retaliates", "cq-ussr-surrenders", "cq-aom-established", "cq-firestorm-revolts", "cq-iscom-attack", "cq-lemay-reelection", "cq-starwars-arrest", "cq-returnto-cuba", "cq-world-union-formed", "cq-scorched-earth", "cq-rights-votedown", "cq-mlkarrested", "cq-peoplesmovement", "cq-chemical-attacks", "cq-virus-devastation", "cq-lemay-trial", "cq-che-emerges", "cq-basic-rights", "cq-hurricane-samantha", "cq-environmental-protection", "cq-oil-sub", "cq-africa-worldunion", "cq-che-passes", "cq-na-resettlement"],
+		era_identifiers: ["cq-vietnam-war", "cq-cuban-war", "cq-berlin-escalation", "cq-aom-invasion", "cq-iscom", "cq-firestorm-revolts", "cq-rights-riots", "cq-chicxulub-desolation"],
 		b_is_reality: false
 	}
 ];
