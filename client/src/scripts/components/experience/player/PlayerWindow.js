@@ -159,7 +159,7 @@ class PlayerWindow extends Component {
         playing={this.getShouldPlay()}
         loop={false}
         playbackRate={1}
-        //progressInterval={500}
+        progressInterval={500}
         //plays inline = false means it will try to go fullscreen...
         playsinline={true}
         volume={1}
