@@ -15,6 +15,7 @@ class Timeline extends Component {
 	constructor(props) {
 		super(props);
 		this.tryPlayMusic = this.tryPlayMusic.bind(this);
+		this.toggleFullscreen = this.toggleFullscreen.bind(this);
 	}
 
 	componentWillUnmount() {
@@ -54,7 +55,15 @@ class Timeline extends Component {
 		this.tryPlayMusic();
   	}
 
+  	toggleFullscreen()
+	{
+		this.props.onFullScreenChange(!this.props.bIsExperienceFullscreen);
+	}
+
 	render() {
+
+		let fullscreenIconName = this.props.bIsExperienceFullscreen ? 'compress' : 'expand';
+
 		return (
 			<div>
 				<Menu>
@@ -69,6 +78,9 @@ class Timeline extends Component {
 			    <Menu.Item>
 			      <Button icon={'sitemap'} onClick={this.props.showDecisiontree}/>
 			    </Menu.Item>
+			    <Menu.Item>
+			      <Button icon={fullscreenIconName} onClick={this.toggleFullscreen}/>
+			    </Menu.Item>
 			  </Menu>
 				<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
 				</div>
@@ -79,6 +91,7 @@ class Timeline extends Component {
 
 function mapStateToProps(state) {
    return {
+   	bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
    };
 }
 
@@ -87,6 +100,7 @@ function mapStateToProps(state) {
 function mapDispatchToProps(dispatch) {
 	return {
 		showDecisiontree: () => {dispatch(actions.toggleDecisionTree(true))},
+		onFullScreenChange: (isFull) => {dispatch(actions.toggleExperienceFullScreen(isFull))},
 		restartExperience: () => {dispatch(actions.restartExperience())}
 	};
 }
