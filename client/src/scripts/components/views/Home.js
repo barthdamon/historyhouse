@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { Grid, Button, Header, Image, Dimmer, Loader } from 'semantic-ui-react';
 
+import MobileDetect from 'mobile-detect';
+
 import actions from '../../redux/actions';
 
 import ExperienceSelection from './ExperienceSelection';
@@ -24,7 +26,17 @@ class Home extends Component {
 
   getHomeView()
   {
-    if (this.props.availableExperiences)
+    var md = new MobileDetect(window.navigator.userAgent);
+    if (md.mobile() != null)
+    {
+      return (<Header
+                as='h3'
+                >
+                Mobile Under Construction... Please view on a desktop browser.
+              </Header>
+      );
+    }
+    else if (this.props.availableExperiences)
     {
       var availableExperiences = this.props.availableExperiences.map((selection) => {
         let selectionKey = selection.experience_identifier;
