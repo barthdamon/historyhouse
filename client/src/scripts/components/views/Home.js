@@ -27,17 +27,16 @@ class Home extends Component {
   getHomeView()
   {
     var md = new MobileDetect(window.navigator.userAgent);
-    // if (md.mobile() != null)
-    // {
-    //   return (<Header
-    //             as='h3'
-    //             >
-    //             Mobile Under Construction... Please view on a desktop browser.
-    //           </Header>
-    //   );
-    // }
-    //else 
-    if (this.props.availableExperiences)
+    if (md.mobile() != null)
+    {
+      return (<Header
+                as='h3'
+                >
+                Mobile Updates pending... Please view on a desktop browser.
+              </Header>
+      );
+    }
+    else if (this.props.availableExperiences)
     {
       var availableExperiences = this.props.availableExperiences.map((selection) => {
         let selectionKey = selection.experience_identifier;
