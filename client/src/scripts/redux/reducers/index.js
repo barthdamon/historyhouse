@@ -13,6 +13,7 @@ let reducer = (state = {}, action) => {
       		bIsExperiencePaused: true,
       		bDecisionTreeActive: false,
       		result: null,
+      		skipToTime: null,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	selectedExperience: null,
@@ -40,6 +41,7 @@ let reducer = (state = {}, action) => {
       		bIsExperiencePaused: true,
       		bDecisionTreeActive: false,
       		result: null,
+      		skipToTime: null,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	selectedExperience: action.selectedExperience,
@@ -75,6 +77,20 @@ let reducer = (state = {}, action) => {
 			return Object.assign({}, state, {
 	      	bIsExperienceFullscreen: action.bIsExperienceFullscreen,
 	      	bLoadingViewShowing: false
+      	})
+			break;
+		case 'SKIP_TO_NEXT_CHOICE':
+
+			var choiceTime = 0;
+			var choices = state.currentChoices;
+			choices.sort((choiceA, choiceB) => {
+				return choiceA.time_to_present < choiceB.time_to_present;
+			})
+
+			let skipTime = choices[0].time_to_present - 8;
+
+			return Object.assign({}, state, {
+				skipToTime: skipTime
       	})
 			break;		
 		case 'TOGGLE_EXPERIENCE_PAUSED':
@@ -112,7 +128,8 @@ let reducer = (state = {}, action) => {
 	      	primaryVideoElapsed: elapsed,
 	      	currentAvailableChoices: availableChoices,
 	      	currentAvailableMediaOptions: availableMediaOptions,
-	      	bLoadingViewShowing: false
+	      	bLoadingViewShowing: false,
+	      	skipToTime: null
       	})
 			break;
 		case 'PRIMARY_VIDEO_FINISH':

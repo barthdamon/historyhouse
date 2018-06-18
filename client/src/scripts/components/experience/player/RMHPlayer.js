@@ -31,7 +31,7 @@ class RMHPlayer extends Component {
     onDuration: PropTypes.func.isRequired,
     onFinished: PropTypes.func.isRequired,
     nextPotentialBranches: PropTypes.array,
-
+    skipToTime: PropTypes.number,
     playerHeight: PropTypes.number.isRequired,
     playerWidth: PropTypes.number.isRequired,
     bIsExperiencePaused: PropTypes.bool.isRequired,
@@ -97,6 +97,7 @@ class RMHPlayer extends Component {
         bBackgroundPlayerActive={this.props.selectedMediaOption != null}
         bIsExperiencePaused={this.props.bIsExperiencePaused}
         bIsPrimaryPlayer={isPrimaryPlayer}
+        skipToTime={this.props.skipToTime}
       />
     )
   }

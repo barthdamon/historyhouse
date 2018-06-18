@@ -23,6 +23,15 @@ let actions = {
 		}
 	},
 
+	skipToNextChoice: () => {
+		return (dispatch, getState) => {
+			//console.log("Restart experience");
+			dispatch({
+				type: 'SKIP_TO_NEXT_CHOICE'
+			});
+		}
+	},
+
 	restartExperience: () => {
 		return (dispatch, getState) => {
 			//console.log("Restart experience");

@@ -19,7 +19,8 @@ class PlayerWindow extends Component {
     onPrimaryDuration: PropTypes.func.isRequired,
     onPrimaryFinished: PropTypes.func.isRequired,
     bBackgroundPlayerActive: PropTypes.bool.isRequired,
-    bIsExperiencePaused: PropTypes.bool.isRequired
+    bIsExperiencePaused: PropTypes.bool.isRequired,
+    skipToTime: PropTypes.number
   };
 
   constructor(props) {
@@ -40,6 +41,11 @@ class PlayerWindow extends Component {
 
   componentDidUpdate(prevProps, prevState, snapshot)
   {
+    if (this.props.bIsPrimaryPlayer && prevProps.skipToTime == null && this.props.skipToTime)
+    {
+      this.player.getInternalPlayer().setCurrentTime(this.props.skipToTime);
+    }
+
     if (!this.getShouldPlay())
     {
       if (this.player.getInternalPlayer())

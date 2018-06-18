@@ -18,8 +18,10 @@ class ExperienceControls extends Component {
 		this.formatSecondsString = this.formatSecondsString.bind(this);
 		this.togglePaused = this.togglePaused.bind(this);
 		this.toggleFullscreen = this.toggleFullscreen.bind(this);
+		this.skipToChoice = this.skipToChoice.bind(this);
 		this.showDecisionTree = this.showDecisionTree.bind(this);
 		this.onMouseMove = this.onMouseMove.bind(this);
+		this.getSkipToChoiceButton = this.getSkipToChoiceButton.bind(this);
 		this.state={
 			bControlsVisible: true,
 			currentCount: 0
@@ -45,6 +47,11 @@ class ExperienceControls extends Component {
 	showDecisionTree()
 	{
 		this.props.showDecisiontree();
+	}
+
+	skipToChoice()
+	{
+		this.props.skipToNextChoice();
 	}
 
 	onMouseMove(event)
@@ -88,6 +95,24 @@ class ExperienceControls extends Component {
 	  	let secondsString = seconds >= 10 ? seconds : '0' + seconds;
 	  	let minutesString = minutes >= 10 ? minutes : '0' + minutes;
 	  	return minutesString + ':' + secondsString;
+	}
+
+	getSkipToChoiceButton()
+	{
+		if (this.props.currentChoices && this.props.currentChoices.length > 0)
+		{
+			return (
+	    		<Button 
+	    			onClick={this.skipToChoice} 
+	    			// style={{marginLeft: '0px'}} 
+	    			icon={'random'}
+	    		/>
+			);
+		}
+		else
+		{
+			return (<div></div>);
+		}
 	}
 
   render() {
@@ -158,10 +183,13 @@ class ExperienceControls extends Component {
 				    			icon={playIconName}
 				    		/>
 						</Grid.Column>
-				      <Grid.Column width={5}>
+				      <Grid.Column width={3}>
 						</Grid.Column>
 						<Grid.Column width={2} style={{paddingLeft: '0px'}}>
-				    		<Button 
+							{this.getSkipToChoiceButton()}
+						</Grid.Column>
+						<Grid.Column width={2} style={{paddingLeft: '0px'}}>
+							<Button 
 				    			onClick={this.toggleFullscreen} 
 				    			// style={{marginLeft: '0px'}} 
 				    			icon={fullscreenIconName}
@@ -192,6 +220,7 @@ function mapDispatchToProps(dispatch) {
 	return {
 		toggleExperiencePaused: (inPaused) => {dispatch(actions.toggleExperiencePaused(inPaused))},
 		onFullScreenChange: (isFull) => {dispatch(actions.toggleExperienceFullScreen(isFull))},
+		skipToNextChoice: () => {dispatch(actions.skipToNextChoice())},
 		showDecisiontree: () => {dispatch(actions.toggleDecisionTree(true))}
 	};
 }

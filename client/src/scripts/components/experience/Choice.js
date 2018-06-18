@@ -23,6 +23,21 @@ class Choice extends Component {
     this.onChoiceClicked = this.onChoiceClicked.bind(this);
   }
 
+  componentWillUnmount() {
+    if (this.audio)
+    {
+      this.audio.pause();
+    }
+  }
+
+  componentWillMount()
+  {
+    this.audio = new Audio("https://s3-us-west-1.amazonaws.com/historyhouse/audio/experience/to-the-point.mp3");
+    this.audio.volume = 0.75;
+    this.audio.loop = false;
+    this.audio.play();
+  }
+
   onChoiceClicked()
   {
 //    console.log("Choice");
@@ -54,8 +69,8 @@ class Choice extends Component {
           <Grid.Column width={12} style={columnStyle}>
             <CircularProgressBar
               styles={{
-                textTitle: { fontSize: '14px', fill: 'black' },
-                text: { fontSize: '12px' }   
+                textTitle: { fontSize: '14px', fill: 'teal' },
+                text: { fontSize: '14px', fill: 'teal' }   
               }}
               textTitle={this.props.choice.title}
               percentage={timeRemainingPercentage}

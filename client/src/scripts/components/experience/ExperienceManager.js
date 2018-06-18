@@ -166,6 +166,7 @@ class ExperienceManager extends Component {
 							{
 							   this.primaryPlayer = player;
 							}}}
+							skipToTime={this.props.skipToTime}
 							playerHeight={this.props.windowDimensions.playerHeight}
 							playerWidth={this.props.windowDimensions.playerWidth}
 							currentBranch={this.props.currentBranch}
@@ -206,10 +207,12 @@ class ExperienceManager extends Component {
 					    		<div>
 									{this.getAvailableChoices(this.props.currentAvailableChoices)}
 								</div>
+								<div>
+									{this.getAvailableMediaOption(this.props.currentAvailableMediaOptions)}
+								</div>
 					    	</Grid.Column>
 					    	<Grid.Column width={4} style={optionColumnStyle}>
 					    		<div>
-									{this.getAvailableMediaOption(this.props.currentAvailableMediaOptions)}
 								</div>
 					    	</Grid.Column>
 					   </Grid.Row>
@@ -235,7 +238,8 @@ function mapStateToProps(state) {
    	bIsExperiencePaused: state.reducer.bIsExperiencePaused,
    	primaryVideoElapsed: state.reducer.primaryVideoElapsed,
    	primaryVideoDuration: state.reducer.primaryVideoDuration,
-   	bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen
+   	bIsExperienceFullscreen: state.reducer.bIsExperienceFullscreen,
+   	skipToTime: state.reducer.skipToTime
    	// Props that logic in reducer decides:
    };
 }

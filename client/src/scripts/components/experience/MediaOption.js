@@ -23,6 +23,21 @@ class MediaOption extends Component {
     this.onOptionClicked = this.onOptionClicked.bind(this);
   }
 
+  componentWillUnmount() {
+    if (this.audio)
+    {
+      this.audio.pause();
+    }
+  }
+
+  componentWillMount()
+  {
+    this.audio = new Audio("https://s3-us-west-1.amazonaws.com/historyhouse/audio/experience/to-the-point.mp3");
+    this.audio.volume = 0.75;
+    this.audio.loop = false;
+    this.audio.play();
+  }
+
   onOptionClicked()
   {
     console.log("OPTION CLICKED!");
@@ -90,10 +105,11 @@ class MediaOption extends Component {
           </Grid.Column>
           <Grid.Column width={12} style={columnStyle}>
             <Header 
-              as='h4'
+              as='h3'
               textAlign='center'
+              color={'teal'}
             >
-              {this.props.mediaOption.title}
+              {"View " + this.props.mediaOption.title}
             </Header>
           </Grid.Column>
           <Grid.Column width={2} style={columnStyle}>
