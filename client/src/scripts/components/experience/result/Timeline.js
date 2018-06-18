@@ -35,7 +35,7 @@ class Timeline extends Component {
 			// console.log("Playing background music: " + this.props.background_music_url);
 			this.audio = new Audio(this.props.result.title.background_music_url);
 			this.audio.volume = 0.5;
-			//this.audio.loop = true;
+			this.audio.loop = true;
 			this.audio.play();
 		}
    }

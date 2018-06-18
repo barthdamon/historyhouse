@@ -69,7 +69,7 @@ class PlayerWindow extends Component {
 
       let remaining = this.player.getDuration() - p.playedSeconds;
       console.log("Remaining: " + remaining);
-      if (remaining <= 1)
+      if (remaining <= 2)
       {
         this.props.onPrimaryFinished();
       }
