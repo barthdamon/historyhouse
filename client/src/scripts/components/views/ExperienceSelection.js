@@ -34,8 +34,7 @@ class ExperienceSelection extends Component {
 						<Image 
 							src={this.props.experience.preview_image}
 							centered
-							fluid
-							// style={{height:'100%', width:'auto'}}
+							style={{height:'100%', width:'auto'}}
 						/>
 					</Link>
 				</Grid.Column>
