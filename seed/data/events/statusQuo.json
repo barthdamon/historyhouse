@@ -626,7 +626,7 @@
             "headline":"President Trump Pulls out of Iran Deal",
             "text":" "
          }
-      }
+      },
       {  
          "event_identifier":"us-leaves-un-human-rights",
          "title":"US Leaving UN Human Rights Council",
@@ -642,7 +642,6 @@
             "headline":"US Leaving UN Human Rights Council",
             "text":" "
          }
-      }
-      
+      }   
    ]
 }
