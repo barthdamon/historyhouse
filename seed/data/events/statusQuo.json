@@ -627,5 +627,22 @@
             "text":" "
          }
       }
+      {  
+         "event_identifier":"us-leaves-un-human-rights",
+         "title":"US Leaving UN Human Rights Council",
+         "media":{  
+            "url":"https://www.youtube.com/watch?v=EZMcZhtFlDk"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"20",
+            "year":"2018"
+         },
+         "text":{  
+            "headline":"US Leaving UN Human Rights Council",
+            "text":" "
+         }
+      }
+      
    ]
 }
