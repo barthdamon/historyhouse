@@ -18,6 +18,62 @@ let choices = [
 		time_to_present: 286,
 		available_timeframe: -1,
 	},
+	{
+		choice_identifier: "choice-three",
+		title: "Remove No Wish",
+		selected_branch_identifier: "branch-three",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four",
+		title: "No Changes",
+		selected_branch_identifier: "branch-two-kruresponds",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-high",
+		title: "High Ground",
+		selected_branch_identifier: "branch-two-kruresponds-higherground",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-firm",
+		title: "Stay Firm",
+		selected_branch_identifier: "branch-two-kruresponds-stayfirm",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-firm-whiteout",
+		title: "Whiteout",
+		selected_branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-firm-sixtysix",
+		title: "Order 66",
+		selected_branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-firm-givebag",
+		title: "Give Bag",
+		selected_branch_identifier: "branch-four",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-four-firm-reachforgun",
+		title: "Grab your gun",
+		selected_branch_identifier: "branch-four",
+		time_to_present: 286,
+		available_timeframe: -1,
+	},
 ];
 
 exports.presetData = choices;

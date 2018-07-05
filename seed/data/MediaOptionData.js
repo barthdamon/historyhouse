@@ -23,6 +23,26 @@ let mediaOptions = [
 		media_type: "pdf",
 		time_to_present: 48,
 		available_timeframe: 5
+	},
+	{
+		media_option_identifier: "letter-to-khruschev",
+		title: "Range",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/kInformingKhru.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 48,
+		available_timeframe: 5
+	},
+	{
+		media_option_identifier: "kru-threat-response",
+		title: "Range",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/kruThreatResponse.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 48,
+		available_timeframe: 5
 	}
 ];
 

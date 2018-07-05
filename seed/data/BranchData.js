@@ -25,10 +25,10 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "blockade",
-		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0&loop=0",
-		media_option_identifiers: [],
-		choice_identifiers: [],
-		branch_result_identifier: "status-quo"
+		video_url: "https://player.vimeo.com/video/278400987?background=1&muted=0&loop=0",
+		media_option_identifiers: ["letter-to-khruschev"],
+		choice_identifiers: ["choice-two-high", "choice-two-firm"],
+		default_choice_identifier: "choice-two-firm"
 	},
 	{
 		branch_identifier: "branch-three",
@@ -43,22 +43,70 @@ let branches = [
 		choice_identifiers: [],
 		branch_result_identifier: "allout-strike"
 	},
+	{
+		branch_identifier: "branch-four",
+		title: "Remove No Wish...",
+		preview_description: "Stay aggressive with our wording.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/strike.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "strikes",
+		video_url: "https://player.vimeo.com/video/274789116?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "status-quo"		
+	},
+	{
+		branch_identifier: "branch-two-kruresponds",
+		title: "No Letter Changes",
+		preview_description: "We can't have Khruschev thinking we are being too unreasonable",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/strike.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "strikes",
+		video_url: "https://player.vimeo.com/video/274789116?background=1&muted=0&loop=0",
+		media_option_identifiers: ["kru-threat-response"],
+		choice_identifiers: ["choice-two-high", "choice-two-firm"],
+		branch_result_identifier: "allout-strike"		
+	},
+	{
+		branch_identifier: "branch-two-kruresponds-higherground",
+		title: "Higher Ground",
+		preview_description: "Show Soviet aggression to the world.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/blockade.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "higher ground",
+		video_url: "https://player.vimeo.com/video/278401575?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "higher-ground"
+	},
+	{
+		branch_identifier: "branch-two-kruresponds-stayfirm",
+		title: "Stay Firm",
+		preview_description: "Follow through with the blockade, despite Soviet threats.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/blockade.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "stay firm",
+		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: ["choice-four-firm-whiteout", "choice-four-firm-sixtysix"]
+	},
+	{
+		branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse",
+		title: "Stay Firm",
+		preview_description: "Follow through with the blockade, despite Soviet threats.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/blockade.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "stay firm",
+		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: []
+	},
+
 ];
 
 exports.presetData = branches;
-
-	// title: String,
-	// experience_identifier: String,
-	// branch_identifier: String,
-	// description: String,
-	// video_url: String,
-	// media_option_identifiers: [String],
-	// choice_identifiers: [String],
-	// // If default choice is valid will be selected if user takes too long to choose
-	// default_choice_identifier: String,
-	// default_choice_timeout: Number,
-	// // what loops after the branch is over and waiting for choices...
-	// lingering_video_loop_url: String,
-	// // only valid if this is the last branch in a path...
-	// branch_result_identifier: String
-
