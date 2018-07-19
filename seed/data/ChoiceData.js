@@ -69,7 +69,7 @@ let choices = [
 	},
 	{
 		choice_identifier: "choice-four-firm-reachforgun",
-		title: "Grab your gun",
+		title: "Keep Bag",
 		selected_branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse-noBag",
 		time_to_present: 66,
 		available_timeframe: -1,
