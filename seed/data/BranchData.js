@@ -91,20 +91,48 @@ let branches = [
 		experience_identifier: "cuban-missile-crises",
 		description: "stay firm",
 		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0&loop=0",
-		media_option_identifiers: [],
-		choice_identifiers: ["choice-four-firm-whiteout", "choice-four-firm-sixtysix"]
+		media_option_identifiers: ["the-football"],
+		choice_identifiers: ["choice-four-firm-whiteout", "choice-four-firm-sixtysix"],
+		default_choice_identifier: "choice-four-firm-sixtysix"
 	},
 	{
 		branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse",
-		title: "Stay Firm",
-		preview_description: "Follow through with the blockade, despite Soviet threats.",
+		title: "Apocalypse",
+		preview_description: "The world has changed...",
 		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/blockade.jpg",
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
-		description: "stay firm",
+		description: "apocalypse",
 		video_url: "https://player.vimeo.com/video/274789981?background=1&muted=0&loop=0",
 		media_option_identifiers: [],
-		choice_identifiers: []
+		choice_identifiers: ["choice-four-firm-givebag", "choice-four-firm-reachforgun"],
+		default_choice_identifier: "choice-four-firm-reachforgun"
+	},
+	{
+		branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse-giveBag",
+		title: "Give Bag",
+		preview_description: "Just give these people what they want and get back to the bunker...",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/bag.png",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "give bag",
+		video_url: "https://player.vimeo.com/video/280638207?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "apocalypse"
+	},
+	{
+		branch_identifier: "branch-two-kruresponds-stayfirm-apocalypse-noBag",
+		title: "Keep Bag",
+		preview_description: "You have a gun. Don't give him your bag!",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/noBag.png",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "keep bag",
+		video_url: "https://player.vimeo.com/video/280638186?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "apocalypse"
 	},
 
 ];
