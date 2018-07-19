@@ -27,8 +27,8 @@ let branches = [
 		description: "blockade",
 		video_url: "https://player.vimeo.com/video/278400987?background=1&muted=0&loop=0",
 		media_option_identifiers: ["letter-to-khruschev"],
-		choice_identifiers: ["choice-two-high", "choice-two-firm"],
-		default_choice_identifier: "choice-two-firm"
+		choice_identifiers: ["choice-two-removeWish", "choice-two-noChanges"],
+		default_choice_identifier: "choice-two-noChanges"
 	},
 	{
 		branch_identifier: "branch-three",

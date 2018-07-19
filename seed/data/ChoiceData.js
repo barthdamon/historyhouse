@@ -19,14 +19,14 @@ let choices = [
 		available_timeframe: -1,
 	},
 	{
-		choice_identifier: "choice-three",
+		choice_identifier: "choice-two-removeWish",
 		title: "Remove No Wish",
-		selected_branch_identifier: "branch-three",
+		selected_branch_identifier: "branch-four",
 		time_to_present: 122,
 		available_timeframe: -1,
 	},
 	{
-		choice_identifier: "choice-four",
+		choice_identifier: "choice-two-noChanges",
 		title: "No Changes",
 		selected_branch_identifier: "branch-two-kruresponds",
 		time_to_present: 122,
