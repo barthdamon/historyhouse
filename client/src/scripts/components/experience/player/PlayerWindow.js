@@ -59,6 +59,11 @@ class PlayerWindow extends Component {
       this.player.getInternalPlayer().play();
       //console.log("Trying to play paused player");
     }
+
+    if (!prevProps.bIsPrimaryPlayer && this.props.bIsPrimaryPlayer)
+    {
+      this.onDuration(this.player.getDuration());
+    }
   }
 
   onProgress(p)

@@ -64,10 +64,10 @@ let branches = [
 		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
 		description: "strikes",
-		video_url: "https://player.vimeo.com/video/274789116?background=1&muted=0&loop=0",
+		video_url: "https://player.vimeo.com/video/280662068?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-threat-response"],
 		choice_identifiers: ["choice-two-high", "choice-two-firm"],
-		branch_result_identifier: "allout-strike"		
+		branch_result_identifier: "allout-strike"
 	},
 	{
 		branch_identifier: "branch-two-kruresponds-higherground",
@@ -133,8 +133,7 @@ let branches = [
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "apocalypse"
-	},
-
+	}
 ];
 
 exports.presetData = branches;

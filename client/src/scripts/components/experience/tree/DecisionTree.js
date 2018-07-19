@@ -176,7 +176,7 @@ class DecisionTree extends Component {
         <Circle
           x={inBranchGraphConfig.branchDisplay.points[2]}
           y={inBranchGraphConfig.branchDisplay.points[3]}
-          fill={'green'}
+          fill={'red'}
           radius={inBranchGraphConfig.branchDisplay.resultNodeWidth}
         />
       );
@@ -190,7 +190,7 @@ class DecisionTree extends Component {
           y={inBranchGraphConfig.branchDisplay.points[3]}
           width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
           height={inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2}
-          fill={'yellow'}
+          fill={'blue'}
           onClick={() => {this.onPreviewItemClicked(result)}}
         />
       );
@@ -207,7 +207,7 @@ class DecisionTree extends Component {
   getNodesForBranch(inBranchGraphConfig)
   {
     //console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
-    let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'red' : 'green';
+    let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'white' : 'red';
     let branchIdentifier = inBranchGraphConfig.branch.branch_identifier;
     let toolTipX = (inBranchGraphConfig.branchDisplay.points[0] + inBranchGraphConfig.branchDisplay.points[2]) / 2;
     let toolTipY = (inBranchGraphConfig.branchDisplay.points[1] + inBranchGraphConfig.branchDisplay.points[3]) / 2;
@@ -253,7 +253,7 @@ class DecisionTree extends Component {
         x={inToolTip.centerPoint[0]}
         y={inToolTip.centerPoint[1]}
         fontSize={24}
-        fill={'white'}
+        fill={'black'}
         text={inToolTip.title}
       />
     );
@@ -282,7 +282,7 @@ class DecisionTree extends Component {
             <Circle
               x={100}
               y={300}
-              fill={'blue'}
+              fill={'white'}
               radius={30 * this.state.treeScale}
               onClick={() => {
                 //console.log("start clicked");
