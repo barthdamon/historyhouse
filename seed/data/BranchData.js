@@ -43,19 +43,8 @@ let branches = [
 		choice_identifiers: [],
 		branch_result_identifier: "allout-strike"
 	},
-	{
-		branch_identifier: "branch-four",
-		title: "Remove No Wish...",
-		preview_description: "Stay aggressive with our wording.",
-		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/generalsAdvising.jpg",
-		branch_length: 1,
-		experience_identifier: "cuban-missile-crises",
-		description: "strikes",
-		video_url: "https://player.vimeo.com/video/274789116?background=1&muted=0&loop=0",
-		media_option_identifiers: [],
-		choice_identifiers: [],
-		branch_result_identifier: "status-quo"		
-	},
+
+	//POST LETTER CHANGES
 	{
 		branch_identifier: "branch-two-kruresponds",
 		title: "No Letter Changes",
@@ -133,7 +122,62 @@ let branches = [
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "apocalypse"
+	},
+
+	// POST BLOCKADE
+	{
+		branch_identifier: "branch-four",
+		title: "Remove No Wish...",
+		preview_description: "Stay aggressive with our wording.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/generalsAdvising.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "remove no wish",
+		video_url: "https://player.vimeo.com/video/280792963?background=1&muted=0&loop=0",
+		media_option_identifiers: ["kru-first-response", "kru-second-response"],
+		choice_identifiers: ["choice-five-privateDeal", "choice-five-noTurkey"],
+		default_choice_identifier: "choice-four-noChanges"	
+	},
+	{
+		branch_identifier: "branch-four-private-deal",
+		title: "Private Deal",
+		preview_description: "Last ditch effort for diplomacy.",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/debating1.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "private deal",
+		video_url: "https://player.vimeo.com/video/280834992?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "status-quo"
+	},
+	{
+		branch_identifier: "branch-four-no-turkey",
+		title: "No Turkey",
+		preview_description: "The United States needs to draw the line somewhere...",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/debating3.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "no turkey",
+		video_url: "https://player.vimeo.com/video/280801765?background=1&muted=0&loop=0",
+		media_option_identifiers: ["letter-to-khruschev"],
+		choice_identifiers: ["choice-five-noTurkey-meetMary", "choice-five-noTurkey-noMary"],
+		default_choice_identifier: "choice-five-noTurkey-meetMary"
+	},
+	{
+		branch_identifier: "branch-four-no-turkey-postMary",
+		title: "Interrupted...",
+		preview_description: "....",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/jfkPostMarylin.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "interrupted",
+		video_url: "https://player.vimeo.com/video/280833494?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "stalemate"
 	}
+
 ];
 
 exports.presetData = branches;

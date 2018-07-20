@@ -32,36 +32,52 @@ let results = [
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["cq-airstrikes", "cq-florida-airfields", "cq-cuba-invaded", "cq-us-takes-havanna", "cq-guantanamo-assaulted", "cq-castro-killed", "cq-rfk-mayor", "cq-cuban-reforms", "cq-cuba-congress-state", "cq-jfkvietnam-assurances", "cq-rfk-kidnapped", "cq-rfk-murdered", "cq-vietnam-escalates", "cq-berlin-buildup", "cq-lemay-president", "cq-angola-bombings", "cq-un-reparations", "cq-ussr-westberlin", "cq-ussr-nuked", "cq-ussr-retaliates", "cq-ussr-surrenders", "cq-aom-established", "cq-firestorm-revolts", "cq-iscom-attack", "cq-lemay-reelection", "cq-starwars-arrest", "cq-returnto-cuba", "cq-world-union-formed", "cq-scorched-earth", "cq-rights-votedown", "cq-mlkarrested", "cq-peoplesmovement", "cq-chemical-attacks", "cq-virus-devastation", "cq-lemay-trial", "cq-che-emerges", "cq-basic-rights", "cq-hurricane-samantha", "cq-environmental-protection", "cq-oil-sub", "cq-africa-worldunion", "cq-che-passes", "cq-na-resettlement"],
 		era_identifiers: ["cq-vietnam-war", "cq-cuban-war", "cq-berlin-escalation", "cq-aom-invasion", "cq-iscom", "cq-firestorm-revolts", "cq-rights-riots", "cq-chicxulub-desolation"],
-		b_is_reality: false
+		b_is_reality: false,
+		video_narration_url: "https://player.vimeo.com/video/276933678"
 	},
 	{
 		result_identifier: "higher-ground",
 		title: "Higher Ground",
 		preview_description: "Kill them with kindness...",
-		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/USFlagIsland.png",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/higherGround.jpg",
 		"text": {
 	       "headline": "Higher Ground",
 	       "text":     "kill them with kindness..."
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["cq-airstrikes", "cq-florida-airfields", "cq-cuba-invaded", "cq-us-takes-havanna", "cq-guantanamo-assaulted", "cq-castro-killed", "cq-rfk-mayor", "cq-cuban-reforms", "cq-cuba-congress-state", "cq-jfkvietnam-assurances", "cq-rfk-kidnapped", "cq-rfk-murdered", "cq-vietnam-escalates", "cq-berlin-buildup", "cq-lemay-president", "cq-angola-bombings", "cq-un-reparations", "cq-ussr-westberlin", "cq-ussr-nuked", "cq-ussr-retaliates", "cq-ussr-surrenders", "cq-aom-established", "cq-firestorm-revolts", "cq-iscom-attack", "cq-lemay-reelection", "cq-starwars-arrest", "cq-returnto-cuba", "cq-world-union-formed", "cq-scorched-earth", "cq-rights-votedown", "cq-mlkarrested", "cq-peoplesmovement", "cq-chemical-attacks", "cq-virus-devastation", "cq-lemay-trial", "cq-che-emerges", "cq-basic-rights", "cq-hurricane-samantha", "cq-environmental-protection", "cq-oil-sub", "cq-africa-worldunion", "cq-che-passes", "cq-na-resettlement"],
-		era_identifiers: ["cq-vietnam-war", "cq-cuban-war", "cq-berlin-escalation", "cq-aom-invasion", "cq-iscom", "cq-firestorm-revolts", "cq-rights-riots", "cq-chicxulub-desolation"],
+		event_identifiers: ["jfk-kgb-assasination", "kru-claims-disappointment", "russia-leads", "african-socialist-revolutions", "trilateral-commission-exposed", "fairness-doctrine-repeal-withheld", "citizens-united-fails", "noriega-exposed", "second-african-socialist-revoultions", "iran-womens-rights", "trilaterial-redistribution"],
+		era_identifiers: ["african-revolutions", "great-exposure", "neverending-revolution", "wealth-shift"],
 		b_is_reality: false
 	},
 	{
 		result_identifier: "apocalypse",
 		title: "Apocalypse",
-		preview_description: "Kill them with kindness...",
-		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/USFlagIsland.png",
+		preview_description: "The end of all things...?",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/washingtonDestroyed.jpg",
 		"text": {
-	       "headline": "Higher Ground",
-	       "text":     "kill them with kindness..."
+	       "headline": "Apocalypse",
+	       "text":     "The end of all things...?"
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["cq-airstrikes", "cq-florida-airfields", "cq-cuba-invaded", "cq-us-takes-havanna", "cq-guantanamo-assaulted", "cq-castro-killed", "cq-rfk-mayor", "cq-cuban-reforms", "cq-cuba-congress-state", "cq-jfkvietnam-assurances", "cq-rfk-kidnapped", "cq-rfk-murdered", "cq-vietnam-escalates", "cq-berlin-buildup", "cq-lemay-president", "cq-angola-bombings", "cq-un-reparations", "cq-ussr-westberlin", "cq-ussr-nuked", "cq-ussr-retaliates", "cq-ussr-surrenders", "cq-aom-established", "cq-firestorm-revolts", "cq-iscom-attack", "cq-lemay-reelection", "cq-starwars-arrest", "cq-returnto-cuba", "cq-world-union-formed", "cq-scorched-earth", "cq-rights-votedown", "cq-mlkarrested", "cq-peoplesmovement", "cq-chemical-attacks", "cq-virus-devastation", "cq-lemay-trial", "cq-che-emerges", "cq-basic-rights", "cq-hurricane-samantha", "cq-environmental-protection", "cq-oil-sub", "cq-africa-worldunion", "cq-che-passes", "cq-na-resettlement"],
-		era_identifiers: ["cq-vietnam-war", "cq-cuban-war", "cq-berlin-escalation", "cq-aom-invasion", "cq-iscom", "cq-firestorm-revolts", "cq-rights-riots", "cq-chicxulub-desolation"],
+		event_identifiers: ["world-at-war", "fallout-wasteland", "mutant-uprising", "mutant-mecca", "mutant-society", "hitler-returns", "apex-man", "alien-visit", "second-mutant-uprising"],
+		era_identifiers: ["fall-of-man", "mutant-resurgence", "mutant-subjugation"],
+		b_is_reality: false
+	},
+	{
+		result_identifier: "stalemate",
+		title: "Stalemate",
+		preview_description: "If the cold war continued...",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/stalemate.jpg",
+		"text": {
+	       "headline": "Stalemate",
+	       "text":     "If the cold war continued..."
+	   },
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+		experience_identifier: "cuban_missile_crises",
+		event_identifiers: ["ecomcon-coup", "sub-fires-pearl-harbor", "china-blamed", "war-with-china", "gladio-uprising-ussr", "three-nations", "unending-war", "massive-surveillence", "am-com", "new-grammer", "soviets-end-war"],
+		era_identifiers: ["cold-war", "gladio-uprising", "big-brother"],
 		b_is_reality: false
 	},
 ];

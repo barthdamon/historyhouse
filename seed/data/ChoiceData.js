@@ -74,6 +74,36 @@ let choices = [
 		time_to_present: 66,
 		available_timeframe: -1,
 	},
+	//BEGIN POST BLOCKADE
+	{
+		choice_identifier: "choice-five-privateDeal",
+		title: "Private Deal",
+		selected_branch_identifier: "branch-four-private-deal",
+		time_to_present: 330,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-five-noTurkey",
+		title: "No Turkey",
+		selected_branch_identifier: "branch-four-no-turkey",
+		time_to_present: 330,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-five-noTurkey-meetMary",
+		title: "Okay...",
+		selected_branch_identifier: "branch-four-no-turkey-postMary",
+		time_to_present: 61,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-five-noTurkey-noMary",
+		title: "No.",
+		selected_branch_identifier: "branch-four-no-turkey-postMary",
+		time_to_present: 61,
+		available_timeframe: -1,
+	}
+
 ];
 
 exports.presetData = choices;

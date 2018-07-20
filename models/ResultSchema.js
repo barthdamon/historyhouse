@@ -20,7 +20,8 @@ var resultSchema = mongoose.Schema({
 	background_music_url: String,
 	event_identifiers: [String],
 	era_identifiers: [String],
-	b_is_reality: Boolean
+	b_is_reality: Boolean,
+	video_narration_url: String
 });
 
 mongoose.model('Result', resultSchema);

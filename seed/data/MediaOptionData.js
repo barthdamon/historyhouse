@@ -54,6 +54,26 @@ let mediaOptions = [
 		time_to_present: 179,
 		available_timeframe: 5
 	},
+	{
+		media_option_identifier: "kru-first-response",
+		title: "Khrushchev Letter",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/firstLetterImage.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 42,
+		available_timeframe: 5
+	},
+	{
+		media_option_identifier: "kru-second-response",
+		title: "Kremlin Telegram",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/secondLetterImage.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 126,
+		available_timeframe: 5
+	}
 ];
 
 exports.presetData = mediaOptions;
