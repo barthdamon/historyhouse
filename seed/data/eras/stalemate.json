@@ -1,0 +1,43 @@
+{
+	"eras": [
+		{
+			"era_identifier": "china-trade-war",
+			"title": "Chinese Trade War ",
+		   "start_date": {
+		      "year":         "1963"
+		   },
+		   "end_date": {
+		      "year":         "1967"
+		   },
+		   "text": {
+		      "headline": "Chinese Trade War"
+		   }
+		},
+		{
+			"era_identifier": "eastern-uprisings",
+			"title": "Eastern Uprisings",
+		   "start_date": {
+		      "year":         "1967"
+		   },
+		   "end_date": {
+		      "year":         "1969"
+		   },
+		   "text": {
+		      "headline": "Eastern Uprisings"
+		   }
+		},
+		{
+			"era_identifier": "big-brother",
+			"title": "Big Brother",
+		   "start_date": {
+		      "year":         "1984"
+		   },
+		   "end_date": {
+		      "year":         "2018"
+		   },
+		   "text": {
+		      "headline": "Big Brother"
+		   }
+		}
+	]
+}

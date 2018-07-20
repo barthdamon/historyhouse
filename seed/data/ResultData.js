@@ -76,8 +76,8 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["ecomcon-coup", "sub-fires-pearl-harbor", "china-blamed", "war-with-china", "gladio-uprising-ussr", "three-nations", "unending-war", "massive-surveillence", "am-com", "new-grammer", "soviets-end-war"],
-		era_identifiers: ["cold-war", "gladio-uprising", "big-brother"],
+		event_identifiers: ["ecomcon-coup", "soviets-withdraw", "sub-fires-pearl-harbor", "trade-war-china", "capitalism-end", "gladio-uprising-ussr", "three-nations", "massive-surveillence", "war-changes", "new-grammer"],
+		era_identifiers: ["china-trade-war", "eastern-uprisings", "big-brother"],
 		b_is_reality: false
 	},
 ];
