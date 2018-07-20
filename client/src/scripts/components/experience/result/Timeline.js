@@ -4,7 +4,9 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import actions from '../../../redux/actions';
 import { Link } from 'react-router-dom';
-import { Grid, Menu, Button } from 'semantic-ui-react';
+import { Grid, Menu, Button, Modal } from 'semantic-ui-react';
+
+import ReactPlayer from 'react-player/lib/players/Vimeo';
 
 class Timeline extends Component {
 
@@ -16,6 +18,7 @@ class Timeline extends Component {
 		super(props);
 		this.tryPlayMusic = this.tryPlayMusic.bind(this);
 		this.toggleFullscreen = this.toggleFullscreen.bind(this);
+		this.getViewNarrationMenuItem = this.getViewNarrationMenuItem.bind(this);
 	}
 
 	componentWillUnmount() {
@@ -43,6 +46,7 @@ class Timeline extends Component {
 
 	componentDidMount() 
 	{
+
 		//console.log(this.props.result);
 		window.loadTimeline(this.props.result);
 		this.tryPlayMusic();
@@ -58,6 +62,54 @@ class Timeline extends Component {
   	toggleFullscreen()
 	{
 		this.props.onFullScreenChange(!this.props.bIsExperienceFullscreen);
+	}
+
+	ref = player => {
+   	this.player = player;
+  	}
+
+	getViewNarrationMenuItem()
+	{
+		if (this.props.result.title.video_narration_url != null)		
+		{
+			return (
+				<Menu.Item>
+			      <Modal trigger={<Button icon={'play'} onClick={() => {this.audio.pause();}}/>}>
+				    <Modal.Header>Narration</Modal.Header>
+				    <Modal.Content image>
+						<ReactPlayer
+				        ref={this.ref}
+				        vimeoConfig={{
+				          // playerOptions: {
+				          //   autoplay: 0,
+				          //   autopause: 0,
+				          //   background: 1,
+				          //   muted: 0,
+				          //   loop: 0
+				          // }
+				        }}
+				        className='react-player'
+				        controls={true}
+				        // width={100}
+				        // height={heightString}
+				        url={this.props.result.title.video_narration_url}
+				        playing={true}
+				        loop={false}
+				        playbackRate={1}
+				        progressInterval={1000}
+				        playsinline={true}
+				        volume={1}
+				        muted={false}
+				       />
+				    </Modal.Content>
+				  </Modal>
+			   </Menu.Item>
+			);
+		}
+		else
+		{
+			return (<div></div>);
+		}
 	}
 
 	render() {
@@ -81,6 +133,7 @@ class Timeline extends Component {
 			    <Menu.Item>
 			      <Button icon={fullscreenIconName} onClick={this.toggleFullscreen}/>
 			    </Menu.Item>
+			    {this.getViewNarrationMenuItem()}
 			  </Menu>
 				<div id='timeline-embed' style={{width: "100%", height: "600px"}}>
 				</div>
