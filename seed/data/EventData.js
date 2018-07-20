@@ -10,7 +10,10 @@ let higherGround = require('./events/higherGround.json');
 let stalemate = require('./events/stalemate.json');
 
 let events = statusQuo.events;
-Array.prototype.push.apply(events, conquerers.events, apocalypse.events, higherGround.events, stalemate.events);
+Array.prototype.push.apply(events, conquerers.events);
+Array.prototype.push.apply(events, apocalypse.events);
+Array.prototype.push.apply(events, higherGround.events);
+Array.prototype.push.apply(events, stalemate.events);
 
 
 exports.presetData = events;

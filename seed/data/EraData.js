@@ -10,6 +10,9 @@ let higherGround = require('./eras/higherGroundEras.json');
 let stalemate = require('./eras/stalemateEras.json');
 
 let eras = statusQuo.eras;
-Array.prototype.push.apply(eras, conquerers.eras, apocalypse.eras, higherGround.eras, stalemate.eras);
+Array.prototype.push.apply(eras, conquerers.eras);
+Array.prototype.push.apply(eras, apocalypse.eras);
+Array.prototype.push.apply(eras, higherGround.eras);
+Array.prototype.push.apply(eras, stalemate.eras);
 
 exports.presetData = eras;

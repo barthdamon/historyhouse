@@ -46,7 +46,7 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["jfk-kgb-assasination", "kru-claims-disappointment", "russia-leads", "african-socialist-revolutions", "trilateral-commission-exposed", "fairness-doctrine-repeal-withheld", "citizens-united-fails", "noriega-exposed", "second-african-socialist-revoultions", "iran-womens-rights", "trilaterial-redistribution"],
+		event_identifiers: ["jfk-kgb-assasination", "kru-claims-disappointment", "russia-leads", "african-socialist-revolutions", "citizens-united-fails", "fairness-doctrine-reinstated", "trilateral-commission-exposed",  "trilaterial-redistribution", "second-african-socialist-revoultions"],
 		era_identifiers: ["african-revolutions", "trilateral-redistribution", "second-african-revolutions"],
 		b_is_reality: false
 	},
@@ -76,7 +76,7 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["ecomcon-coup", "soviets-withdraw", "sub-fires-pearl-harbor", "trade-war-china", "capitalism-end", "gladio-uprising-ussr", "three-nations", "massive-surveillence", "war-changes", "new-grammer"],
+		event_identifiers: ["ecomcon-coup", "soviets-withdraw", "sub-fires-pearl-harbor", "trade-war-china", "capitalism-end", "gladio-uprising-ussr", "three-nations", "massive-surveys", "war-changes", "new-grammar"],
 		era_identifiers: ["china-trade-war", "eastern-uprisings", "big-brother"],
 		b_is_reality: false
 	},
