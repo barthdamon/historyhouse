@@ -1,68 +1,55 @@
 {
 	"eras": [
 		{
-			"era_identifier": "vietnam-war",
-			"title": "Vietnam War ",
+			"era_identifier": "nuclear-fallout",
+			"title": "Nuclear Fallout",
 		   "start_date": {
-		      "year":         "1955"
+		      "year":         "1962"
 		   },
 		   "end_date": {
-		      "year":         "1975"
+		      "year":         "1996"
 		   },
 		   "text": {
-		      "headline": "Vietnam War"
+		      "headline": "Nuclear Fallout"
 		   }
 		},
 		{
-			"era_identifier": "iran-hostage-crises",
-			"title": "Iran Hostage Crises",
+			"era_identifier": "mutant-uprisings",
+			"title": "Mutant Uprisings",
 		   "start_date": {
-		      "year":         "1979"
+		      "year":         "1985"
 		   },
 		   "end_date": {
-		      "year":         "1981"
+		      "year":         "1988"
 		   },
 		   "text": {
-		      "headline": "Iran Hostage Crises"
+		      "headline": "Mutant Uprisings"
 		   }
 		},
 		{
-			"era_identifier": "gulf-war",
-			"title": "Gulf War",
+			"era_identifier": "church-of-pure",
+			"title": "Church of the Pure",
 		   "start_date": {
-		      "year":         "1990"
+		      "year":         "2005"
 		   },
 		   "end_date": {
-		      "year":         "1991"
+		      "year":         "2018"
 		   },
 		   "text": {
-		      "headline": "Gulf War"
+		      "headline": "Church of the Pure"
 		   }
 		},
 		{
-			"era_identifier": "iraq-war",
-			"title": "Iraq War",
+			"era_identifier": "great-partnership",
+			"title": "The Great Partnership",
 		   "start_date": {
-		      "year":         "2003"
+		      "year":         "2012"
 		   },
 		   "end_date": {
-		      "year":         "2011"
+		      "year":         "2018"
 		   },
 		   "text": {
-		      "headline": "Iraq War"
-		   }
-		},
-		{
-			"era_identifier": "syria-war",
-			"title": "Syrian Civil War",
-		   "start_date": {
-		      "year":         "2011"
-		   },
-		   "end_date": {
-		      "year":         "2019"
-		   },
-		   "text": {
-		      "headline": "Syrian Civil War"
+		      "headline": "The Great Partnership"
 		   }
 		}
 	]

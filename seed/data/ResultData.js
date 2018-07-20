@@ -61,8 +61,8 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["world-at-war", "fallout-wasteland", "mutant-uprising", "mutant-mecca", "mutant-society", "hitler-returns", "apex-man", "alien-visit", "second-mutant-uprising"],
-		era_identifiers: ["fall-of-man", "mutant-resurgence", "mutant-subjugation"],
+		event_identifiers: ["world-at-war", "fallout-wasteland", "survivors-surface", "mutant-uprising", "mutant-mecca", "hitler-returns", "apex-man", "alien-visit", "second-mutant-uprising"],
+		era_identifiers: ["nuclear-fallout", "mutant-uprisings", "church-of-pure", "great-partnership"],
 		b_is_reality: false
 	},
 	{
