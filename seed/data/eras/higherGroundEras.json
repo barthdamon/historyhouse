@@ -1,68 +1,42 @@
 {
 	"eras": [
 		{
-			"era_identifier": "vietnam-war",
-			"title": "Vietnam War ",
+			"era_identifier": "african-revolutions",
+			"title": "African Revolutions",
 		   "start_date": {
-		      "year":         "1955"
+		      "year":         "1976"
 		   },
 		   "end_date": {
-		      "year":         "1975"
+		      "year":         "1980"
 		   },
 		   "text": {
-		      "headline": "Vietnam War"
+		      "headline": "African Revolutions"
 		   }
 		},
 		{
-			"era_identifier": "iran-hostage-crises",
-			"title": "Iran Hostage Crises",
-		   "start_date": {
-		      "year":         "1979"
-		   },
-		   "end_date": {
-		      "year":         "1981"
-		   },
-		   "text": {
-		      "headline": "Iran Hostage Crises"
-		   }
-		},
-		{
-			"era_identifier": "gulf-war",
-			"title": "Gulf War",
+			"era_identifier": "trilateral-redistribution",
+			"title": "Trilateral Redistribution",
 		   "start_date": {
 		      "year":         "1990"
 		   },
 		   "end_date": {
-		      "year":         "1991"
+		      "year":         "2018"
 		   },
 		   "text": {
-		      "headline": "Gulf War"
+		      "headline": "Trilateral Redistribution"
 		   }
 		},
 		{
-			"era_identifier": "iraq-war",
-			"title": "Iraq War",
+			"era_identifier": "second-african-revolutions",
+			"title": "Second African Revolutions",
 		   "start_date": {
-		      "year":         "2003"
+		      "year":         "1995"
 		   },
 		   "end_date": {
-		      "year":         "2011"
+		      "year":         "2002"
 		   },
 		   "text": {
-		      "headline": "Iraq War"
-		   }
-		},
-		{
-			"era_identifier": "syria-war",
-			"title": "Syrian Civil War",
-		   "start_date": {
-		      "year":         "2011"
-		   },
-		   "end_date": {
-		      "year":         "2019"
-		   },
-		   "text": {
-		      "headline": "Syrian Civil War"
+		      "headline": "Second African Revolutions"
 		   }
 		}
 	]

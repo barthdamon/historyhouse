@@ -47,7 +47,7 @@ let results = [
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["jfk-kgb-assasination", "kru-claims-disappointment", "russia-leads", "african-socialist-revolutions", "trilateral-commission-exposed", "fairness-doctrine-repeal-withheld", "citizens-united-fails", "noriega-exposed", "second-african-socialist-revoultions", "iran-womens-rights", "trilaterial-redistribution"],
-		era_identifiers: ["african-revolutions", "great-exposure", "neverending-revolution", "wealth-shift"],
+		era_identifiers: ["african-revolutions", "trilateral-redistribution", "second-african-revolutions"],
 		b_is_reality: false
 	},
 	{
