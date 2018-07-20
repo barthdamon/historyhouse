@@ -20,6 +20,7 @@ const TREE_SPACING_UNIT_LENGTH = 100;
 const BRANCH_WIDTH_MULTIPLIER = 10;
 const CHOICE_NODE_RADIUS_MULTIPLIER = 10;
 const TIMELINE_NODE_WIDTH_MULTIPLIER = 100;
+const TIMELINE_START_OFFSET = {x: 100, y: 200};
 
 class DecisionTree extends Component {
 
@@ -72,7 +73,7 @@ class DecisionTree extends Component {
   {
     this.branchGraphConfigs = [];
     var newConfigs = [];
-    this.getBranchGraphData(this.props.rootExperienceBranch, {x: 100, y: 300}, -1, newConfigs);
+    this.getBranchGraphData(this.props.rootExperienceBranch, TIMELINE_START_OFFSET, -1, newConfigs);
     this.branchGraphConfigs = newConfigs;
   }
 
@@ -95,7 +96,8 @@ class DecisionTree extends Component {
     newBranchGraphConfig.branchDisplay = {
       // points are display in an array with x,y sequentially for each point...
       points: [inStartPoint.x, inStartPoint.y, endPoint.x, endPoint.y],
-      lineWidth: inBranch.branch_length * BRANCH_WIDTH_MULTIPLIER * scale,
+      // lineWidth: inBranch.branch_length * BRANCH_WIDTH_MULTIPLIER * scale,
+      lineWidth: BRANCH_WIDTH_MULTIPLIER * scale,
       resultNodeWidth: inBranch.branch_length * CHOICE_NODE_RADIUS_MULTIPLIER * scale,
       timelineNodeWidth: inBranch.branch_length * TIMELINE_NODE_WIDTH_MULTIPLIER * scale
     };
@@ -184,14 +186,17 @@ class DecisionTree extends Component {
     else if (inBranchGraphConfig.branch.branch_result_identifier)
     {
       let result = this.props.experienceData.results[inBranchGraphConfig.branch.branch_result_identifier];
+      let nodeHeight = inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2;
       return (
         <Rect
           x={inBranchGraphConfig.branchDisplay.points[2]}
-          y={inBranchGraphConfig.branchDisplay.points[3]}
+          y={inBranchGraphConfig.branchDisplay.points[3] - (nodeHeight / 2)}
           width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
-          height={inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2}
+          height={nodeHeight}
           fill={'blue'}
           onClick={() => {this.onPreviewItemClicked(result)}}
+          // onMouseOver={(ref) => {this.onToolTipMouseOver(branchIdentifier, title, toolTipPoint, branchColor)}}
+          // onMouseLeave={(ref) => {this.onToolTipMouseLeave(branchIdentifier)}}
         />
       );
     }
@@ -280,8 +285,8 @@ class DecisionTree extends Component {
         <Layer>
           <Group>
             <Circle
-              x={100}
-              y={300}
+              x={TIMELINE_START_OFFSET.x}
+              y={TIMELINE_START_OFFSET.y}
               fill={'white'}
               radius={30 * this.state.treeScale}
               onClick={() => {

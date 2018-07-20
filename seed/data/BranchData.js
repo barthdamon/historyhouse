@@ -130,7 +130,7 @@ let branches = [
 		title: "Remove No Wish...",
 		preview_description: "Stay aggressive with our wording.",
 		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/generalsAdvising.jpg",
-		branch_length: 1,
+		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "remove no wish",
 		video_url: "https://player.vimeo.com/video/280792963?background=1&muted=0&loop=0",
