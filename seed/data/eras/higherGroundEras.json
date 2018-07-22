@@ -38,6 +38,19 @@
 		   "text": {
 		      "headline": "Second African Revolutions"
 		   }
+		},
+		{
+			"era_identifier": "resource-scarcity",
+			"title": "The Great Resource Scarcity",
+		   "start_date": {
+		      "year":         "1995"
+		   },
+		   "end_date": {
+		      "year":         "2018"
+		   },
+		   "text": {
+		      "headline": "The Great Resource Scarcity"
+		   }
 		}
 	]
 }

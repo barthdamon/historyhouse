@@ -138,12 +138,108 @@
          "start_date":{  
             "month":"7",
             "day":"23",
-            "year":"1995"
+            "year":"1991"
          },
          "text":{  
             "headline":"Second African Revolutions",
             "text":"Several African nations, having recently gone through socialist revolutions, are again experiencing political and social upheaval. After several years of stagnant economic growth in the Congo, Mobutu Sese Seku is now seen as a corrupt ruler. New revolutionaries are up in arms in the name of the people."
          }
-      }  
+      },
+      {  
+         "event_identifier":"middle-class-rises",
+         "title":"Middle Class Rises",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/wealth-redistribution.jpg"
+         },
+         "start_date":{  
+            "month":"4",
+            "day":"21",
+            "year":"1993"
+         },
+         "text":{  
+            "headline":"Middle Class Rises",
+            "text":"Following the example of the Trilateral redistribution, and faced with mounting revolutionary pressures, nations across the globe have instituded large scale wealth redistribution to huge segments of the previously poor population. The equivalent of an economic adrenaline injection, housing projects, commercial progress, and consumption reach historic heights. Supply chains are under strain as the population of the world reaches an, on average, higher standard of living."
+         }
+      },
+      {  
+         "event_identifier":"resource-scarcity",
+         "title":"The Great Resource Scarcity",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/resource_scarcity.jpg"
+         },
+         "start_date":{  
+            "month":"2",
+            "day":"22",
+            "year":"1995"
+         },
+         "text":{  
+            "headline":"The Great Resource Scarcity",
+            "text":"Under the new pressure of a higher standard of living across the globe, resources are becoming dangerously scarce. Companies fight for profits under new redistribution taxes, using whatever means necessary to generate enough food and consumer goods to support what is now a vacuum of consumption. Environmental standards have eroded in sheer desperation, leaving vast swaths of previously fertile farmland to become unsuitable for agriculture or livestock. Now that the entire population of the world is living what was previously only a Western way of life, greenhouse gases have risen to an unprecedented level. This pollution is accelerating the destruction of ecosystems across the planet."
+         }
+      },
+      {  
+         "event_identifier":"big-hurricane",
+         "title":"Hurricane Alexandria",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/bigHurricane.jpg"
+         },
+         "start_date":{  
+            "month":"8",
+            "day":"23",
+            "year":"2005"
+         },
+         "text":{  
+            "headline":"Hurricane Alexandria",
+            "text":"The earth responds to the mounting pressure on finite resources. Hurricane Alexandria devestates the Southern coast of the United States. Evacuations and rescue efforts are underway as the ocean swells to cover almost the entire state of Louisiana and Florida underwater."
+         }
+      },
+      {  
+         "event_identifier":"dust-storms",
+         "title":"Dust Storms",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/duststormcity.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"12",
+            "year":"2008"
+         },
+         "text":{  
+            "headline":"Dust Storms",
+            "text":"Deadly dust storms that last for hours, some up to one hundred miles wide, are raging across the midwest of the United States, as well as many agriculturally depleted areas of Europe and Asia. Thousands are suffocating in the long-lasting storms. Worldwide governments are issuing air filters to as many citizens and public areas as possible, as the storms begin to appear routinely."
+         }
+      },
+      {  
+         "event_identifier":"consumption-treaty",
+         "title":"Treaty of Consumption",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/consumption-treat.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"6",
+            "year":"2010"
+         },
+         "text":{  
+            "headline":"Treaty of Consumption",
+            "text":"World leaders band together to form a new Treaty of Consumption. Synthetic foods, and other advances are taking over for the lack of agricultural output, but issues of pollution and depletion of non-food resources such as lumber and water are still carrying on unchecked in many parts of the world to support the larger than ever middle class. The treaty aims to set limitations on how much an individual can consume. Scientists say the treaty may be too late, and that the damage to earth, causing storms and crippling it’s renewable resources, may be irreversable…"
+         }
+      },
+      {  
+         "event_identifier":"escaping-earth",
+         "title":"Escaping Earth",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/spaceship-leaving.jpg"
+         },
+         "start_date":{  
+            "month":"3",
+            "day":"18",
+            "year":"2017"
+         },
+         "text":{  
+            "headline":"Escaping Earth",
+            "text":"In a united effort, humanity dispatches spaceships with new long-distance travel technology to explore identified plants with potential to support human life. Despite synthetic foods, large segments of the population are now back in poverty - dying of disease and starvation, with no resources available to help them. With the earth crumbling beneath our feet, world leaders begin to search desparately for a way out."
+         }
+      }
    ]
 }
