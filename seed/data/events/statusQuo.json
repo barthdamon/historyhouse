@@ -642,6 +642,22 @@
             "headline":"US Leaving UN Human Rights Council",
             "text":" "
          }
-      }   
+      },
+      {  
+         "event_identifier":"trump-twitter-threat",
+         "title":"Trump Threatens Iran, Warning of Dire 'Consequences'",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/trumpTweet.png"
+         },
+         "start_date":{  
+            "month":"7",
+            "day":"22",
+            "year":"2018"
+         },
+         "text":{  
+            "headline":"Trump Threatens Iran, Warning of Dire 'Consequences'",
+            "text":" "
+         }
+      }
    ]
 }
