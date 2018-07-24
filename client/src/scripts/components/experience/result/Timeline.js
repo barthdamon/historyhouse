@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import actions from '../../../redux/actions';
 import { Link } from 'react-router-dom';
-import { Grid, Menu, Button, Modal } from 'semantic-ui-react';
+import { Grid, Menu, Button, Modal, Icon } from 'semantic-ui-react';
 
 import ReactPlayer from 'react-player/lib/players/Vimeo';
 
@@ -128,7 +128,10 @@ class Timeline extends Component {
 			      <Button primary onClick={this.props.restartExperience}>Restart</Button>
 			    </Menu.Item>
 			    <Menu.Item>
-			      <Button icon={'sitemap'} onClick={this.props.showDecisiontree}/>
+			      <Button onClick={this.props.showDecisiontree}>
+			      	<Icon name={'sitemap'} />
+			      	Navigate
+			      </Button>
 			    </Menu.Item>
 			    <Menu.Item>
 			      <Button icon={fullscreenIconName} onClick={this.toggleFullscreen}/>

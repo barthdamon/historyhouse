@@ -44,6 +44,7 @@ let reducer = (state = {}, action) => {
       		skipToTime: null,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
+				userViewingHistory: [currentBranch],
 	      	selectedExperience: action.selectedExperience,
 	      	selectedExperienceData: action.selectedExperienceData,
 	      	rootExperienceBranch: currentBranch,
@@ -148,11 +149,16 @@ let reducer = (state = {}, action) => {
 			break;
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
+
+			let currentHistory = state.userViewingHistory;
+			currentHistory.push(action.selectedBranch);
+
 			console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
 			return Object.assign({}, state, {
 				currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
 	      	currentBranch: action.selectedBranch,
+	      	userViewingHistory: currentHistory,
 	      	currentChoices: nextBranchData.currentChoices,
 	      	currentMediaOptions: nextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: nextBranchData.nextPotentialBranches,

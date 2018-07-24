@@ -47,6 +47,7 @@ export default function configureStore(initialState = {}) {
       		result: null,
       		currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
+				userViewingHistory: [],
 				selectedExperience: state.selectedExperience,
 				selectedExperienceData: state.selectedExperienceData,
 		      rootExperienceBranch: state.rootExperienceBranch,

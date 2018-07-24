@@ -43,6 +43,7 @@ class DecisionTree extends Component {
     this.getPreviewContainer = this.getPreviewContainer.bind(this);
     this.onPreviewItemClicked = this.onPreviewItemClicked.bind(this);
     this.onPreviewDataSelected = this.onPreviewDataSelected.bind(this);
+    this.branchIsInUserHistory = this.branchIsInUserHistory.bind(this);
 
     this.state = {
       "treeScale": 1,
@@ -117,6 +118,19 @@ class DecisionTree extends Component {
         }
       });
     }
+  }
+
+  branchIsInUserHistory(inBranchIdentifier)
+  {
+    var branchInHistory = false;
+    this.props.userViewingHistory.forEach(branch => {
+      if (branch.branch_identifier == inBranchIdentifier)
+      {
+        branchInHistory = true;
+      }
+    });
+
+    return branchInHistory;
   }
 
   branchConfigsContainsBranch(inBranchConfigs, inBranch)
@@ -212,12 +226,22 @@ class DecisionTree extends Component {
   getNodesForBranch(inBranchGraphConfig)
   {
     //console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
-    let branchColor = inBranchGraphConfig.branch == this.props.currentBranch ? 'white' : 'red';
+    let isCurrentBranch = inBranchGraphConfig.branch == this.props.currentBranch;
+    let branchColor = isCurrentBranch ? 'white' : 'red';
     let branchIdentifier = inBranchGraphConfig.branch.branch_identifier;
     let toolTipX = (inBranchGraphConfig.branchDisplay.points[0] + inBranchGraphConfig.branchDisplay.points[2]) / 2;
     let toolTipY = (inBranchGraphConfig.branchDisplay.points[1] + inBranchGraphConfig.branchDisplay.points[3]) / 2;
     let toolTipPoint = [toolTipX, toolTipY];
-    let title = inBranchGraphConfig.branch.title;
+    console.log("Branch history: ");
+    console.log(this.props.userViewingHistory);
+    let inHistory = this.branchIsInUserHistory(inBranchGraphConfig.branch.branch_identifier);
+    var title = inBranchGraphConfig.branch.title;
+    if (inHistory && !isCurrentBranch)
+    {
+      title += " (Seen)";
+      branchColor = 'silver';
+      console.log("CONFIGURING NODE FOR SEEN!");
+    }
 
     return (
       <Group key={inBranchGraphConfig.branch.branch_identifier}>
@@ -457,8 +481,7 @@ function mapStateToProps(state) {
     experienceData: state.reducer.selectedExperienceData,
     currentBranch: state.reducer.currentBranch,
     bDecisionTreeActive: state.reducer.bDecisionTreeActive,
-//    userHistory: PropTypes.object,
-
+    userViewingHistory: state.reducer.userViewingHistory,
     selectedExperienceIdentifier: state.reducer.selectedExperienceIdentifier,
     selectedExperience: state.reducer.selectedExperience,
     rootExperienceBranch: state.reducer.rootExperienceBranch,
