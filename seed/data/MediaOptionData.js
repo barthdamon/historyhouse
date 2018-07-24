@@ -31,7 +31,7 @@ let mediaOptions = [
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/kInformingKhru.png",
 		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
 		media_type: "pdf",
-		time_to_present: 104,
+		time_to_present: 114,
 		available_timeframe: 4
 	},
 	{

@@ -19,9 +19,15 @@ class Timeline extends Component {
 		this.tryPlayMusic = this.tryPlayMusic.bind(this);
 		this.toggleFullscreen = this.toggleFullscreen.bind(this);
 		this.getViewNarrationMenuItem = this.getViewNarrationMenuItem.bind(this);
+		this.pauseAudio = this.pauseAudio.bind(this);
 	}
 
 	componentWillUnmount() {
+		this.pauseAudio();
+	}
+
+	pauseAudio()
+	{
 		if (this.audio)
 		{
 			this.audio.pause();
@@ -32,10 +38,7 @@ class Timeline extends Component {
    {
 		if (this.props.result && this.props.result.title.background_music_url)
 		{
-			if (this.audio)
-			{
-				this.audio.pause();
-			}
+			this.pauseAudio();
 			// console.log("Playing background music: " + this.props.background_music_url);
 			this.audio = new Audio(this.props.result.title.background_music_url);
 			this.audio.volume = 0.5;
@@ -74,7 +77,7 @@ class Timeline extends Component {
 		{
 			return (
 				<Menu.Item>
-			      <Modal trigger={<Button icon={'play'} onClick={() => {this.audio.pause();}}/>}>
+			      <Modal closeIcon trigger={<Button onClick={this.pauseAudio}><Icon name={'play'}/>Video Narration</Button>}>
 				    <Modal.Header>Narration</Modal.Header>
 				    <Modal.Content image>
 						<ReactPlayer

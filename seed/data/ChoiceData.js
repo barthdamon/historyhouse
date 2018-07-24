@@ -79,14 +79,14 @@ let choices = [
 		choice_identifier: "choice-five-privateDeal",
 		title: "Private Deal",
 		selected_branch_identifier: "branch-four-private-deal",
-		time_to_present: 330,
+		time_to_present: 353,
 		available_timeframe: -1,
 	},
 	{
 		choice_identifier: "choice-five-noTurkey",
 		title: "No Turkey",
 		selected_branch_identifier: "branch-four-no-turkey",
-		time_to_present: 330,
+		time_to_present: 353,
 		available_timeframe: -1,
 	},
 	{

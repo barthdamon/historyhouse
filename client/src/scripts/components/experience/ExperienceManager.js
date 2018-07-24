@@ -87,7 +87,7 @@ class ExperienceManager extends Component {
 		});
 
 		let sortedOptions = filteredOptions.sort((optionOne, optionTwo) => {
-			return optionOne.time_to_present < optionTwo.time_to_present;
+			return optionOne.time_to_present > optionTwo.time_to_present;
 		});
 
 		if (sortedOptions.length > 0) {
