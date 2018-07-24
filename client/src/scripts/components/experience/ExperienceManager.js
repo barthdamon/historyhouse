@@ -30,6 +30,7 @@ class ExperienceManager extends Component {
 		this.onFinished = this.props.onFinished.bind(this);
 		this.getAvailableChoices.bind(this);
 		this.getAvailableMediaOption.bind(this);
+		this.getUpcomingMediaOption = this.getUpcomingMediaOption.bind(this);
 	}
 
 	choiceSelected(inChoice)
@@ -76,6 +77,24 @@ class ExperienceManager extends Component {
 	  			/>
 			);
 		}
+	}
+
+	getUpcomingMediaOption()
+	{
+		var upcomingOption = null;
+		let filteredOptions = this.props.currentMediaOptions.filter(option => {
+			return option.time_to_present > this.props.primaryVideoElapsed + 3;
+		});
+
+		let sortedOptions = filteredOptions.sort((optionOne, optionTwo) => {
+			return optionOne.time_to_present < optionTwo.time_to_present;
+		});
+
+		if (sortedOptions.length > 0) {
+			upcomingOption = sortedOptions[0];
+		}
+
+		return upcomingOption;
 	}
 
 	getAvailableChoices(inAvailableChoices)
@@ -155,6 +174,7 @@ class ExperienceManager extends Component {
 				>
 					<MediaDisplay 
 						selectedMediaOption={this.props.selectedMediaOption} 
+						upcomingMediaOption={this.getUpcomingMediaOption()}
 						onModalFinished={this.props.mediaDisplayFinished}
 						playerHeight={this.props.windowDimensions.playerHeight}
 						playerWidth={this.props.windowDimensions.playerWidth}
@@ -233,6 +253,7 @@ function mapStateToProps(state) {
    	currentBranch: state.reducer.currentBranch,
    	currentAvailableChoices: state.reducer.currentAvailableChoices,
    	currentAvailableMediaOptions: state.reducer.currentAvailableMediaOptions,
+   	currentMediaOptions: state.reducer.currentMediaOptions,
    	nextPotentialBranches: state.reducer.nextPotentialBranches,
    	selectedMediaOption: state.reducer.selectedMediaOption,
    	bIsExperiencePaused: state.reducer.bIsExperiencePaused,

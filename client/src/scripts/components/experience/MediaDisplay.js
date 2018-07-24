@@ -8,6 +8,7 @@ class MediaDisplay extends Component {
 
   static propTypes = {
     selectedMediaOption: PropTypes.object,
+    upcomingMediaOption: PropTypes.object,
     onModalFinished: PropTypes.func.isRequired,
     playerWidth: PropTypes.number.isRequired,
     playerHeight: PropTypes.number.isRequired
@@ -54,14 +55,20 @@ class MediaDisplay extends Component {
       position: 'absolute'
     }
 
-    if (this.props.selectedMediaOption)
+    var mediaUrl = this.props.upcomingMediaOption != null ? this.props.upcomingMediaOption.media_url : null;
+    if (this.props.selectedMediaOption != null)
+    {
+      mediaUrl = this.props.selectedMediaOption.media_url;
+    }
+
+    if (mediaUrl != null)
     {
       return (
         <div style={displayStyle}>
           <Button style={buttonStyle} onClick={this.closeModal}>Done</Button>
           <div className="ui centered grid">
             <div className="row column">
-              <Image style={imgStyle} src={this.props.selectedMediaOption.media_url}/>
+              <Image style={imgStyle} src={mediaUrl}/>
             </div>
           </div>
         </div>
