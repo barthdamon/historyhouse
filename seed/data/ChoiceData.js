@@ -20,7 +20,7 @@ let choices = [
 	},
 	{
 		choice_identifier: "choice-two-removeWish",
-		title: "Remove No Wish",
+		title: "Remove Sentence",
 		selected_branch_identifier: "branch-four",
 		time_to_present: 122,
 		available_timeframe: -1,
