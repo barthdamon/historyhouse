@@ -5,6 +5,8 @@ import getNextDataForBranch from './branchData';
 import getAvailableOptions from './getOptions';
 
 let reducer = (state = {}, action) => {
+	let currentHistory = state.userViewingHistory;
+
 	switch (action.type) {
 		case 'RESET_SELECTED_EXPERIENCE':
 		    return Object.assign({}, state, {
@@ -150,7 +152,7 @@ let reducer = (state = {}, action) => {
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
 
-			let currentHistory = state.userViewingHistory;
+
 			currentHistory.push(action.selectedBranch);
 
 			console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
@@ -170,9 +172,12 @@ let reducer = (state = {}, action) => {
 			let newBranch = state.selectedExperienceData.branches[action.selectedChoice.selected_branch_identifier];
 			let choiceNextBranchData = getNextDataForBranch(newBranch, state.selectedExperienceData);
 
+			currentHistory.push(newBranch);
+
 			return Object.assign({}, state, {
 				currentAvailableChoices: [],
 				currentAvailableMediaOptions: [],
+				userViewingHistory: currentHistory,
 	      	currentBranch: newBranch,
 	      	currentChoices: choiceNextBranchData.currentChoices,
 	      	currentMediaOptions: choiceNextBranchData.currentMediaOptions,

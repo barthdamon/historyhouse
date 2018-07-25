@@ -199,15 +199,31 @@ class DecisionTree extends Component {
     }
     else if (inBranchGraphConfig.branch.branch_result_identifier)
     {
-      let result = this.props.experienceData.results[inBranchGraphConfig.branch.branch_result_identifier];
+      let displayedResultIdentifier = inBranchGraphConfig.branch.branch_result_identifier;
+      let result = this.props.experienceData.results[displayedResultIdentifier];
       let nodeHeight = inBranchGraphConfig.branchDisplay.timelineNodeWidth / 2;
+      // if (this.props.result != null)
+      // {
+      //   console.log("BRANCH RESULT:");
+      //   console.log(this.props.result);
+      //   console.log("BRANCH RESULT IDENTIFIER:");
+      //   console.log(this.props.result.result_identifier);
+      //   console.log("DISPLAYED IDENTIFIER:")
+      //   console.log(displayedResultIdentifier);
+      // }
+
+      var color = 'blue';
+      if (this.props.result != null && displayedResultIdentifier == this.props.result.title.result_identifier)
+      {
+        color = 'white';
+      }
       return (
         <Rect
           x={inBranchGraphConfig.branchDisplay.points[2]}
           y={inBranchGraphConfig.branchDisplay.points[3] - (nodeHeight / 2)}
           width={inBranchGraphConfig.branchDisplay.timelineNodeWidth}
           height={nodeHeight}
-          fill={'blue'}
+          fill={color}
           onClick={() => {this.onPreviewItemClicked(result)}}
           // onMouseOver={(ref) => {this.onToolTipMouseOver(branchIdentifier, title, toolTipPoint, branchColor)}}
           // onMouseLeave={(ref) => {this.onToolTipMouseLeave(branchIdentifier)}}
@@ -227,7 +243,8 @@ class DecisionTree extends Component {
   {
     //console.log("Getting node for branch!", inBranchGraphConfig.branch.branch_identifier);
     let isCurrentBranch = inBranchGraphConfig.branch == this.props.currentBranch;
-    let branchColor = isCurrentBranch ? 'white' : 'red';
+    let bShouldShowAsCurrentBranch = isCurrentBranch && this.props.result == null;
+    let branchColor = bShouldShowAsCurrentBranch ? 'white' : 'red';
     let branchIdentifier = inBranchGraphConfig.branch.branch_identifier;
     let toolTipX = (inBranchGraphConfig.branchDisplay.points[0] + inBranchGraphConfig.branchDisplay.points[2]) / 2;
     let toolTipY = (inBranchGraphConfig.branchDisplay.points[1] + inBranchGraphConfig.branchDisplay.points[3]) / 2;
@@ -236,7 +253,7 @@ class DecisionTree extends Component {
     console.log(this.props.userViewingHistory);
     let inHistory = this.branchIsInUserHistory(inBranchGraphConfig.branch.branch_identifier);
     var title = inBranchGraphConfig.branch.title;
-    if (inHistory && !isCurrentBranch)
+    if (inHistory && !bShouldShowAsCurrentBranch)
     {
       title += " (Seen)";
       branchColor = 'silver';
