@@ -1,0 +1,57 @@
+{
+	"eras": [
+		{
+			"era_identifier": "nuclear-scare",
+			"title": "The Nuclear Scare",
+		   "start_date": {
+		      "year":         "1962"
+		   },
+		   "end_date": {
+		      "year":         "1963"
+		   },
+		   "text": {
+		      "headline": "The Nuclear Scare"
+		   }
+		},
+		{
+			"era_identifier": "environmental-relief",
+			"title": "Environmental Relief",
+		   "start_date": {
+		      "year":         "1982"
+		   },
+		   "end_date": {
+		      "year":         "1995"
+		   },
+		   "text": {
+		      "headline": "Environmental Relief"
+		   }
+		},
+		{
+			"era_identifier": "crypto-collapse",
+			"title": "The Crypto Collapse",
+		   "start_date": {
+		      "year":         "2015"
+		   },
+		   "end_date": {
+		      "year":         "2017"
+		   },
+		   "text": {
+		      "headline": "The Crypto Collapse"
+		   }
+		},
+		{
+			"era_identifier": "alien-purification",
+			"title": "Alien Purification",
+		   "start_date": {
+		      "year":         "2017"
+		   },
+		   "end_date": {
+		      "year":         "2019"
+		   },
+		   "text": {
+		      "headline": "Alien Purification"
+		   }
+		}
+
+	]
+}

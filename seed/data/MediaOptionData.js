@@ -73,6 +73,26 @@ let mediaOptions = [
 		media_type: "pdf",
 		time_to_present: 126,
 		available_timeframe: 5
+	},
+	{
+		media_option_identifier: "kru-real-first-response",
+		title: "Khrushchev Telegram",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/kru-real-first-response.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 15,
+		available_timeframe: 5
+	},
+	{
+		media_option_identifier: "map-approaching-ships",
+		title: "Blockade Map",
+		preview_image_url: "https://blog.addthiscdn.com/wp-content/uploads/2015/11/code.png",
+		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/ships-map.png",
+		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
+		media_type: "pdf",
+		time_to_present: 105,
+		available_timeframe: 5
 	}
 ];
 

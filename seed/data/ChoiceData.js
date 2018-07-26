@@ -21,7 +21,7 @@ let choices = [
 	{
 		choice_identifier: "choice-two-removeWish",
 		title: "Remove Sentence",
-		selected_branch_identifier: "branch-four",
+		selected_branch_identifier: "branch-five",
 		time_to_present: 122,
 		available_timeframe: -1,
 	},
@@ -101,6 +101,22 @@ let choices = [
 		title: "No.",
 		selected_branch_identifier: "branch-four-no-turkey-postMary",
 		time_to_present: 61,
+		available_timeframe: -1,
+	}
+
+	//PURSUE SHIPS
+	{
+		choice_identifier: "choice-six",
+		title: "Tail",
+		selected_branch_identifier: "branch-four",
+		time_to_present: 290,
+		available_timeframe: -1,
+	},
+	{
+		choice_identifier: "choice-six-pursue",
+		title: "Pursue",
+		selected_branch_identifier: "branch-five-pursue",
+		time_to_present: 290,
 		available_timeframe: -1,
 	}
 

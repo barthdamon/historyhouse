@@ -80,6 +80,21 @@ let results = [
 		era_identifiers: ["china-trade-war", "eastern-uprisings", "big-brother"],
 		b_is_reality: false
 	},
+	{
+		result_identifier: "sub-warfare",
+		title: "Breathing Underwater...",
+		preview_description: "Justification at the Expense of Sanity...",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/stalemate.jpg",
+		"text": {
+	       "headline": "Breathing Underwater...",
+	       "text":     "Justification at the Expense of Sanity..."
+	   },
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+		experience_identifier: "cuban_missile_crises",
+		event_identifiers: ["russian-sub-fires-on-florida", "us-destroys-leningrad", "kru-calls-ceasefire", ],
+		era_identifiers: ["nuclear-scare", "environmental-relief", "alien-purification"],
+		b_is_reality: false
+	},
 ];
 
 exports.presetData = results;

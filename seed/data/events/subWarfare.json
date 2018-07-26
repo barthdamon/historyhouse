@@ -1,0 +1,213 @@
+{  
+   "events":[ 
+      {  
+         "event_identifier":"russian-sub-fires-on-florida",
+         "title":"Russain Sub Fires on Florida!",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/missileLaunch.mp4",
+            "caption":""
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"25",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Russain Sub Fires on Florida!",
+            "text":"The United State’s decision to blockade Cuba has turned into a horrible tragedy. After the United States sank a Soviet vessel, alledgely carrying medical supplies, a Soviet sub on the scene became engaged United States submarines. After being hit by several torpedos and beginning to sink, the submarine, not thought to be a nuclear sub, fired it’s warheads onto US soil, completely destroying the city of Jacksonville."
+         }
+      }, 
+      {  
+         "event_identifier":"us-destroys-leningrad",
+         "title":"The United States Responds, Destroying Leningrad!",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/nuke-cloud.jpg"
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"26",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"The United States Responds, Destroying Leningrad!",
+            "text":"The United States military has carried out ‘Operation Rug-Pull.’ USAF bombers dropped several atomic warheads on the iconic Soviet city, Leningrad, named after one of the founding fathers of the Soviet Union. Worldwide citizens are flooding into bunkers in preparation for the inevitable retaliatory devastation to come."
+         }
+      },
+      {  
+         "event_identifier":"kru-calls-ceasefire",
+         "title":"Khrushchev Calls for Ceasefire!",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/kru-ceasefire.jpg"
+         },
+         "start_date":{  
+            "month":"10",
+            "day":"27",
+            "year":"1962"
+         },
+         "text":{  
+            "headline":"Khrushchev Calls for Ceasefire!",
+            "text":"Chairman Khrushchev calls for a ceasefire. Claiming the submarine that fired on Florida was unauthorized. He pleads for peace via an emergency radio announcement, saying the USSR would forgive Leningrad in order to save the future of humanity."
+         }
+      },
+      {  
+         "event_identifier":"guantanamo-bay-pullout",
+         "title":"United States Pulls out Of Guantanamo Bay",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/guantanamoPullout.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"4",
+            "year":"1963"
+         },
+         "text":{  
+            "headline":"United States Pulls out Of Guantanamo Bay",
+            "text":"The near encounter of the destruction of the world has inspired United States leader John F. Kennedy to reduce the United States military involvement in many nation across the world. He  argues that, if the United States leads by example, only offering aid and advice to emerging nations that ask for assistence, world peace can be more easily realized."
+         }
+      },
+      {  
+         "event_identifier":"denuclearization-treaty",
+         "title":"Denuclearization Treaty",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/unsingers.jpg"
+         },
+         "start_date":{  
+            "month":"4",
+            "day":"13",
+            "year":"1967"
+         },
+         "text":{  
+            "headline":"Denuclearization Treaty",
+            "text":"On the five-year anniversary of the Nuclear Scare in 1962. The United States and Soviet Union led a new global effort at the United Nations Council to make illegal the possession of nuclear weapons for any single nation. Instead, the UN itself will have exclusive access to the weapons, and technology. Efforts are in place to enforce the new ruling, and make sure nuclear weapons are never used again. The vote faced strong political opposition, particularly in the United States, where conservatives argued that John F. Kennedy, now in his second term, was “stabbing American freedoms and Democracy in the back.”"
+         }
+      },
+      {  
+         "event_identifier":"jfk-assasinated",
+         "title":"President John F. Kennedy Assasinated!",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/rfk-jfkKilled.jpg"
+         },
+         "start_date":{  
+            "month":"9",
+            "day":"2",
+            "year":"1967"
+         },
+         "text":{  
+            "headline":"President John F. Kennedy Assasinated!",
+            "text":"President Kennedy, about to finish his second term, is on the beach at the Kennedy family’s vacation house on Cape Cod. The assassin escaped via boat. Authorities are still searching for the murderer of the beloved President who has done so much for world peace. The Kennedy family, and the entire world, united in the near catastophic nuclear war he helped prevent, mourn his death."
+         }
+      },
+      {  
+         "event_identifier":"miracle-fail",
+         "title":"United States Hockey Team Loses to Soviet Union",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/us-loses.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"4",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"United States Hockey Team Loses to Soviet Union",
+            "text":"The United States has conceded to the four-time gold medal defending champions, the Soviet Union. In a close hockey game in Lake Placid, New York."
+         }
+      },
+     {  
+         "event_identifier":"bobby-kennedy-elected",
+         "title":"Robert Kennedy Elected President of the United States",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/bobby-elected.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"4",
+            "year":"1980"
+         },
+         "text":{  
+            "headline":"Robert Kennedy Elected President of the United States",
+            "text":"Robert Kennedy, the brother of the beloved president John F. Kennedy, has been elected President of the United States. He promises to ride the wave of peace and prosperity that is sweeping the globe. Starting with new reforms to protect the earth from environmental catastrophes, such as those almost experienced during the Nuclear Scare. He also promises to bring about progressive changed in immigration."
+         }
+      },
+      {  
+         "event_identifier":"environmental-relief-effort",
+         "title":"Worldwide Environmental Relief Effort",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/environment-saved.jpg"
+         },
+         "start_date":{  
+            "month":"11",
+            "day":"4",
+            "year":"1983"
+         },
+         "text":{  
+            "headline":"Worldwide Environmental Relief Effort",
+            "text":"President Robert Kennedy’s administration has led the charge for global environmental restoration at the UN. Strict pollution requirements are being placed on corporations. The efforts could reverse what scientists have said is a potentially disastrous global warming epidemic."
+         }
+      },
+      {  
+         "event_identifier":"diversity-flourishes",
+         "title":"Immigration Reforms",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/immigration.png"
+         },
+         "start_date":{  
+            "month":"3",
+            "day":"19",
+            "year":"1986"
+         },
+         "text":{  
+            "headline":"Immigration Reforms",
+            "text":"Robert Kennedy, in his second term, leads the way for historic immigration changes. Immigration laws are changed in a sweeping overhaul at the UN. New programs for incorporating citizens into jobs and communities are in place around the world. As well as global efforts to improve economic opportunies in countries where economic activity is stagnating."
+         }
+      },
+      {  
+         "event_identifier":"global-reserve-currency",
+         "title":"CryptoCoin: Global Reserve Currency",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/bitcoin.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"7",
+            "year":"2013"
+         },
+         "text":{  
+            "headline":"CryptoCoin: Global Reserve Currency",
+            "text":"Economists at the World Bank, along with cooperative leadership between the Soviet Union and the United States, are implementing a new global reserve currency, separate from the American dollar. The new currency is back by a new technology, called, the Ledger. The Ledger records any and all transactions of the new currency via digital means. A finite amount of the currency ensures that it cannot be debased by any one government. It is being widely supported in an historic effort to maintain global economic stability."
+         }
+      },
+      {  
+         "event_identifier":"crypto-economic-collapse",
+         "title":"The Crypto Collapse",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/cryptoCollapse.jpg"
+         },
+         "start_date":{  
+            "month":"1",
+            "day":"7",
+            "year":"2013"
+         },
+         "text":{  
+            "headline":"The Crypto Collapse",
+            "text":"A huge heist of CryptoCoins by a group of Hackers called, “Digital Trilaterals,” has the entire economy in a frenzy. A finite number of CryptoCoins has strangled the World Bank in it’s attempt to ease interest rates - while somehow this group of hackers has managed to remove massive amounts of the digital bullion from circulation."
+         }
+      },
+      {  
+         "event_identifier":"alien-purification",
+         "title":"Alien Purification",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/alien-purification-whitehouse.jpg"
+         },
+         "start_date":{  
+            "month":"6",
+            "day":"6",
+            "year":"2017"
+         },
+         "text":{  
+            "headline":"Alien Purification",
+            "text":"Aliens arrive in massive spaceships, blotting out the sun. From loudspeakers, speaking languages known across the world, they inform citizens of earth of our failure to purify our race. They say they now must cleanse the planet. The denuclearization treaty, and the massive decrease in military spending worldwide has crippled humanities defense. We are hopeless against the advanced technology of this righteous species…"
+         }
+      }
+   ]
+}

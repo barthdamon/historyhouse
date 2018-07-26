@@ -133,7 +133,7 @@ let branches = [
 		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "remove no wish",
-		video_url: "https://player.vimeo.com/video/280792963?background=1&muted=0&loop=0",
+		video_url: "https://player.vimeo.com/video/281883486?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-first-response", "kru-second-response"],
 		choice_identifiers: ["choice-five-privateDeal", "choice-five-noTurkey"],
 		default_choice_identifier: "choice-four-noChanges"	
@@ -176,6 +176,34 @@ let branches = [
 		media_option_identifiers: [],
 		choice_identifiers: [],
 		branch_result_identifier: "stalemate"
+	},
+
+
+	// PURSUE SHIPS
+	{
+		branch_identifier: "branch-five",
+		title: "Soviet Ships Approach...",
+		preview_description: "When talk meets action...",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/shipsApproach.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "When talk meets action...",
+		video_url: "https://player.vimeo.com/video/281850229?background=1&muted=0&loop=0",
+		media_option_identifiers: ["kru-real-first-response", "map-approaching-ships"],
+		choice_identifiers: []
+	},
+	{
+		branch_identifier: "branch-five-pursue",
+		title: "Pursuit!",
+		preview_description: "Snap the stick, get the carrot!",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/pursuit.jpg",
+		branch_length: 1,
+		experience_identifier: "cuban-missile-crises",
+		description: "interrupted",
+		video_url: "https://player.vimeo.com/video/281869067?background=1&muted=0&loop=0",
+		media_option_identifiers: [],
+		choice_identifiers: [],
+		branch_result_identifier: "sub-warfare"
 	}
 
 ];
