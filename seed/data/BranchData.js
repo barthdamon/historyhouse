@@ -127,12 +127,12 @@ let branches = [
 	// POST BLOCKADE
 	{
 		branch_identifier: "branch-four",
-		title: "Remove No Wish...",
-		preview_description: "Stay aggressive with our wording.",
+		title: "Tail, don't Pursue",
+		preview_description: "Let's not step outside our boundaries...",
 		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/generalsAdvising.jpg",
-		branch_length: 2,
+		branch_length: 1,
 		experience_identifier: "cuban-missile-crises",
-		description: "remove no wish",
+		description: "Tail, don't Pursue",
 		video_url: "https://player.vimeo.com/video/281883486?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-first-response", "kru-second-response"],
 		choice_identifiers: ["choice-five-privateDeal", "choice-five-noTurkey"],
@@ -185,12 +185,12 @@ let branches = [
 		title: "Soviet Ships Approach...",
 		preview_description: "When talk meets action...",
 		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/shipsApproach.jpg",
-		branch_length: 1,
+		branch_length: 2,
 		experience_identifier: "cuban-missile-crises",
 		description: "When talk meets action...",
 		video_url: "https://player.vimeo.com/video/281850229?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-real-first-response", "map-approaching-ships"],
-		choice_identifiers: []
+		choice_identifiers: ["choice-six", "choice-six-pursue"]
 	},
 	{
 		branch_identifier: "branch-five-pursue",

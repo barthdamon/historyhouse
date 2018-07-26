@@ -84,7 +84,7 @@ let results = [
 		result_identifier: "sub-warfare",
 		title: "Breathing Underwater...",
 		preview_description: "Justification at the Expense of Sanity...",
-		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/stalemate.jpg",
+		preview_image: "https://s3-us-west-1.amazonaws.com/historyhouse/thumbnails/submarine.jpg",
 		"text": {
 	       "headline": "Breathing Underwater...",
 	       "text":     "Justification at the Expense of Sanity..."

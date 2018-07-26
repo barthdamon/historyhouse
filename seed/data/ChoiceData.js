@@ -102,7 +102,7 @@ let choices = [
 		selected_branch_identifier: "branch-four-no-turkey-postMary",
 		time_to_present: 61,
 		available_timeframe: -1,
-	}
+	},
 
 	//PURSUE SHIPS
 	{

@@ -46,7 +46,7 @@ class DecisionTree extends Component {
     this.branchIsInUserHistory = this.branchIsInUserHistory.bind(this);
 
     this.state = {
-      "treeScale": 1,
+      "treeScale": 0.75,
       "toolTips" : [],
       "selectedPreviewData": null
     }
@@ -361,7 +361,7 @@ class DecisionTree extends Component {
         >
           Zoom
         </Header>
-        <Slider vertical min={1} step={1} onChange={this.onSliderChange} defaultValue={100} style={{marginLeft: 15 }} />
+        <Slider vertical min={1} step={1} onChange={this.onSliderChange} defaultValue={75} style={{marginLeft: 15 }} />
       </div>
     );
   }
