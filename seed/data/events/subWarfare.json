@@ -82,7 +82,7 @@
          }
       },
       {  
-         "event_identifier":"jfk-assasinated",
+         "event_identifier":"jfk-assasinated-beach",
          "title":"President John F. Kennedy Assasinated!",
          "media":{  
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/rfk-jfkKilled.jpg"
@@ -206,7 +206,7 @@
          },
          "text":{  
             "headline":"Alien Purification",
-            "text":"Aliens arrive in massive spaceships, blotting out the sun. From loudspeakers, speaking languages known across the world, they inform citizens of earth of our failure to purify our race. They say they now must cleanse the planet. The denuclearization treaty, and the massive decrease in military spending worldwide has crippled humanities defense. We are hopeless against the advanced technology of this righteous species…"
+            "text":"Aliens arrive in massive spaceships, blotting out the sun. From loudspeakers, speaking languages known across the world, they inform citizens of earth of our failure to purify our race. They say they now must cleanse the planet. The denuclearization treaty, and the massive decrease in military spending worldwide has crippled the ability for humanity to defend itself. We are hopeless against the advanced technology of this righteous species…"
          }
       }
    ]

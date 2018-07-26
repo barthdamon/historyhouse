@@ -91,8 +91,8 @@ let results = [
 	   },
 	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
 		experience_identifier: "cuban_missile_crises",
-		event_identifiers: ["russian-sub-fires-on-florida", "us-destroys-leningrad", "kru-calls-ceasefire", ],
-		era_identifiers: ["nuclear-scare", "environmental-relief", "alien-purification"],
+		event_identifiers: ["russian-sub-fires-on-florida", "us-destroys-leningrad", "kru-calls-ceasefire", "guantanamo-bay-pullout", "denuclearization-treaty", "jfk-assasinated-beach", "miracle-fail", "bobby-kennedy-elected", "environmental-relief-effort", "diversity-flourishes", "global-reserve-currency", "crypto-economic-collapse","alien-purification"],
+		era_identifiers: ["nuclear-scare", "environmental-relief", "crypto-collapse", "alien-purification"],
 		b_is_reality: false
 	},
 ];
