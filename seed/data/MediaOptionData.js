@@ -61,7 +61,7 @@ let mediaOptions = [
 		media_url: "https://s3-us-west-1.amazonaws.com/historyhouse/mediaDisplays/firstLetterImage.png",
 		background_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/background/backgroundSound.mp3",
 		media_type: "pdf",
-		time_to_present: 42,
+		time_to_present: 50,
 		available_timeframe: 5
 	},
 	{
