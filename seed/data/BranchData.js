@@ -136,7 +136,7 @@ let branches = [
 		video_url: "https://player.vimeo.com/video/281883486?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-first-response", "kru-second-response"],
 		choice_identifiers: ["choice-five-privateDeal", "choice-five-noTurkey"],
-		default_choice_identifier: "choice-four-noChanges"	
+		default_choice_identifier: "choice-five-noTurkey"	
 	},
 	{
 		branch_identifier: "branch-four-private-deal",
@@ -190,7 +190,8 @@ let branches = [
 		description: "When talk meets action...",
 		video_url: "https://player.vimeo.com/video/281850229?background=1&muted=0&loop=0",
 		media_option_identifiers: ["kru-real-first-response", "map-approaching-ships"],
-		choice_identifiers: ["choice-six", "choice-six-pursue"]
+		choice_identifiers: ["choice-six", "choice-six-pursue"],
+		default_choice_identifier: "choice-six-pursue"
 	},
 	{
 		branch_identifier: "branch-five-pursue",

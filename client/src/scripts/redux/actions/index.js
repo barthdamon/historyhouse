@@ -86,13 +86,17 @@ let actions = {
 			let currentBranch = getState().reducer.currentBranch;
 			if (currentBranch)
 			{
+				console.log("CURRENT BRNACH ON FINISH:");
+				console.log(currentBranch);
 				let resultIdentifier = currentBranch.branch_result_identifier;
-				let defaultChoiceIdentifier = currentBranch.default_choice_identifier
+				let defaultChoiceIdentifier = currentBranch.default_choice_identifier;
 				if (defaultChoiceIdentifier)
 				{
+					console.log("have default choice identifier");
 					let choice = getState().reducer.selectedExperienceData.choices[defaultChoiceIdentifier];
 					if (choice)
 					{
+						console.log("calling choice selected!");
 						dispatch(
 							actions.choiceSelected(choice)
 						);
@@ -105,10 +109,6 @@ let actions = {
 					);
 				}
 			}
-
-			dispatch({
-				type: 'PRIMARY_VIDEO_FINISHED'
-			});
 		}
 	},
 
