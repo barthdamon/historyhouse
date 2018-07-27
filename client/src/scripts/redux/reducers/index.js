@@ -98,7 +98,9 @@ let reducer = (state = {}, action) => {
 			break;		
 		case 'TOGGLE_EXPERIENCE_PAUSED':
 			return Object.assign({}, state, {
-	      	bIsExperiencePaused: action.bIsExperiencePaused
+	      	bIsExperiencePaused: action.bIsExperiencePaused,
+	      	currentAvailableMediaOptions: [],
+	      	currentAvailableChoices: []
       	})
 			break;
 		 // PLAYER
@@ -137,9 +139,9 @@ let reducer = (state = {}, action) => {
 			break;
 		case 'BRANCH_SELECTED':
 			let nextBranchData = getNextDataForBranch(action.selectedBranch, state.selectedExperienceData);
-
-
 			currentHistory.push(action.selectedBranch);
+
+			// if (state.primaryVideoElapsed)
 
 			console.log("Next branch selected: " + JSON.stringify(action.selectedBranch));
 			return Object.assign({}, state, {
@@ -150,6 +152,9 @@ let reducer = (state = {}, action) => {
 	      	currentChoices: nextBranchData.currentChoices,
 	      	currentMediaOptions: nextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: nextBranchData.nextPotentialBranches,
+	      	primaryVideoDuration: 0,
+	      	primaryVideoElapsed: 0,
+	      	primaryVideoProgressPercentage: 0,
 	      	bIsExperiencePaused: true,
 	      	result: null
       	})
@@ -168,6 +173,9 @@ let reducer = (state = {}, action) => {
 	      	currentChoices: choiceNextBranchData.currentChoices,
 	      	currentMediaOptions: choiceNextBranchData.currentMediaOptions,
 	      	nextPotentialBranches: choiceNextBranchData.nextPotentialBranches,
+	      	primaryVideoDuration: 0,
+	      	primaryVideoElapsed: 0,
+	      	primaryVideoProgressPercentage: 0,
 	      	bIsExperiencePaused: false
       	})
 			break;

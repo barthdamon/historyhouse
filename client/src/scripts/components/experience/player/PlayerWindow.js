@@ -39,6 +39,15 @@ class PlayerWindow extends Component {
     return true;
   }
 
+  componentWillUpdate(nextProps, nextState)
+  {
+    if (!this.props.bIsPrimaryPlayer && nextProps.bIsPrimaryPlayer)
+    {
+      this.player.getInternalPlayer().pause();
+      this.player.getInternalPlayer().setCurrentTime(0);
+    }
+  }
+
   componentDidUpdate(prevProps, prevState, snapshot)
   {
     if (this.props.bIsPrimaryPlayer && prevProps.skipToTime == null && this.props.skipToTime)
@@ -62,6 +71,7 @@ class PlayerWindow extends Component {
 
     if (!prevProps.bIsPrimaryPlayer && this.props.bIsPrimaryPlayer)
     {
+      // this.player.getInternalPlayer().setCurrentTime(0);
       this.onDuration(this.player.getDuration());
     }
   }
@@ -76,11 +86,15 @@ class PlayerWindow extends Component {
         this.player.getInternalPlayer().pause();
         //console.log("PROGRESS but shouldnt play, pausing");
       }
+      else
+      {
+        this.player.getInternalPlayer().play();
+      }
       this.props.onPrimaryProgress(p.playedSeconds);
 
       let remaining = this.player.getDuration() - p.playedSeconds;
       console.log("Remaining: " + remaining);
-      if (remaining <= 0.75 && remaining >= 0)
+      if (remaining <= 0.75 && remaining >= 0 && this.getShouldPlay())
       {
         this.props.onPrimaryFinished();
       }
