@@ -44,7 +44,7 @@ let results = [
 	       "headline": "Higher Ground",
 	       "text":     "kill them with kindness..."
 	   },
-	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/Hymn+to+the+Fallen+by+John+Williams.mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["jfk-kgb-assasination", "kru-claims-disappointment", "russia-leads", "african-socialist-revolutions", "citizens-united-fails", "fairness-doctrine-reinstated", "trilateral-commission-exposed",  "trilaterial-redistribution", "second-african-socialist-revoultions", "middle-class-rises", "resource-scarcity", "big-hurricane", "dust-storms", "consumption-treaty", "escaping-earth"],
 		era_identifiers: ["african-revolutions", "trilateral-redistribution", "second-african-revolutions", "resource-scarcity"],
@@ -59,7 +59,7 @@ let results = [
 	       "headline": "Apocalypse",
 	       "text":     "The end of all things...?"
 	   },
-	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/inthehouse.mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["world-at-war", "fallout-wasteland", "survivors-surface", "mutant-uprising", "mutant-mecca", "hitler-returns", "apex-man", "alien-visit", "second-mutant-uprising"],
 		era_identifiers: ["nuclear-fallout", "mutant-uprisings", "church-of-pure", "great-partnership"],
@@ -74,7 +74,7 @@ let results = [
 	       "headline": "Stalemate",
 	       "text":     "If the cold war continued..."
 	   },
-	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/Beethoven-Moonlight+Sonata+(Mvt.+1).mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["ecomcon-coup", "soviets-withdraw", "sub-fires-pearl-harbor", "trade-war-china", "capitalism-end", "gladio-uprising-ussr", "three-nations", "massive-surveys", "war-changes", "new-grammar"],
 		era_identifiers: ["china-trade-war", "eastern-uprisings", "big-brother"],
@@ -89,7 +89,7 @@ let results = [
 	       "headline": "Breathing Underwater...",
 	       "text":     "Justification at the Expense of Sanity..."
 	   },
-	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/time_audio.mp3",
+	   background_music_url: "https://s3-us-west-1.amazonaws.com/historyhouse/audio/timeline/Samuel+Barber+-+Adagio+for+Strings.mp3",
 		experience_identifier: "cuban_missile_crises",
 		event_identifiers: ["russian-sub-fires-on-florida", "us-destroys-leningrad", "kru-calls-ceasefire", "guantanamo-bay-pullout", "denuclearization-treaty", "jfk-assasinated-beach", "miracle-fail", "bobby-kennedy-elected", "environmental-relief-effort", "diversity-flourishes", "global-reserve-currency", "crypto-economic-collapse","alien-purification"],
 		era_identifiers: ["nuclear-scare", "environmental-relief", "crypto-collapse", "alien-purification"],
