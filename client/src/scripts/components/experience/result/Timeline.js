@@ -127,14 +127,14 @@ class Timeline extends Component {
 						Remake History
 					</Link>
 				</Menu.Item>
-			    <Menu.Item>
-			      <Button primary onClick={this.props.restartExperience}>Restart</Button>
+				<Menu.Item>
+			      <Button primary onClick={this.props.showDecisiontree}>
+			      	<Icon name={'sitemap'} />
+			      	Make More Decisions!
+			      </Button>
 			    </Menu.Item>
 			    <Menu.Item>
-			      <Button onClick={this.props.showDecisiontree}>
-			      	<Icon name={'sitemap'} />
-			      	Navigate
-			      </Button>
+			      <Button onClick={this.props.restartExperience}>Restart</Button>
 			    </Menu.Item>
 			    <Menu.Item>
 			      <Button icon={fullscreenIconName} onClick={this.toggleFullscreen}/>

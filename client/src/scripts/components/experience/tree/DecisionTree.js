@@ -470,6 +470,14 @@ class DecisionTree extends Component {
                 <Button style= {{zIndex: 1000, marginTop: '25px', marginLeft: '25px'}}onClick={this.props.closeDecisionTree}>
                   Close
                 </Button>
+                <Header 
+                  style= {{zIndex: 1000, marginTop: '25px', marginLeft: '25px'}}
+                  as='h4'
+                  textAlign='left'
+                  color='blue'
+                >
+                  Click on a line to change your current decision, or a box to view a timeline.
+                </Header>
               </Grid.Row>
               <Grid.Row>
                 {this.getTreeMenu()}
