@@ -94,7 +94,7 @@ class PlayerWindow extends Component {
 
       let remaining = this.player.getDuration() - p.playedSeconds;
       console.log("Remaining: " + remaining);
-      if (remaining <= 0.75 && remaining >= 0 && this.getShouldPlay())
+      if (remaining <= 0.95 && remaining >= 0 && this.getShouldPlay())
       {
         this.props.onPrimaryFinished();
       }
@@ -184,7 +184,7 @@ class PlayerWindow extends Component {
         playing={this.getShouldPlay()}
         loop={false}
         playbackRate={1}
-        progressInterval={250}
+        progressInterval={100}
         //plays inline = false means it will try to go fullscreen...
         playsinline={true}
         volume={1}
