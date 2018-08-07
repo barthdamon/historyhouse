@@ -11,7 +11,7 @@ import { Grid, Label, Progress, Button, Icon, Menu, Image } from 'semantic-ui-re
 import Choice from './Choice';
 import MediaOption from './MediaOption';
 import MediaDisplay from './MediaDisplay';
-import ExperienceControls from '../views/ExperienceControls';
+import ExperienceControls from '../views/controls/ExperienceControls';
 
 
 /* This contains the player, 

@@ -2,11 +2,11 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import actions from '../../redux/actions';
+import actions from '../../../redux/actions';
 import { Grid, Label, Button, Icon, Transition } from 'semantic-ui-react';
 import { Slider } from 'react-semantic-ui-range'
 import { Link } from 'react-router-dom';
-import ProgressBar from './ProgressBar';
+import RMHScrubber from './RMHScrubber';
 
 class ExperienceControls extends Component {
 

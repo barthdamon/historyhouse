@@ -241,6 +241,9 @@ let actions = {
 // EXPERIENCE RESULTS
 	experienceResultAcquired: (experienceIdentifier, branchIdentifier, branchResultIdentifier) => {
 		return dispatch => {
+			dispatch({
+				type: 'WAITING_FOR_RESULT',
+			});
 			var params = { experience_identifier: experienceIdentifier, branch_identifier: branchIdentifier, branch_result_identifier: branchResultIdentifier };
 			//dispatch(setLoadingTimelineState()); // Show a loading spinner
 			return fetch('/experienceFinished', {

@@ -68,6 +68,11 @@ let reducer = (state = {}, action) => {
 		      bLoadingViewShowing: false
       	})
 		   break;
+	   case 'WAITING_FOR_RESULT':
+	      return Object.assign({}, state, {
+		      bLoadingViewShowing: true
+      	})
+		   break;
 	   case 'DISPLAY_DECISION_TIMELINE':
 	      return Object.assign({}, state, {
 		      result: action.result,
