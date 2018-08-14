@@ -36,6 +36,12 @@ class ExperienceSelection extends Component {
 							centered
 							style={{height:'100%', width:'auto'}}
 						/>
+						<Header 
+	                  as='h2'
+	                  textAlign='center'
+	                >
+							{"Play"}
+						</Header>
 					</Link>
 				</Grid.Column>
 				<Grid.Column width={2}>
