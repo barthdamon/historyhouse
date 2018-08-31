@@ -46,7 +46,7 @@
          },
          "text":{  
             "headline":"Soviets Declare End of Arms Race",
-            "text":"Nikita Khrushchev announced that the Soviet Union will not be continuing to produce armaments. Leading by example, he argues at the UN that the United States has no need to continue building it’s military arsenal now that the Soviets are backing down. In his speech, Khruschev remarks to the United States representative, “We will do the most horrible thing to you, we will leave you without an enemy.” The response is a standing ovation at the council. Many nations are even beginning talks of a more socialist approach to their politics given the progressive nature of the USSR."
+            "text":"Nikita Khrushchev announced that the Soviet Union will not be continuing to produce armaments. Leading by example, he argues at the UN that the United States has no need to continue building it’s military arsenal now that the Soviets are backing down. In his speech, Khrushchev remarks to the United States representative, “We will do the most horrible thing to you, we will leave you without an enemy.” The response is a standing ovation at the council. Several NATO nations are beginning talks of a more socialist approach to their politics given the progressive nature of the USSR."
          }
       },
       {  
@@ -62,23 +62,7 @@
          },
          "text":{  
             "headline":"African Revolutions",
-            "text":"Several African nations, inspired by the leadership of the USSR and the denuclearization of the world that is now underway, are in the midst of several reforms and revolutions in the name of the people. Angola, Zaire, Kenya, and Tanzania are among the nations whose governments are currently undergoing substantial change led by socialist leaders who claim to represent the people. One such leader is Mobutu Sese Seko in Zaire."
-         }
-      },
-      {  
-         "event_identifier":"citizens-united-fails",
-         "title":"Citizens United Fails",
-         "media":{  
-            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/citizens-united.jpg"
-         },
-         "start_date":{  
-            "month":"7",
-            "day":"2",
-            "year":"1976"
-         },
-         "text":{  
-            "headline":"Citizens United Fails",
-            "text":"Citizens United, a bill that pushed for companies to be able to lobby government officials as if they were private citizens, was denied by Congress today after a long trial. The bill would have given US corporations the right to lobby politicians in their own interest. Congressmen argued that companies do not need such excess power. The result of the vote is that politicians represent solely the interests of citizens, and not any organized entity for profit."
+            "text":"Several African nations, inspired by the leadership of the USSR and the denuclearization of the world that is now underway, are in the midst of revolutions in the name of the people. Angola, Zaire, Kenya, and Tanzania are among the nations whose governments are currently undergoing substantial change led by socialist leaders who claim to represent the people. One such leader is Mobutu Sese Seko in Zaire."
          }
       },
       {  
@@ -114,6 +98,22 @@
          }
       },
       {  
+         "event_identifier":"citizens-united-fails",
+         "title":"Citizens United Fails",
+         "media":{  
+            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/higherGround/citizens-united.jpg"
+         },
+         "start_date":{  
+            "month":"7",
+            "day":"2",
+            "year":"1989"
+         },
+         "text":{  
+            "headline":"Citizens United Fails",
+            "text":"Citizens United, a bill that pushed for companies to be able to lobby government officials as if they were private citizens, was denied by Congress today after a long trial. The bill would have given US corporations the right to lobby politicians in their own interest. Congressmen argued that companies do not need such excess power. The result of the vote is that politicians represent solely the interests of citizens, and not any organized entity for profit."
+         }
+      },
+      {  
          "event_identifier":"trilaterial-redistribution",
          "title":"Trilateral Redistribution",
          "media":{  
@@ -142,7 +142,7 @@
          },
          "text":{  
             "headline":"Second African Revolutions",
-            "text":"Several African nations, having recently gone through socialist revolutions, are again experiencing political and social upheaval. After several years of stagnant economic growth in the Congo, Mobutu Sese Seku is now seen as a corrupt ruler. New revolutionaries are up in arms in the name of the people."
+            "text":"African nations having recently gone through socialist revolutions are again experiencing political and social upheaval. After years of stagnant economic growth in the Congo, Mobutu Sese Seku is now seen as a corrupt ruler. New revolutionaries are up in arms in the name of the people."
          }
       },
       {  
