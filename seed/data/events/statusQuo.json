@@ -101,7 +101,7 @@
       },
       {  
          "event_identifier":"vietnam-escalates",
-         "title":"Johnson Orders More Troops to Vietnam",
+         "title":"Johnson Orders 150,000 More US Troops to Vietnam",
          "media":{  
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/vietnamEngage.jpg"
          },
@@ -111,8 +111,8 @@
             "year":"1965"
          },
          "text":{  
-            "headline":"Johnson Orders More Troops to Vietnam",
-            "text":"Johnson authorizes American ground troops to move into the surrounding area and to engage Viet Cong and North Vietnamese forces in combat. He then authorizes an additional 150,000 US troops to be sent to Vietnam."
+            "headline":"Johnson Orders 150,000 More US Troops to Vietnam",
+            "text":""
          }
       },
       {  
@@ -208,7 +208,7 @@
          },
          "text":{  
             "headline":"Senator Robert F. Kennedy Fatally Wounded",
-            "text":"After winning the California primary yesterday, Robert F. Kennedy, was shot by assassins in the Ambassador Hotel in Los Angeles. The senator died in the hospital today. Shooter Sirhan Sirhan has been brought into custody. Evidence shows potential of multiple shooters. More bullets than the assassin fired were heard. Several bullets also seem to have been fired from behind Senator Kennedy, despite the accused shooter being directly in front of him. His body was flown to New York City, where, on June 8th, a funeral was held at St. Patrick’s Cathedral. Immediately afterward, the casket was put on a train to Washington. Crowds line the train tracks to Washington for the entire eight hour journey."
+            "text":"After winning the California primary yesterday, Robert F. Kennedy, was shot by assassins in the Ambassador Hotel in Los Angeles. The senator died in the hospital today. Shooter Sirhan Sirhan has been brought into custody. Evidence shows potential of multiple shooters. More bullets than the assassin fired were heard. Several bullets also seem to have been fired from behind Senator Kennedy, despite the accused shooter being directly in front of him. His body was flown to New York City, where, on June 8th, a funeral was held at St. Patrick’s Cathedral. Immediately afterward, the casket was put on a train to Washington. Crowds lined the train tracks to Washington for the entire eight hour journey."
          }
       },
       {  
@@ -256,7 +256,7 @@
          },
          "text":{  
             "headline":"Anti Ballistic Missile Treaty",
-            "text":"An agreement to limit strategic anti-ballistic-missile defensive sites. Intended to slow the arms race that is inevitable as both nations scramble successfully break through each other's defensive measures."
+            "text":"An agreement to limit strategic anti-ballistic-missile defensive sites. Intended to slow the arms race that is inevitable as both nations scramble to break through each other's defensive measures."
          }
       },
       {  
@@ -304,7 +304,7 @@
          },
          "text":{  
             "headline":"Soviet Union Invades Afghanistan",
-            "text":"Unrest on the border of the USSR provokes a full scale Soviet invasion of Afghanistan. The United States sides with Islamic Extremists in fighting for their religious freedom."
+            "text":"Unrest on the border of the USSR provokes a full-scale Soviet invasion of Afghanistan. The United States sides with Islamic Extremists in fighting for their religious freedom."
          }
       },
       {  
@@ -400,7 +400,7 @@
          },
          "text":{  
             "headline":"Iran Contra Hearings",
-            "text":"The Reagan administration is caught selling arms to Iran in order to secure the release of American prisoners as well as to fund the Contras (guerilla fighters) in Nicaragua."
+            "text":"The Reagan administration is caught selling arms to Iran in order to secure the release of American prisoners and to fund guerilla fighters in Nicaragua."
          }
       },
       {  
@@ -464,7 +464,7 @@
          },
          "text":{  
             "headline":"Cuba Legalizes The US Dollar",
-            "text":"Abandoned by the USSR and economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize Cuba by and increasing tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. Daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the 'achievements of the revolution,' are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force. Dollar legalization undermines social equality. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers."
+            "text":"Abandoned by the USSR and economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize Cuba and increase tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. Daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the 'achievements of the revolution,' are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force. Dollar legalization undermines social equality. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers."
          }
       },
       {  
@@ -480,7 +480,7 @@
          },
          "text":{  
             "headline":"Pope John Paul II Visits Cuba",
-            "text":"Clinging to Marxist ideals in an economy clinging to life, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch. Cuba is emerging from the darkest years of the 'special period,' when the world predicted that his country and his government would collapse as the Soviet Union had. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The word of Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
+            "text":"Clinging to Marxist ideals beneath a struggling economy, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch. Cuba is emerging from the darkest years of the 'special period,' when the world predicted that his country and his government would collapse as the Soviet Union had. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The word of Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
          }
       },
       {  
@@ -544,7 +544,7 @@
          },
          "text":{  
             "headline":"Fidel Castro Resigns As Cuba’s President",
-            "text":"Fidel Castro stepped down Tuesday morning as the president of Cuba after a long illness. In late July 2006, Mr. Castro, who is 81, handed over power temporarily to his brother, Raúl Castro, 76, and a few younger cabinet ministers, after an acute infection in his colon forced him to undergo emergency surgery. Despite numerous operations, he has never fully recovered but has remained active in running government affairs from behind the scenes."
+            "text":"Fidel Castro stepped down Tuesday morning as the president of Cuba after a long illness. In late July 2006, Mr. Castro, who is 81, handed over power temporarily to his brother, Raúl Castro, 76, and a few younger cabinet ministers. He has remained active in running government affairs from behind the scenes."
          }
       },
       {  
@@ -608,7 +608,7 @@
          },
          "text":{  
             "headline":"Raul Castro Steps Down",
-            "text":"The Castro Dynasty comes to an End."
+            "text":"The Castro dynasty comes to an end..."
          }
       },
       {  
