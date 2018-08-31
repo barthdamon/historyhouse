@@ -14,7 +14,7 @@
          },
          "text":{  
             "headline":"Russain Sub Fires on Florida!",
-            "text":"The United State’s decision to blockade Cuba has turned into a horrible tragedy. After the United States sank a Soviet vessel, alledgely carrying medical supplies, a Soviet sub on the scene became engaged United States submarines. After being hit by several torpedos and beginning to sink, the submarine, not thought to be a nuclear sub, fired it’s warheads onto US soil, completely destroying the city of Jacksonville."
+            "text":"The United State’s decision to blockade Cuba has turned into a horrible tragedy. After the United States sank a Soviet vessel, alledgedly carrying medical supplies, a Soviet sub on the scene became engaged United States submarines. After being hit by several torpedos and beginning to sink, the submarine fired it’s warheads onto US soil, destroying the city of Jacksonville."
          }
       }, 
       {  
@@ -78,7 +78,7 @@
          },
          "text":{  
             "headline":"Denuclearization Treaty",
-            "text":"On the five-year anniversary of the Nuclear Scare in 1962. The United States and Soviet Union led a new global effort at the United Nations Council to make illegal the possession of nuclear weapons for any single nation. Instead, the UN itself will have exclusive access to the weapons, and technology. Efforts are in place to enforce the new ruling, and make sure nuclear weapons are never used again. The vote faced strong political opposition, particularly in the United States, where conservatives argued that John F. Kennedy, now in his second term, was “stabbing American freedoms and Democracy in the back.”"
+            "text":"On the five-year anniversary of the Nuclear Scare in 1962. The United States and Soviet Union lead a new global effort at the United Nations Council to make illegal the possession of nuclear weapons for any single nation. Instead, the UN itself will have exclusive access to the weapons, and technology. Efforts are in place to enforce the new ruling, and make sure nuclear weapons are never used again. The vote faced strong political opposition, particularly in the United States, where conservatives argued that John F. Kennedy, now in his second term, was “stabbing American freedoms and Democracy in the back.”"
          }
       },
       {  
@@ -94,12 +94,12 @@
          },
          "text":{  
             "headline":"President John F. Kennedy Assasinated!",
-            "text":"President Kennedy, about to finish his second term, is on the beach at the Kennedy family’s vacation house on Cape Cod. The assassin escaped via boat. Authorities are still searching for the murderer of the beloved President who has done so much for world peace. The Kennedy family, and the entire world, united in the near catastophic nuclear war he helped prevent, mourn his death."
+            "text":"President Kennedy, about to finish his second term, is murdered on the beach at the Kennedy family’s vacation house on Cape Cod. The assassin escaped via boat. Authorities are still searching for the murderer of the beloved President who has done so much for world peace."
          }
       },
       {  
          "event_identifier":"miracle-fail",
-         "title":"United States Hockey Team Loses to Soviet Union",
+         "title":"United States Hockey Team Loses to The Soviet Union",
          "media":{  
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/us-loses.jpg"
          },
@@ -110,7 +110,7 @@
          },
          "text":{  
             "headline":"United States Hockey Team Loses to Soviet Union",
-            "text":"The United States has conceded to the four-time gold medal defending champions, the Soviet Union. In a close hockey game in Lake Placid, New York."
+            "text":"The United States has conceded to the four-time gold medal defending champions, the Soviet Union. The Olympic game took place in Lake Placid, New York."
          }
       },
      {  
@@ -126,7 +126,7 @@
          },
          "text":{  
             "headline":"Robert Kennedy Elected President of the United States",
-            "text":"Robert Kennedy, the brother of the beloved president John F. Kennedy, has been elected President of the United States. He promises to ride the wave of peace and prosperity that is sweeping the globe. Starting with new reforms to protect the earth from environmental catastrophes, such as those almost experienced during the Nuclear Scare. He also promises to bring about progressive changed in immigration."
+            "text":"Robert Kennedy, the brother of the beloved president John F. Kennedy, has been elected President of the United States. He promises to ride the wave of peace and prosperity that is sweeping the globe. Starting with new reforms to protect the earth from environmental catastrophes. He also promises to bring about progressive immigration changes."
          }
       },
       {  
@@ -158,7 +158,7 @@
          },
          "text":{  
             "headline":"Immigration Reforms",
-            "text":"Robert Kennedy, in his second term, leads the way for historic immigration changes. Immigration laws are changed in a sweeping overhaul at the UN. New programs for incorporating citizens into jobs and communities are in place around the world. As well as global efforts to improve economic opportunies in countries where economic activity is stagnating."
+            "text":"Robert Kennedy, in his second term, leads the way for historic immigration changes. New programs for incorporating citizens into jobs and communities are in place around the world. Global efforts are also underway to improve economic opportunies in countries where economic activity is stagnating."
          }
       },
       {  
@@ -168,9 +168,9 @@
             "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/subWarfare/bitcoin.jpg"
          },
          "start_date":{  
-            "month":"1",
-            "day":"7",
-            "year":"2013"
+            "month":"3",
+            "day":"9",
+            "year":"2008"
          },
          "text":{  
             "headline":"CryptoCoin: Global Reserve Currency",

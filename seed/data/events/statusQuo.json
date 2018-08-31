@@ -91,12 +91,12 @@
          },
          "start_date":{  
             "month":"10",
-            "day":"15",
+            "day":"6",
             "year":"1964"
          },
          "text":{  
             "headline":"Khrushchev 'Retires'",
-            "text":"Moscow, Friday, Oct. 16--Premier Khrushchev has been deprived of political power in the Soviet Union. He was replaced by Leonid I. Brezhnev, 57 years old, as First Secretary of the Communist party and by Aleksei N. Kosygin, 60, as Premier. Mr. Khrushchev, who is 70, even lost his seat in the Presidium of the Central Committee of the party, the third most important position he held in the leadership. This indicated that he had fallen into disgrace."
+            "text":"Premier Khrushchev has been deprived of political power in the Soviet Union. Mr. Khrushchev, who is 70, even lost his seat in the Presidium of the Central Committee of the party, the third most important position he held in the leadership. These changes indicate that he fell into disgrace."
          }
       },
       {  
@@ -192,7 +192,7 @@
          },
          "text":{  
             "headline":"Dr. Martin Luther King Assasinated",
-            "text":"Dr. Martin Luther King, shot and killed by assassins. Robert Kennedy, on the campaign trail, gives a speech on MLK’s legacy…"
+            "text":"Dr. Martin Luther King was shot and killed by assassins. Robert Kennedy, on the campaign trail, gives a speech on MLK’s legacy…"
          }
       },
       {  
@@ -208,7 +208,7 @@
          },
          "text":{  
             "headline":"Senator Robert F. Kennedy Fatally Wounded",
-            "text":"After winning the California primary yesterday, Robert F. Kennedy, was shot by assassins in the Ambassador Hotel in Los Angeles. Just like his brother… The senator died in the hospital today. Shooter Sirhan Sirhan has been brought into custody. Although evidence shows evidence of perhaps multiple shooters, as well as a potential conspiracy - as more bullets that the assasin fired were heard, and bullets seem to have been fired from behind Senator Kennedy, when the shooter was directly in front of him. His body was flown to New York City, where, on June 8th, a funeral was held at St. Patrick’s Cathedral. Immediately afterward, the casket was put on a train to Washington. Crowds line the train tracks to Washington for the entire eight hour journey."
+            "text":"After winning the California primary yesterday, Robert F. Kennedy, was shot by assassins in the Ambassador Hotel in Los Angeles. The senator died in the hospital today. Shooter Sirhan Sirhan has been brought into custody. Evidence shows potential of multiple shooters. More bullets than the assassin fired were heard. Several bullets also seem to have been fired from behind Senator Kennedy, despite the accused shooter being directly in front of him. His body was flown to New York City, where, on June 8th, a funeral was held at St. Patrick’s Cathedral. Immediately afterward, the casket was put on a train to Washington. Crowds line the train tracks to Washington for the entire eight hour journey."
          }
       },
       {  
@@ -224,7 +224,7 @@
          },
          "text":{  
             "headline":"One Giant Leap For Mankind...",
-            "text":"Neil Armstrong first man to step on the Moon."
+            "text":"Neil Armstrong is the first man to step on the Moon."
          }
       },
       {  
@@ -240,7 +240,7 @@
          },
          "text":{  
             "headline":"Kent State Shootings",
-            "text":"Vietnam War drags on despite widespread protests. Protestors on Kent State Campus fired on by United States National Guard."
+            "text":"The Vietnam War drags on despite widespread protests. Protestors on Kent State Campus are fired on by United States National Guard."
          }
       },
       {  
@@ -256,7 +256,7 @@
          },
          "text":{  
             "headline":"Anti Ballistic Missile Treaty",
-            "text":"An agreement to limit strategic anti-ballistic-missile defensive sites. Intended to slow the arms race that is inevitable in order to successfully strike despite defensive sites."
+            "text":"An agreement to limit strategic anti-ballistic-missile defensive sites. Intended to slow the arms race that is inevitable as both nations scramble successfully break through each other's defensive measures."
          }
       },
       {  
@@ -304,7 +304,7 @@
          },
          "text":{  
             "headline":"Soviet Union Invades Afghanistan",
-            "text":"Unrest on border of USSR provokes a full on Soviet invasion of Afghanistan. United States sides with Islamic Extremists in fighting for their religious freedom."
+            "text":"Unrest on the border of the USSR provokes a full scale Soviet invasion of Afghanistan. The United States sides with Islamic Extremists in fighting for their religious freedom."
          }
       },
       {  
@@ -368,7 +368,7 @@
          },
          "text":{  
             "headline":"Reykjavik Summit",
-            "text":"Gorbachev offers deal to limit IRBM production, which the USSR is the only category of missiles the USSR is beating the United States in. The offer is under the condition the US abandons it's space nuclear program. Reagan turns the deal down, determined to prove his 'Star Wars' critics wrong..."
+            "text":"Gorbachev offers a deal to limit IRBM production. IRBMs are the only category of missile that the USSR has more of than the United States. The offer is under the condition that the US abandons its space nuclear program. Reagan turns the deal down, determined to prove his 'Star Wars' critics wrong..."
          }
       },
       {  
@@ -416,7 +416,7 @@
          },
          "text":{  
             "headline":"Tienamen Square Communist Protests",
-            "text":"Massive protests led by students in China on inflation, limited preparedness of graduates for the new economy, and restrictions on political participation. The students call for democracy, greater accountability, freedom of the press, and freedom of speech. The State Council declares martial law, mobilizing as many as 300,000 troops to Beijing. The troops ruthlessly suppressed the protests by firing at demonstrators with automatic weapons, killing hundreds of protesters and leading to mass civil unrest."
+            "text":"Students in China lead demonstrations to protest inflation, limited preparedness of graduates for the new economy, and restrictions on political participation. The students call for democracy, greater accountability, freedom of the press, and freedom of speech. The State Council declares martial law, mobilizing as many as 300,000 troops to Beijing. The troops ruthlessly suppress the protests by firing at demonstrators with automatic weapons, killing hundreds of protesters and leading to mass civil unrest."
          }
       },
       {  
@@ -448,7 +448,7 @@
          },
          "text":{  
             "headline":"End of The Soviet Union",
-            "text":"On Christmas day, Gorbachev resigns, and the disollution of the USSR begins. Western capitalist advisors are brought in to privatize the Soviet Unions State Owned Enterprises. Russia forms a new commonwealth."
+            "text":"On Christmas day, Gorbachev resigns, and the disollution of the USSR begins. Western capitalist advisors are brought in to privatize the Soviet Union's State Owned Enterprises. Russia forms a new commonwealth."
          }
       },
       {  
@@ -464,7 +464,7 @@
          },
          "text":{  
             "headline":"Cuba Legalizes The US Dollar",
-            "text":"Abandoned by the USSR, economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize the economy, and increase tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. If daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the 'achievements of the revolution,' are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force; dollar legalization undermines social equality; the centralized economy has yet to deliver basic necessities to most citizens. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers. Dissidents languish in jail."
+            "text":"Abandoned by the USSR and economy in shambles from sanctions, Castro legalizes the US Dollar in an attempt to stabilize Cuba by and increasing tourism. Even in Cuba, the ideology of communism is virtually dead. The ego-destroying experience of the special period has robbed the country of its material well-being and shattered national confidence. Daily life for most of Cuba's 11 million citizens is a grinding round of poverty, hunger and dead-end jobs. Even the cradle-to-grave health, education and welfare systems, once proudly held up as the 'achievements of the revolution,' are badly compromised. Prostitution, that humiliating hallmark of the Batista years, is back in force. Dollar legalization undermines social equality. Unemployment, not known for decades, looms for hundreds of thousands of redundant workers."
          }
       },
       {  
@@ -480,7 +480,7 @@
          },
          "text":{  
             "headline":"Pope John Paul II Visits Cuba",
-            "text":"Clinging to Marxist ideals, in an economy clinging to life, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch, from the darkest years of the 'special period,' when the world predicted that his country and his government would collapse, just as did that of the Soviet Union. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The world according to Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
+            "text":"Clinging to Marxist ideals in an economy clinging to life, Castro meets with the Pope. At last Fidel Castro’s nation is beginning to emerge, inch by painful inch. Cuba is emerging from the darkest years of the 'special period,' when the world predicted that his country and his government would collapse as the Soviet Union had. Millions around the globe will be watching with fascination as these two giants of the 20th century collide this week on the little island of Cuba. The word of Marx will touch hands with the word of God. A 100-year-old ideology that proposed a collective paradise of social justice and economic equality on earth will confront a 2,000-year-old belief in the eternal power of devotion to the divine and reverence for human dignity."
          }
       },
       {  
@@ -576,7 +576,7 @@
          },
          "text":{  
             "headline":"Iran Nuclear Deal",
-            "text":"Iran Nuclear Deal put into motion. According to this framework, Iran would redesign, convert, and reduce its nuclear facilities and accept the Additional Protocol (with provisional application) in order to lift all nuclear-related economic sanctions, freeing up tens of billions of dollars in oil revenue and frozen assets. Barrack Omaba speaks out defending the deal, saying it continues a successful legacy of 'strong, principled diplomacy' put forth by former President John F. Kennedy in 1963."
+            "text":"Barrack Obama speaks out defending the deal, saying it continues a successful legacy of 'strong, principled diplomacy' put forth by former President John F. Kennedy in 1963."
          }
       },
       {  

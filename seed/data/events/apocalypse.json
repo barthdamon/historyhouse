@@ -14,7 +14,7 @@
          },
          "text":{  
             "headline":"World at War!",
-            "text":"Nuclear weapons released freely in a devastating apocalypse. Continents are wiped clean of civilization as warheads pummel cities across the world…."
+            "text":"World leaders desperately launch Nuclear weapons in rapid succession. Continents are wiped clean of civilization as warheads pummel cities across the world…."
          }
       }, 
       {  
@@ -46,7 +46,7 @@
          },
          "text":{  
             "headline":"Survivors Resurface",
-            "text":"Several survivors resurface from their underground hiding places, attempting to repoopulate the planet. Many bandits, looters, and ciminals roam the wastelands. Pockets of civilization begin to revive."
+            "text":"Several survivors resurface from their underground hiding places, attempting to repoopulate the planet. Many bandits, looters, and ciminals roam the wastelands. Pockets of civilization struggle to survive."
          }
       },
       {  
@@ -78,7 +78,7 @@
          },
          "text":{  
             "headline":"Mutant Mecca",
-            "text":"After several years of fighting, mutants have broken free from the bonds of the new age robber barons of post-fallout society. They have found a home in what used to be Yosemite Valley. Now a refuge of warped wildlife and animals - mutants and progressive survivors a like live in harmony in this new destination of acceptance and peace."
+            "text":"After several years of fighting, mutants have broken free from the bonds of the new age robber barons of post-fallout society. They have found a home in what used to be Yosemite Valley. Now a refuge of warped wildlife and animals - mutants and progressive survivors alike live in harmony at this new destination of acceptance and peace."
          }
       },
       {  
@@ -94,23 +94,7 @@
          },
          "text":{  
             "headline":"New Conquerers",
-            "text":"In an organized assault - an army of massive proportions conquers all that remains of civilized society. The group supposedly were living in an underground base the size of a large city in Antarctica. They had constructed an elaborate system of tunnels with everything required to support a civilization, and were hiding there before the fallout began. Now bearing advanced weaponry, resistence to this well oiled machine is futile. Leading robber barrons in post-fallout society recognize the group as surviving Nazis - and that Hitler was never killed at the end of world war two, but died only recently of old age after planting the seeds for his new empire."
-         }
-      },
-      {  
-         "event_identifier":"vietnam-escalates",
-         "title":"Johnson Orders More Troops to Vietnam",
-         "media":{  
-            "url":"https://s3-us-west-1.amazonaws.com/historyhouse/timelineMedia/statusQuo/vietnamEngage.jpg"
-         },
-         "start_date":{  
-            "month":"7",
-            "day":"6",
-            "year":"1965"
-         },
-         "text":{  
-            "headline":"Johnson Orders More Troops to Vietnam",
-            "text":"Johnson authorizes American ground troops to move into the surrounding area and to engage Viet Cong and North Vietnamese forces in combat. He then authorizes an additional 150,000 US troops to be sent to Vietnam."
+            "text":"In an organized assault - an unstoppable army from the South conquers all that remains of civilized society. These new forces lived in an underground base the size of a large city in Antarctica since the end of the Second World War. They had constructed an elaborate system of tunnels with everything required to support a civilization. Now bearing advanced weaponry, resistence to this well oiled machine is futile. Leading robber barrons in post-fallout society recognize the group as surviving Nazis. Hitler was never killed at the end of World War Two, but died only recently of old age after planting the seeds for his new empire."
          }
       },
       {  
@@ -126,7 +110,7 @@
          },
          "text":{  
             "headline":"Apex Man",
-            "text":"The mutant Mecca is completely destroyed by the new group, and mutants by the thousands are executed as beasts unfit to survive. The Church of the Pure is established by the Nazi leadership - calling all survivors untainted by radiation to join them in culling the sickness that has plagued the world."
+            "text":"The mutant Mecca is torn apart by the new group, and mutants by the thousands are executed as beasts unfit to survive. The Church of the Pure is established by Nazi leadership, calling all survivors untainted by radiation to join them in culling the sickness that plagues the world."
          }
       },
       {  
@@ -142,7 +126,7 @@
          },
          "text":{  
             "headline":"Extraterrestrial Acceptance",
-            "text":"Large spacecraft descend upon the Nazi capital, above the chapel for the church of the pure. A species from another planet emerged, speaking our language and bearing gifts of advanced technology powered by a new form of light energy. They claim to have been watching us for many years, hoping we could evolve to their level of purity. Now they view us as ready to be partners in cleansing the galaxy of unholy species - until all that is left is order and peace. Nazi leadership has embarked on a new partnership with the alien race, claiming it will carry the lessons of the Church of the Pure across the entire galaxy."
+            "text":"Large spacecraft descended upon the Nazi capital, above the chapel for the church of the pure. A species from another planet emerged, speaking our language and bearing gifts of advanced technology powered by a new form of light energy. They claim to have been watching us for many years, hoping we could evolve to their level of purity. Now they view us as ready to be partners in cleansing the galaxy of unholy species - until all that is left is order and peace. Nazi leadership has embarked on a new partnership with the alien race, claiming it will carry the lessons of the Church of the Pure across the entire galaxy."
          }
       },
       {  
@@ -158,7 +142,7 @@
          },
          "text":{  
             "headline":"Second Mutant Uprising",
-            "text":"Pockets of surviving mutants, with stolen technology, are fighting back against alien and Church of the Pure civilization. Sabotaging aircraft and disrupting supply chains, they claim to be “Stopping the real plague upon the universe before it is too late…”"
+            "text":"Pockets of surviving mutants are fighting back against alien and Church of the Pure civilization. Sabotaging aircraft and disrupting supply chains, they claim to be “Stopping the real plague upon the universe before it is too late…”"
          }
       }
    ]
