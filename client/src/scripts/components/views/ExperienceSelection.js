@@ -34,7 +34,7 @@ class ExperienceSelection extends Component {
 						<Image 
 							src={this.props.experience.preview_image}
 							centered
-							style={{height:'100%', width:'auto'}}
+							style={{width:'auto'}}
 						/>
 						<Header 
 	                  as='h2'
