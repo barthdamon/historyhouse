@@ -5,14 +5,9 @@ var app = express();
 var mongoose = require('mongoose');
 
 var env = process.env.NODE_ENV;
-var db = mongoose.connect(env === "development" ? 'mongodb://localhost/historyhouse' : process.env.PROD_MONGODB);
+mongoose.connect(env === "development" ? 'mongodb://localhost/historyhouse' : process.env.PROD_MONGODB, { useNewUrlParser: true }).
+  catch(error => {
+  	throw error;
+  });
 
-db.on('error', function(err){
-  if(err) throw err;
-});
-
-db.once('open', function callback () {
-  console.info('Mongo db connected successfully');
-});
-
-module.exports = db;
+module.exports = mongoose;
