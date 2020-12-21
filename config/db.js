@@ -5,7 +5,7 @@ var app = express();
 var mongoose = require('mongoose');
 
 var env = process.env.NODE_ENV;
-var db = mongoose.createConnection(env === "development" ? 'mongodb://localhost/historyhouse' : process.env.PROD_MONGODB);
+var db = mongoose.connect(env === "development" ? 'mongodb://localhost/historyhouse' : process.env.PROD_MONGODB);
 
 db.on('error', function(err){
   if(err) throw err;
